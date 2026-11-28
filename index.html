@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Beranda | FILKOM Computer History Virtual Museum</title>
+  <meta name="description" content="Museum virtual sejarah komputer Fakultas Ilmu Komputer Universitas Brawijaya: VR Tour 360°, AR Mode, dan Daftar Barcode kartu edukasi.">
+  <meta property="og:title" content="FILKOM Computer History Virtual Museum">
+  <meta property="og:image" content="public/assets/images/og-image.jpg">
+  <meta name="theme-color" content="#f5f0e7">
+  <link rel="icon" href="public/assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="public/assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/base.css?v=202611261228">
+  <link rel="stylesheet" href="css/home.css?v=202611261228">
+</head>
+<body>
+  <a class="skip-link" href="#konten">Lewati ke konten</a>
+  <header data-site-nav data-current="beranda" data-on-dark></header>
+
+  <main id="konten">
+    <!-- ================= HERO ================= -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-media img-frame">
+        <img src="public/assets/images/hero.jpg" alt="Plakat peresmian dan dinding panel Museum Mini FILKOM" fetchpriority="high">
+      </div>
+      <div class="hero-shade" aria-hidden="true"></div>
+      <div class="wrap hero-inner">
+        <p class="eyebrow hero-eyebrow">FILKOM · Universitas Brawijaya</p>
+        <h1 id="hero-title">Jelajahi Sejarah Komputer FILKOM</h1>
+        <p class="hero-lead">Kunjungi museum kecil sejarah komputer Fakultas Ilmu Komputer secara virtual. Lihat ruang museum dalam panorama 360°, pelajari setiap koleksi, dan lanjutkan belajar lewat kartu edukasi AR. Semuanya langsung dari browser, tanpa instalasi.</p>
+        <div class="hero-actions">
+          <a class="btn btn-light" href="vr-tour.html">Mulai Virtual Tour <span data-icon="arrow"></span></a>
+          <a class="btn btn-ghost-dark" href="#koleksi">Jelajahi Koleksi</a>
+        </div>
+        <p class="hero-caption">Foto: pintu masuk Museum Mini FILKOM UB.</p>
+      </div>
+    </section>
+
+    <!-- ================= PILIHAN PENGALAMAN ================= -->
+    <section class="section" id="pengalaman" aria-labelledby="pengalaman-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">Pilihan Pengalaman</p>
+          <h2 id="pengalaman-title">Tiga cara mengenal koleksi museum</h2>
+          <p class="lead">Satu platform yang menggabungkan Virtual Reality dan Augmented Reality. Mulailah dari tur 360°, lalu lanjutkan dengan kartu edukasi.</p>
+        </div>
+
+        <ol class="modes">
+          <li class="mode reveal">
+            <a class="mode-link" href="vr-tour.html">
+              <span class="mode-num">01</span>
+              <span class="mode-icon" data-icon="vr"></span>
+              <span class="mode-body">
+                <span class="mode-title">VR Tour <span class="badge badge-ok">Tersedia</span></span>
+                <span class="mode-desc">Menjelajahi museum secara virtual menggunakan panorama 360°. Lihat ke segala arah, berpindah antar-area, dan buka informasi koleksi.</span>
+              </span>
+              <span class="mode-arrow" data-icon="arrow"></span>
+            </a>
+          </li>
+          <li class="mode reveal">
+            <a class="mode-link" href="ar-mode.html">
+              <span class="mode-num">02</span>
+              <span class="mode-icon" data-icon="ar"></span>
+              <span class="mode-body">
+                <span class="mode-title">AR Mode <span class="badge badge-ok">Demo</span></span>
+                <span class="mode-desc">Mempelajari koleksi komputer menggunakan teknologi Augmented Reality berbasis kartu edukasi.</span>
+              </span>
+              <span class="mode-arrow" data-icon="arrow"></span>
+            </a>
+          </li>
+          <li class="mode reveal">
+            <a class="mode-link" href="daftar-barcode.html">
+              <span class="mode-num">03</span>
+              <span class="mode-icon" data-icon="card"></span>
+              <span class="mode-body">
+                <span class="mode-title">Daftar Barcode <span class="badge badge-ok">Demo</span></span>
+                <span class="mode-desc">Menampilkan kumpulan kartu atau marker edukasi yang nantinya dapat digunakan dalam AR Mode.</span>
+              </span>
+              <span class="mode-arrow" data-icon="arrow"></span>
+            </a>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================= KOLEKSI ================= -->
+    <section class="section section-tint" id="koleksi" aria-labelledby="koleksi-title">
+      <div class="wrap">
+        <div class="koleksi-head reveal">
+          <div class="section-head">
+            <p class="eyebrow">Koleksi</p>
+            <h2 id="koleksi-title">Sekilas koleksi di dalam tur</h2>
+            <p class="lead">Setiap koleksi dapat ditemukan di area tertentu pada VR Tour. Pilih salah satu untuk langsung menuju lokasinya.</p>
+          </div>
+          <div class="notice">
+            <span data-icon="info"></span>
+            <p><strong>Foto asli dari tur 360°.</strong> Beberapa keterangan masih dicocokkan dengan panel asli di museum dan diberi tanda "Perlu dicek".</p>
+          </div>
+        </div>
+        <ul class="koleksi-grid" id="koleksi-grid"></ul>
+      </div>
+    </section>
+
+    <!-- ================= CARA MENJELAJAH ================= -->
+    <section class="section" aria-labelledby="alur-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">Alur Kunjungan</p>
+          <h2 id="alur-title">Bagaimana tur virtual bekerja</h2>
+        </div>
+        <ol class="steps">
+          <li class="reveal"><span class="step-num">1</span><h3>Baca panduan</h3><p>Sebelum tur dimulai, panduan singkat menjelaskan cara melihat sekeliling dan berpindah area.</p></li>
+          <li class="reveal"><span class="step-num">2</span><h3>Lihat sekeliling</h3><p>Seret layar, gerakkan smartphone, atau gerakkan kepala dengan VR headset untuk melihat 360°.</p></li>
+          <li class="reveal"><span class="step-num">3</span><h3>Pindah area</h3><p>Pilih ikon panah di dalam panorama untuk menuju area museum berikutnya.</p></li>
+          <li class="reveal"><span class="step-num">4</span><h3>Pelajari koleksi</h3><p>Pilih ikon (i) pada koleksi untuk membaca informasi dan memutar narasi bila tersedia.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================= TENTANG ================= -->
+    <section class="section about" id="tentang" aria-labelledby="tentang-title">
+      <div class="wrap about-grid">
+        <div class="reveal">
+          <p class="eyebrow">Tentang Museum</p>
+          <h2 id="tentang-title">Digitalisasi museum sejarah komputer FILKOM</h2>
+        </div>
+        <div class="about-body reveal">
+          <p class="lead">Museum virtual ini dirancang sebagai media edukasi sejarah perkembangan komputer sekaligus upaya mendigitalkan museum kecil sejarah komputer di Fakultas Ilmu Komputer Universitas Brawijaya.</p>
+          <dl class="about-list">
+            <div><dt>Tujuan</dt><dd>Menghadirkan museum dalam bentuk tur virtual 360° yang dapat diakses kapan saja dan dari mana saja, serta menyajikan informasi setiap koleksi secara interaktif melalui hotspot, teks, dan audio narasi.</dd></div>
+            <div><dt>Bagi mahasiswa</dt><dd>Media belajar sejarah perkembangan komputer yang lebih menarik dibanding teks biasa.</dd></div>
+            <div><dt>Bagi pengunjung</dt><dd>Calon mahasiswa dan masyarakat umum dapat mengenal museum dan fasilitas FILKOM tanpa harus datang ke kampus.</dd></div>
+            <div><dt>Bagi fakultas</dt><dd>Sarana promosi dan pelestarian koleksi dalam bentuk digital, sekaligus arsip visual kondisi museum.</dd></div>
+          </dl>
+          <div class="about-meta">
+            <p>Dikembangkan oleh <strong data-team></strong> untuk mata kuliah Realitas Terkembang menggunakan A-Frame (WebXR).</p>
+            <p class="muted">Foto 360° dan gambar objek diambil langsung di Museum Mini FILKOM UB. Narasi audio akan ditambahkan pada tahap berikutnya.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CTA ================= -->
+    <section class="cta">
+      <div class="wrap cta-inner reveal">
+        <h2>Siap memulai kunjungan?</h2>
+        <div class="hero-actions">
+          <a class="btn btn-light" href="vr-tour.html">Mulai Virtual Tour <span data-icon="arrow"></span></a>
+          <a class="btn btn-ghost-dark" href="ar-mode.html">Coba AR Mode</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer data-site-footer></footer>
+
+  <script src="data/museum-data.js?v=202611261228"></script>
+  <script src="js/common.js?v=202611261228"></script>
+  <script src="js/home.js?v=202611261228"></script>
+</body>
+</html>

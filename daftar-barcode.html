@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daftar Barcode (Prototype) | FILKOM Computer History Virtual Museum</title>
+  <meta name="description" content="Katalog kartu edukasi dan marker untuk AR Mode museum virtual sejarah komputer FILKOM.">
+  <meta name="theme-color" content="#f5f0e7">
+  <link rel="icon" href="public/assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/base.css?v=202611261228">
+  <link rel="stylesheet" href="css/pages.css?v=202611261228">
+</head>
+<body>
+  <a class="skip-link" href="#konten">Lewati ke konten</a>
+  <header data-site-nav data-current="barcode"></header>
+
+  <main id="konten">
+    <section class="page-head">
+      <div class="wrap">
+        <p class="eyebrow">Katalog Kartu Edukasi</p>
+        <h1>Daftar Barcode</h1>
+        <p class="lead">Kumpulan kartu edukasi beserta marker yang nantinya digunakan dalam AR Mode. Setiap kartu mewakili satu koleksi museum.</p>
+        <div class="badges"><span class="badge badge-proto">Prototype</span><span class="badge" id="count-badge">0 kartu</span></div>
+      </div>
+    </section>
+
+    <section class="section catalog">
+      <div class="wrap">
+        <div class="notice catalog-notice">
+          <span data-icon="info"></span>
+          <p><strong>Kartu HIRO dan KANJI dapat dipindai di AR Mode</strong> (HIRO menampilkan laptop, KANJI menampilkan Alan Turing). Kartu untuk koleksi Museum Mini lainnya akan ditambahkan bertahap.</p>
+        </div>
+
+        <div class="catalog-tools">
+          <label class="search">
+            <span class="sr-only">Cari kartu</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M20 20l-4.2-4.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            <input type="search" id="search" placeholder="Cari nama koleksi atau kode kartu" autocomplete="off">
+          </label>
+          <button class="btn btn-ghost btn-sm" type="button" id="print-all">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V4h10v5M7 17H5a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-2M7 14h10v6H7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+            Cetak semua (pratinjau)
+          </button>
+        </div>
+
+        <ul class="cards" id="cards"></ul>
+        <p class="empty-state" id="empty" hidden>Tidak ada kartu yang cocok dengan pencarian.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer data-site-footer></footer>
+
+  <dialog class="dialog preview" id="preview" aria-labelledby="preview-title">
+    <div class="preview-head">
+      <div><p class="eyebrow" id="preview-code"></p><h2 id="preview-title"></h2></div>
+      <button class="icon-btn" type="button" id="preview-close" aria-label="Tutup pratinjau"><span data-icon="close"></span></button>
+    </div>
+    <div class="img-frame preview-img"><img id="preview-img" alt=""></div>
+    <p class="preview-desc" id="preview-desc"></p>
+  </dialog>
+
+  <script src="data/museum-data.js?v=202611261228"></script>
+  <script src="js/common.js?v=202611261228"></script>
+  <script src="js/barcode.js?v=202611261228"></script>
+</body>
+</html>

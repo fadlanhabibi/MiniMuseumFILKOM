@@ -1,0 +1,168 @@
+/* ==========================================================
+   HALAMAN PENDUKUNG — AR Mode & Daftar Barcode
+   ========================================================== */
+.icon { display: inline-flex; }
+.icon svg { width: 18px; height: 18px; }
+.section-tint { background: var(--surface); border-top: 1px solid var(--line); }
+.section-head-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: clamp(28px, 4vw, 44px); }
+.section-head-row .section-head { margin-bottom: 0; }
+
+/* ---------------- AR Mode ---------------- */
+.ar-main { padding-top: clamp(40px, 6vw, 72px); }
+.ar-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 80px); align-items: start; }
+@media (max-width: 900px) { .ar-grid { grid-template-columns: 1fr; } }
+.scanner-col { display: grid; gap: 16px; }
+
+.scanner {
+  position: relative; aspect-ratio: 4 / 5; max-height: 640px; width: 100%; border-radius: 22px; overflow: hidden;
+  background: #22201d; color: var(--on-dark); isolation: isolate;
+}
+.scanner-feed {
+  position: absolute; inset: 0; z-index: -1;
+  background:
+    radial-gradient(120% 80% at 50% 110%, rgba(184, 149, 95, .28), transparent 60%),
+    radial-gradient(80% 60% at 20% 10%, rgba(243, 237, 226, .08), transparent 70%),
+    linear-gradient(180deg, #2b2824, #1a1917);
+}
+.scanner-feed::after {
+  content: ""; position: absolute; inset: 0; opacity: .25;
+  background-image: repeating-linear-gradient(0deg, rgba(255, 255, 255, .05) 0 1px, transparent 1px 3px);
+}
+/* demo marker Hiro */
+.demo { display: grid; gap: 18px; }
+.demo-stage {
+  position: relative; aspect-ratio: 4 / 3; border-radius: 22px; overflow: hidden; display: grid; place-items: center;
+  background: radial-gradient(120% 80% at 50% 110%, rgba(184, 149, 95, .3), transparent 60%), linear-gradient(180deg, #2b2824, #1a1917);
+}
+.demo-stage .corner.tl, .demo-stage .corner.tr { top: 10%; }
+.demo-stage .corner.bl, .demo-stage .corner.br { bottom: 10%; }
+.demo-stage .corner.tl, .demo-stage .corner.bl { left: 22%; }
+.demo-stage .corner.tr, .demo-stage .corner.br { right: 22%; }
+.demo-stage .scan-line { left: 22%; right: 22%; top: 10%; animation-name: scanDemo; }
+@keyframes scanDemo { 0%, 100% { top: 10%; } 50% { top: 89%; } }
+.demo-markers { display: flex; gap: 6%; width: 64%; justify-content: center; }
+.demo-marker { flex: 1; max-width: 220px; display: block; background: #fff; border-radius: 6px; transform: perspective(800px) rotateX(18deg); box-shadow: 0 24px 40px rgba(0, 0, 0, .4); transition: transform .3s var(--ease); }
+.demo-marker:hover { transform: perspective(800px) rotateX(8deg) translateY(-4px); }
+.demo-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.demo-list li { padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); font-size: .93rem; }
+.demo-list span { display: block; margin-top: 4px; font-size: .85rem; }
+.demo-list a { color: var(--bronze); font-weight: 600; }
+.demo-body { display: grid; gap: 12px; }
+.demo-body h2 { font-size: clamp(1.5rem, 3vw, 2rem); }
+.demo-body > p { color: var(--ink-2); }
+.demo-tip { font-size: .88rem; color: var(--muted) !important; padding: 12px 14px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); }
+.corner { position: absolute; width: 44px; height: 44px; border: 3px solid var(--on-dark); opacity: .85; }
+.corner.tl { top: 14%; left: 12%; border-right: 0; border-bottom: 0; border-radius: 10px 0 0 0; }
+.corner.tr { top: 14%; right: 12%; border-left: 0; border-bottom: 0; border-radius: 0 10px 0 0; }
+.corner.bl { bottom: 18%; left: 12%; border-right: 0; border-top: 0; border-radius: 0 0 0 10px; }
+.corner.br { bottom: 18%; right: 12%; border-left: 0; border-top: 0; border-radius: 0 0 10px 0; }
+.scan-line {
+  position: absolute; left: 12%; right: 12%; top: 14%; height: 2px; background: var(--bronze-2);
+  box-shadow: 0 0 18px 4px rgba(184, 149, 95, .55); animation: scan 3.2s ease-in-out infinite;
+}
+.is-scanning .scan-line { animation-duration: .7s; }
+@keyframes scan { 0%, 100% { top: 14%; } 50% { top: 82%; } }
+.scanner-empty {
+  position: absolute; inset: 14% 12% 18%; display: grid; place-content: center; text-align: center; gap: 8px; padding: 16px;
+}
+.scanner-empty .icon svg { width: 40px; height: 40px; margin: 0 auto 6px; opacity: .8; }
+.scanner-empty .icon { justify-content: center; }
+.scanner-empty p { font-family: var(--font-display); font-size: 1.25rem; }
+.scanner-empty small { color: var(--on-dark-muted); }
+.scanner-card { position: absolute; inset: 14% 12% 18%; display: grid; place-items: center; animation: pop .5s var(--ease) both; }
+.scanner-card img { width: 62%; border-radius: 8px; transform: perspective(700px) rotateX(38deg); box-shadow: 0 30px 40px rgba(0, 0, 0, .45); }
+.sim-object { position: absolute; top: 4%; width: 34%; aspect-ratio: 1; display: grid; place-items: center; z-index: 2; }
+.sim-object span {
+  width: 70%; aspect-ratio: 1; border: 2px dashed var(--bronze-2); border-radius: 12px; transform: rotateX(55deg) rotateZ(45deg);
+  animation: spinObj 6s linear infinite; background: rgba(184, 149, 95, .12);
+}
+@keyframes spinObj { to { transform: rotateX(55deg) rotateZ(405deg); } }
+@keyframes pop { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: none; } }
+.scanner-info {
+  position: absolute; left: -6%; right: -6%; bottom: -16%; display: grid; gap: 4px; justify-items: start;
+  background: rgba(251, 248, 242, .95); color: var(--ink); padding: 14px 16px; border-radius: 14px;
+}
+.scanner-info strong { font-family: var(--font-display); font-size: 1.15rem; font-weight: 500; }
+.scanner-info small { color: var(--muted); }
+.scanner-status {
+  position: absolute; left: 16px; top: 16px; display: inline-flex; gap: 8px; align-items: center; font-size: .78rem;
+  padding: 6px 12px; border-radius: 999px; background: rgba(0, 0, 0, .45); color: var(--on-dark);
+}
+.rec { width: 8px; height: 8px; border-radius: 50%; background: var(--bronze-2); animation: blink 1.6s infinite; }
+@keyframes blink { 50% { opacity: .2; } }
+.scanner-cap { font-size: .85rem; color: var(--muted); }
+.scanner-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.ar-info h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); margin-bottom: 20px; }
+.howto { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.howto li { display: grid; grid-template-columns: 40px 1fr; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.howto li > span {
+  width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-family: var(--font-display);
+  border: 1px solid var(--bronze-2); color: var(--bronze);
+}
+.howto h3 { font-family: var(--font-body); font-size: 1rem; font-weight: 600; }
+.howto p { color: var(--muted); font-size: .93rem; }
+.tips-title { margin-top: 44px; }
+.tips { margin: 0; padding: 0 0 0 20px; display: grid; gap: 8px; color: var(--ink-2); }
+.tips li::marker { color: var(--bronze); }
+
+.sample-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px; }
+.sample-card {
+  width: 100%; text-align: left; border: 1px solid var(--line); background: var(--bg); border-radius: var(--radius-lg); padding: 12px;
+  cursor: pointer; display: grid; gap: 4px; transition: border-color .25s, transform .25s var(--ease), box-shadow .25s;
+  text-decoration: none; color: inherit; justify-items: start;
+}
+.sample-card .sample-img { width: 100%; }
+.sample-card .badge { margin-top: 6px; }
+.sample-card.is-active { border-color: var(--bronze-2); }
+.sample-card:hover { border-color: var(--ink); transform: translateY(-2px); box-shadow: var(--shadow); }
+.sample-card[aria-pressed="true"] { border-color: var(--bronze); box-shadow: 0 0 0 2px var(--bronze-2); }
+.sample-img { aspect-ratio: 1000 / 1220; border-radius: 8px; margin-bottom: 8px; background: var(--surface); }
+.sample-img img { object-fit: contain; }
+.sample-code { font-size: .72rem; letter-spacing: .12em; color: var(--bronze); font-weight: 600; }
+.sample-name { font-family: var(--font-display); font-size: 1.1rem; }
+
+/* ---------------- Daftar Barcode ---------------- */
+.catalog { padding-top: clamp(32px, 5vw, 56px); }
+.catalog-notice { margin-bottom: 28px; }
+.catalog-tools { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; margin-bottom: 28px; }
+.search {
+  flex: 1 1 280px; max-width: 440px; display: flex; align-items: center; gap: 10px; height: 46px; padding: 0 16px;
+  border: 1px solid var(--beige-2); border-radius: 999px; background: var(--surface);
+}
+.search:focus-within { border-color: var(--ink); }
+.search svg { width: 18px; height: 18px; color: var(--muted); flex: none; }
+.search input { border: 0; outline: 0; background: transparent; font: inherit; width: 100%; color: var(--ink); }
+.cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: clamp(20px, 2.5vw, 28px); }
+.mcard { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; display: flex; flex-direction: column; }
+.mcard[hidden] { display: none; }
+.mcard-media { border: 0; padding: 18px; aspect-ratio: 1 / 1; cursor: zoom-in; background: var(--beige); width: 100%; }
+.mcard-media img { object-fit: contain; transition: transform .5s var(--ease); }
+.mcard-media:hover img { transform: scale(1.03); }
+.mcard-body { padding: 18px 20px 20px; display: grid; gap: 8px; flex: 1; align-content: start; }
+.mcard-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.mcard-code { font-size: .74rem; letter-spacing: .12em; color: var(--bronze); font-weight: 600; }
+.mcard h3 { font-size: 1.3rem; }
+.mcard p { color: var(--muted); font-size: .92rem; }
+.mcard-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.empty-state { text-align: center; color: var(--muted); padding: 40px 0; }
+
+.preview { padding: 20px; }
+.preview-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 16px; }
+.preview-head h2 { font-size: 1.5rem; margin-top: 6px; }
+.preview-img { border-radius: 10px; aspect-ratio: 1000 / 1220; max-height: 64vh; margin: 0 auto; background: var(--surface); }
+.preview-img img { object-fit: contain; }
+.preview-desc { margin-top: 12px; font-size: .88rem; color: var(--muted); }
+
+/* ---------------- cetak kartu ---------------- */
+@media print {
+  @page { size: A4; margin: 12mm; }
+  body { background: #fff; }
+  .site-nav, .site-footer, .page-head, .catalog-tools, .catalog-notice, .mcard-actions, .skip-link, .empty-state { display: none !important; }
+  .section { padding: 0; }
+  .cards { grid-template-columns: 1fr 1fr; gap: 8mm; }
+  .mcard { break-inside: avoid; border: 1px dashed #999; border-radius: 0; }
+  .mcard.print-skip { display: none; }
+  .mcard-media { background: #fff; padding: 6mm; }
+  .badge { border-color: #999; }
+}

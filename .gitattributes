@@ -1,0 +1,12 @@
+# Akhir baris seragam (LF) untuk semua file teks, apa pun OS anggota tim
+* text=auto eol=lf
+
+# File biner: jangan diubah oleh git
+*.jpg binary
+*.jpeg binary
+*.png binary
+*.glb binary
+*.dat binary
+*.woff2 binary
+*.wav binary
+*.mp3 binary

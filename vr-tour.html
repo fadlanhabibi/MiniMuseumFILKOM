@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>VR Tour 360° | FILKOM Computer History Virtual Museum</title>
+  <meta name="description" content="Tur virtual 360° museum sejarah komputer FILKOM Universitas Brawijaya.">
+  <meta name="theme-color" content="#191816">
+  <link rel="icon" href="public/assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/base.css?v=202611261228">
+  <link rel="stylesheet" href="css/tour.css?v=202611261228">
+  <!-- A-Frame disimpan lokal (vendor/) agar tur tetap berjalan tanpa CDN -->
+  <script src="vendor/aframe.min.js"></script>
+</head>
+<body class="tour-page">
+
+  <!-- ================= SCENE A-FRAME ================= -->
+  <a-scene id="scene"
+    renderer="antialias: true; colorManagement: true; maxCanvasWidth: 2560; maxCanvasHeight: 2560"
+    xr-mode-ui="enabled: false"
+    device-orientation-permission-ui="enabled: false"
+    loading-screen="enabled: false"
+    keyboard-shortcuts="enterVR: false"
+    cursor="rayOrigin: mouse; fuse: false"
+    raycaster="objects: .clickable; far: 60">
+
+    <a-sky id="sky" radius="500" rotation="0 -90 0" color="#ffffff" visible="false"
+           material="shader: flat; side: back; npot: true"></a-sky>
+
+    <!-- hotspot dibuat dari data/museum-data.js -->
+    <a-entity id="hotspots" position="0 1.6 0"></a-entity>
+    <!-- panel informasi di dalam dunia 3D (khusus mode VR headset) -->
+    <a-entity id="world-ui" position="0 1.6 0"></a-entity>
+
+    <a-entity id="rig">
+      <a-entity id="cam" camera position="0 1.6 0"
+                look-controls="reverseMouseDrag: true; reverseTouchDrag: false; magicWindowTrackingEnabled: false; pointerLockEnabled: false"
+                wasd-controls="enabled: false">
+        <!-- gaze cursor (fuse) untuk VR headset tanpa controller -->
+        <a-entity id="gaze" position="0 0 -1" visible="false"
+                  cursor="fuse: true; fuseTimeout: 1500; rayOrigin: entity"
+                  raycaster="objects: .clickable; far: 60; enabled: false"
+                  geometry="primitive: ring; radiusInner: 0.014; radiusOuter: 0.022"
+                  material="shader: flat; color: #f3ede2; opacity: 0.95; transparent: true; depthTest: false"
+                  animation__fusing="property: scale; startEvents: fusing; easing: linear; dur: 1500; from: 1 1 1; to: 0.35 0.35 0.35"
+                  animation__reset="property: scale; startEvents: mouseleave, click; dur: 150; to: 1 1 1"></a-entity>
+        <!-- lapisan transisi (fade) antar lokasi -->
+        <a-entity id="fader" visible="false"
+                  geometry="primitive: sphere; radius: 0.35; segmentsWidth: 16; segmentsHeight: 12"
+                  material="shader: flat; color: #0f0e0d; side: double; transparent: true; opacity: 0; depthTest: false"></a-entity>
+      </a-entity>
+      <!-- controller VR (aktif otomatis bila perangkat memilikinya) -->
+      <a-entity laser-controls="hand: right" raycaster="objects: .clickable; far: 60; lineColor: #b8955f; lineOpacity: 0.8"></a-entity>
+      <a-entity laser-controls="hand: left" raycaster="objects: .clickable; far: 60; lineColor: #b8955f; lineOpacity: 0.8"></a-entity>
+    </a-entity>
+  </a-scene>
+
+  <!-- ================= HUD ================= -->
+  <div class="hud" id="hud" aria-hidden="true">
+    <div class="hud-top">
+      <a class="hud-btn hud-home" href="index.html" title="Kembali ke Beranda">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-6 8 6M6 10v9h12v-9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Beranda</span>
+      </a>
+      <div class="hud-location" aria-live="polite">
+        <span class="hud-step" id="hud-step">Area 1 dari 4</span>
+        <strong id="hud-name">Memuat…</strong>
+      </div>
+      <div class="hud-tools">
+        <button class="hud-btn icon-only" type="button" id="btn-guide" title="Panduan">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.3 2.4c-.6.2-.9.8-.9 1.4v.4M12 16.8v.1" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          <span class="sr-only">Panduan</span>
+        </button>
+        <button class="hud-btn icon-only" type="button" id="btn-gyro" title="Gyroscope" aria-pressed="false" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3 9c-1 2-1 4 0 6M21 9c1 2 1 4 0 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          <span class="sr-only">Gyroscope</span>
+        </button>
+        <button class="hud-btn icon-only" type="button" id="btn-fullscreen" title="Layar penuh" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="sr-only">Layar penuh</span>
+        </button>
+        <button class="hud-btn hud-vr" type="button" id="btn-vr" title="Masuk mode VR headset">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.5A1.5 1.5 0 0 1 4.5 7h15A1.5 1.5 0 0 1 21 8.5v7a1.5 1.5 0 0 1-1.5 1.5h-4l-2-3h-3l-2 3h-4A1.5 1.5 0 0 1 3 15.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+          <span>VR</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="hud-bottom">
+      <ol class="hud-progress" id="hud-progress" aria-label="Progres tur"></ol>
+      <button class="btn btn-light btn-sm hud-finish" type="button" id="btn-finish" hidden>Selesaikan Tur</button>
+    </div>
+
+    <p class="hud-hint" id="hud-hint">Seret layar untuk melihat sekeliling</p>
+  </div>
+
+  <!-- Navigasi alternatif dengan keyboard / pembaca layar -->
+  <nav class="kbd-hotspots" id="kbd-hotspots" aria-label="Hotspot di lokasi ini"></nav>
+
+  <!-- ================= KARTU SAMBUTAN ================= -->
+  <section class="welcome-card" id="welcome" hidden aria-labelledby="welcome-title">
+    <button class="welcome-close" type="button" id="welcome-close" aria-label="Tutup sambutan">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+    <p class="eyebrow">Sambutan</p>
+    <h2 id="welcome-title"></h2>
+    <p id="welcome-text"></p>
+    <div id="welcome-audio"></div>
+  </section>
+
+  <!-- ================= PANEL INFORMASI KOLEKSI ================= -->
+  <aside class="info-panel" id="info-panel" role="dialog" aria-modal="false" aria-labelledby="info-title" hidden>
+    <div class="info-scroll">
+      <div class="info-media img-frame">
+        <img id="info-img" alt="">
+        <span class="badge badge-sample info-flag" id="info-flag">Perlu dicek</span>
+      </div>
+      <div class="info-body">
+        <p class="info-cat" id="info-cat"></p>
+        <h2 id="info-title"></h2>
+        <p class="info-period" id="info-period"></p>
+        <div class="info-desc" id="info-desc"></div>
+        <div id="info-audio"></div>
+        <p class="info-note" id="info-note"></p>
+      </div>
+    </div>
+    <button class="info-close" type="button" id="info-close" aria-label="Tutup panel informasi">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+  </aside>
+
+  <!-- ================= PANDUAN ================= -->
+  <div class="overlay" id="guide" role="dialog" aria-modal="true" aria-labelledby="guide-title">
+    <div class="guide-card">
+      <p class="eyebrow">Panduan VR Tour</p>
+      <h1 id="guide-title">Sebelum memulai tur</h1>
+      <ol class="guide-list">
+        <li>
+          <span class="guide-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V11m0-1.5a1.5 1.5 0 0 1 3 0V11m0-.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-.5a6 6 0 0 1-5-2.7L3.8 15a1.5 1.5 0 0 1 2.4-1.8L8 15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div><h3>Melihat sekeliling</h3><p>Seret layar dengan mouse atau jari. Pada smartphone, aktifkan gyroscope lalu gerakkan perangkat. Dengan VR headset, cukup gerakkan kepala.</p></div>
+        </li>
+        <li>
+          <span class="guide-ico guide-ico-nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 14l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div><h3>Berpindah lokasi</h3><p>Pilih ikon panah di dalam panorama untuk menuju area berikutnya atau kembali ke area sebelumnya.</p></div>
+        </li>
+        <li>
+          <span class="guide-ico guide-ico-info">i</span>
+          <div><h3>Membuka informasi koleksi</h3><p>Pilih ikon (i) pada koleksi untuk membaca informasi dan memutar narasi bila tersedia. Di VR headset, tatap ikon beberapa detik untuk memilih.</p></div>
+        </li>
+        <li>
+          <span class="guide-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-6 8 6M6 10v9h12v-9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div><h3>Keluar dari tur</h3><p>Tekan tombol Beranda di kiri atas kapan saja untuk kembali ke halaman utama.</p></div>
+        </li>
+      </ol>
+      <div class="guide-actions">
+        <button class="btn btn-primary" type="button" id="btn-start">Mulai Tour</button>
+        <a class="btn btn-ghost" href="index.html">Kembali ke Beranda</a>
+      </div>
+      <p class="guide-note">Foto 360° diambil langsung di Museum Mini FILKOM UB. Tur memiliki dua jalur, Hardware dan Sejarah, yang bisa dipilih dari lobi.</p>
+    </div>
+  </div>
+
+  <!-- ================= AKHIR TUR ================= -->
+  <div class="overlay" id="end" role="dialog" aria-modal="true" aria-labelledby="end-title" hidden>
+    <div class="guide-card end-card">
+      <p class="eyebrow">Tur selesai</p>
+      <h1 id="end-title">Terima kasih telah berkunjung</h1>
+      <p class="end-text" id="end-text">Anda telah menyelesaikan tur virtual museum sejarah komputer FILKOM.</p>
+      <div class="end-stats" id="end-stats"></div>
+      <div class="guide-actions">
+        <button class="btn btn-primary" type="button" id="btn-restart">Ulangi Tour</button>
+        <a class="btn btn-ghost" href="index.html">Kembali ke Beranda</a>
+      </div>
+      <a class="end-ar" href="ar-mode.html">
+        <span><strong>Lanjutkan ke AR Mode</strong><br><small>Pelajari koleksi melalui kartu edukasi</small></span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <button class="end-continue" type="button" id="btn-continue">Lanjut melihat-lihat area ini</button>
+    </div>
+  </div>
+
+  <!-- ================= LOADING & PESAN ================= -->
+  <div class="loader" id="loader" role="status" aria-live="polite">
+    <span class="spinner" aria-hidden="true"></span>
+    <span id="loader-text">Memuat panorama…</span>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <div class="fatal" id="fatal" hidden>
+    <div class="guide-card">
+      <p class="eyebrow">Tidak dapat menampilkan tur</p>
+      <h1>Perangkat belum didukung</h1>
+      <p id="fatal-text">Browser ini tidak mendukung WebGL sehingga panorama 360° tidak dapat ditampilkan. Silakan gunakan versi terbaru Chrome, Edge, Firefox, atau Safari.</p>
+      <div class="guide-actions"><a class="btn btn-primary" href="index.html">Kembali ke Beranda</a></div>
+    </div>
+  </div>
+
+  <!-- Mode debug penempatan hotspot: buka vr-tour.html?debug=1 -->
+  <div class="debug" id="debug" hidden>
+    <span class="debug-cross" aria-hidden="true"></span>
+    <div class="debug-box"><code id="debug-out">yaw 0 · pitch 0</code><button type="button" id="debug-copy">Salin</button></div>
+  </div>
+
+  <script src="data/museum-data.js?v=202611261228"></script>
+  <script src="js/common.js?v=202611261228"></script>
+  <script src="js/tour/textures.js?v=202611261228"></script>
+  <script src="js/tour/components.js?v=202611261228"></script>
+  <script src="js/tour/audio.js?v=202611261228"></script>
+  <script src="js/tour/tour.js?v=202611261228"></script>
+</body>
+</html>
