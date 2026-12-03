@@ -825,46 +825,1106 @@ window.MUSEUM_DATA = {
     },
     "panel-storage-memory": {
       nama: "Panel Storage dan Memory Device",
+      judulPapan: "Storage & Memory Device",
       kategori: "Jalur Hardware",
       papan: "Panel 3",
+      periode: "1990-an sampai sekarang",
+      satuan: "komponen",
+      tata: "lanskap",
+      muat: "penuh",
       gambar: "public/assets/collections/panel-storage-memory.jpg",
-      deskripsi: [
-        "Bagian atas panel menampilkan media penyimpanan data: cakram optik, hard disk yang dibuka tutupnya, serta SSD. Bagian Memory Device di bawahnya memajang deretan modul RAM dari beberapa generasi.",
-        "Perbandingan langsung ini memperlihatkan bagaimana ukuran fisik komponen makin kecil sementara kapasitasnya makin besar."
-        // TODO: panel ini belum difoto ulang dari dekat, sehingga keterangan tiap
-        // komponen belum terbaca. Setelah difoto, ubah menjadi tampilan kartu
-        // per item seperti "panel-pentium-4".
-      ],
+      intro: "Panel ini memajang dua hal yang sering tertukar: penyimpanan, yang isinya bertahan saat listrik padam, dan memori, yang isinya hilang. Dijajarkan dari yang paling tua ke yang paling baru, keduanya memperlihatkan pola yang sama — bentuknya mengecil, kapasitasnya melonjak.",
+      catatan: "Foto tiap komponen diambil dari panel asli di Museum Mini FILKOM. Beberapa keterangan pada papan tampaknya keliru ketik dan perlu dicocokkan: modul DDR2 dan DDR1 sama-sama tertulis \u201cTipe DDR3\u201d, PC2-5300 tertulis setara 1333 MHz (seharusnya sekitar 667 MHz), PC2700 tertulis DDR-33 MHz (seharusnya DDR-333), dan SODIMM PC2100 diberi label DDR2 (PC2100 adalah kecepatan DDR1).",
       perluCek: true,
-      audio: null
+      audio: null,
+      item: [
+        {
+          id: "hw-sm-disket",
+          nama: "Disket (Floppy Disk)",
+          namaPendek: "Disket",
+          julukan: "Satu setengah megabita",
+          grup: "Storage",
+          foto: "public/assets/figures/hw-sm-disket.jpg",
+          glyph: "card",
+          tahun: "1990-an",
+          kode: "SM · 01",
+          meta: [
+            { label: "Ukuran", nilai: "3,5 inci" },
+            { label: "Jenis", nilai: "MF2-HD (High Density)" },
+            { label: "Kapasitas", nilai: "1,44 MB" }
+          ],
+          ringkas: "Media pindah data paling umum sebelum ada flash disk.",
+          deskripsi: [
+            "Di dalam cangkang plastik kaku ini ada satu lembar piringan magnetik tipis yang berputar saat dibaca. Penutup logam yang bisa digeser melindungi permukaannya dari debu dan sidik jari.",
+            "Kapasitas 1,44 MB terdengar mustahil kecilnya sekarang: satu foto dari ponsel masa kini butuh beberapa disket sekaligus."
+          ],
+          tahukah: "Ikon \u201csimpan\u201d di hampir semua program masih berbentuk disket, puluhan tahun setelah bendanya sendiri tidak lagi dipakai."
+        },
+        {
+          id: "hw-sm-cd",
+          nama: "CD (Compact Disc)",
+          namaPendek: "CD",
+          julukan: "Data yang dibaca dengan cahaya",
+          grup: "Storage",
+          foto: "public/assets/figures/hw-sm-cd.jpg",
+          glyph: "card",
+          tahun: "1990-an",
+          kode: "SM · 02",
+          meta: [
+            { label: "Jenis", nilai: "Installation CD (X-DISC PRO)" },
+            { label: "Kapasitas umum", nilai: "Sekitar 700 MB" }
+          ],
+          ringkas: "Cakram optik yang menggantikan disket untuk menyebarkan perangkat lunak.",
+          deskripsi: [
+            "Berbeda dari disket yang dibaca dengan kepala magnetik, CD dibaca dengan sinar laser yang memantul pada deretan lubang mikroskopis di bawah lapisan bening.",
+            "Satu keping menampung sekitar lima ratus kali isi sebuah disket. Itulah sebabnya sistem operasi dan permainan mulai dijual dalam bentuk CD pada pertengahan 1990-an."
+          ]
+        },
+        {
+          id: "hw-sm-hdd-25",
+          nama: "Hard Disk Drive 2,5 Inci",
+          namaPendek: "HDD 2,5\"",
+          julukan: "Hard disk untuk laptop",
+          grup: "Storage",
+          foto: "public/assets/figures/hw-sm-hdd-25.jpg",
+          glyph: "card",
+          tahun: "2000-an",
+          kode: "SM · 03",
+          meta: [
+            { label: "Ukuran", nilai: "2,5 inci" },
+            { label: "Pemakaian", nilai: "Umumnya pada laptop" },
+            { label: "Port", nilai: "SATA / IDE" }
+          ],
+          ringkas: "Hard disk versi kecil, dibuka tutupnya sehingga piringan dan lengan bacanya terlihat.",
+          deskripsi: [
+            "Piringan logam di dalamnya berputar ribuan kali per menit, sementara lengan baca bergerak di atasnya tanpa pernah menyentuh permukaan — jaraknya lebih tipis daripada sehelai asap.",
+            "Papan hijau yang dipajang di sebelahnya adalah papan pengendali yang biasanya menempel di bagian bawah drive."
+          ]
+        },
+        {
+          id: "hw-sm-hdd-35",
+          nama: "Hard Disk Drive 3,5 Inci",
+          namaPendek: "HDD 3,5\"",
+          julukan: "Hard disk untuk desktop",
+          grup: "Storage",
+          foto: "public/assets/figures/hw-sm-hdd-35.jpg",
+          glyph: "card",
+          tahun: "2006",
+          kode: "SM · 04",
+          meta: [
+            { label: "Ukuran", nilai: "3,5 inci" },
+            { label: "Pemakaian", nilai: "Umumnya pada komputer desktop" },
+            { label: "Merk", nilai: "Seagate Barracuda 7200.10" },
+            { label: "Kapasitas", nilai: "80 GB" }
+          ],
+          ringkas: "Dua unit dipajang terbuka supaya isi perutnya terlihat utuh.",
+          deskripsi: [
+            "Angka 7200 pada namanya adalah kecepatan putar piringannya: tujuh ribu dua ratus putaran per menit. Makin cepat berputar, makin cepat data di bawah lengan baca sampai ke pembaca.",
+            "Kapasitas 80 GB pada tahun 2006 sudah terasa lega. Hari ini sebuah ponsel kelas menengah menyimpan lebih banyak daripada itu."
+          ],
+          tahukah: "Hard disk harus dibuka di ruang bersih. Satu butir debu yang terjepit antara lengan baca dan piringan sudah cukup untuk merusaknya."
+        },
+        {
+          id: "hw-sm-ssd-sata",
+          nama: "SSD SATA 2,5 Inci",
+          namaPendek: "SSD SATA",
+          julukan: "Penyimpanan tanpa bagian bergerak",
+          grup: "Storage",
+          foto: "public/assets/figures/hw-sm-ssd-sata.jpg",
+          glyph: "card",
+          tahun: "2010-an",
+          kode: "SM · 05",
+          meta: [
+            { label: "Model", nilai: "SDSSDH3-500G" },
+            { label: "Tipe", nilai: "2,5 inci SATA SSD" },
+            { label: "Kapasitas", nilai: "500 GB" },
+            { label: "Antarmuka", nilai: "SATA III (6 Gb/s)" },
+            { label: "Daya", nilai: "5,0 V DC, 1,6 A" }
+          ],
+          ringkas: "Bentuknya meniru hard disk, isinya sama sekali berbeda.",
+          deskripsi: [
+            "Di dalamnya tidak ada piringan maupun lengan baca, hanya keping memori flash dan satu pengendali. Karena tidak ada yang berputar, SSD tahan guncangan, tidak bersuara, dan tidak perlu menunggu piringan berputar ke posisi yang benar.",
+            "Ukuran 2,5 inci dan port SATA sengaja dipertahankan supaya SSD bisa langsung menggantikan hard disk lama tanpa mengubah apa pun di dalam komputer."
+          ]
+        },
+        {
+          id: "hw-sm-ssd-nvme",
+          nama: "NVMe SSD M.2",
+          namaPendek: "NVMe SSD",
+          julukan: "Penyimpanan secepat memori",
+          grup: "Storage",
+          foto: "public/assets/figures/hw-sm-ssd-nvme.jpg",
+          glyph: "card",
+          tahun: "2010-an akhir",
+          kode: "SM · 06",
+          meta: [
+            { label: "Form factor", nilai: "M.2 2280" },
+            { label: "Model", nilai: "KXG60ZNV512G" },
+            { label: "Kapasitas", nilai: "512 GB" },
+            { label: "Protokol", nilai: "NVMe (Non-Volatile Memory Express)" },
+            { label: "Daya", nilai: "3,3 V, 1,5 A" }
+          ],
+          ringkas: "Sebatang kecil yang menyimpan lebih banyak daripada seluruh hard disk di panel ini.",
+          deskripsi: [
+            "SSD SATA masih memakai jalur yang dirancang untuk hard disk, sehingga kecepatannya tertahan di situ. NVMe membuang jalur itu dan berbicara langsung ke prosesor lewat PCI Express, beberapa kali lebih cepat.",
+            "Angka 2280 pada nama M.2 2280 adalah ukurannya: lebar 22 milimeter, panjang 80 milimeter."
+          ],
+          tahukah: "Benda sekecil ini menyimpan 512 GB — lebih dari tiga ratus ribu disket 1,44 MB."
+        },
+        {
+          id: "hw-sm-usb-flash",
+          nama: "USB Flash Drive",
+          namaPendek: "Flash Drive",
+          julukan: "Pengganti disket di saku",
+          grup: "Storage",
+          foto: "public/assets/figures/hw-sm-usb-flash.jpg",
+          glyph: "card",
+          tahun: "2000-an",
+          kode: "SM · 07",
+          meta: [
+            { label: "Kapasitas", nilai: "8 GB" },
+            { label: "Konektor", nilai: "USB Type-A" }
+          ],
+          ringkas: "Benda yang akhirnya membuat disket benar-benar ditinggalkan.",
+          deskripsi: [
+            "Isinya sama dengan SSD: memori flash dan satu pengendali kecil. Bedanya hanya pada ukuran dan jenis sambungannya.",
+            "Kapasitas 8 GB setara sekitar lima ribu enam ratus disket, muat di gantungan kunci."
+          ]
+        },
+        {
+          id: "hw-sm-sodimm-lawas",
+          nama: "Modul RAM SO-DIMM Lawas",
+          namaPendek: "SO-DIMM",
+          julukan: "Modul memori ringkas",
+          grup: "Memori Lawas",
+          foto: "public/assets/figures/hw-sm-sodimm-lawas.jpg",
+          glyph: "card",
+          tahun: "1990-an",
+          kode: "SM · 08",
+          meta: [
+            { label: "Tipe", nilai: "SO-DIMM (Small Outline Dual In-Line Memory Module)" },
+            { label: "Kode chip", nilai: "MN41C400ASJ-07" },
+            { label: "Jumlah chip", nilai: "10 buah" }
+          ],
+          ringkas: "Versi pendek dari modul memori, dibuat supaya muat di perangkat ringkas.",
+          deskripsi: [
+            "Sepuluh keping hitam yang berjajar di papan ini adalah chip memorinya sendiri. Papan hijau di bawahnya hanya penghubung ke soket.",
+            "Istilah Small Outline pada namanya berarti modul ini lebih pendek daripada DIMM biasa, sehingga dipakai di laptop dan printer."
+          ]
+        },
+        {
+          id: "hw-sm-sram",
+          nama: "Modul SRAM",
+          namaPendek: "SRAM",
+          julukan: "Memori yang tidak perlu disegarkan",
+          grup: "Memori Lawas",
+          foto: "public/assets/figures/hw-sm-sram.jpg",
+          glyph: "card",
+          tahun: "1990-an",
+          kode: "SM · 09",
+          meta: [
+            { label: "Kode chip", nilai: "M5M44C256L" },
+            { label: "Jenis", nilai: "SRAM (Static RAM) 32K × 8-bit (256 Kbit)" },
+            { label: "Jumlah chip", nilai: "2 buah" }
+          ],
+          ringkas: "Memori cepat yang mempertahankan isinya tanpa perlu diperbarui terus-menerus.",
+          deskripsi: [
+            "DRAM harus dibaca dan ditulis ulang ribuan kali per detik supaya isinya tidak luntur. SRAM tidak: selama listrik menyala, isinya bertahan sendiri.",
+            "Harganya jauh lebih mahal per bit, jadi SRAM tidak dipakai sebagai memori utama. Tempatnya ada di dalam prosesor, sebagai cache."
+          ]
+        },
+        {
+          id: "hw-sm-dram-fujitsu",
+          nama: "Chip DRAM Fujitsu MB81C4256",
+          namaPendek: "DRAM DIP",
+          julukan: "Memori berkaki dua baris",
+          grup: "Memori Lawas",
+          foto: "public/assets/figures/hw-sm-dram-fujitsu.jpg",
+          glyph: "die",
+          tahun: "1980-an",
+          kode: "SM · 10",
+          meta: [
+            { label: "Pembuat", nilai: "Fujitsu" },
+            { label: "Kode", nilai: "MB81C4256" },
+            { label: "Kapasitas", nilai: "DRAM 256 Kbit (32K × 8-bit)" },
+            { label: "Kemasan", nilai: "DIP-28" }
+          ],
+          ringkas: "Kemasan berkaki dua baris yang khas sebelum era modul tancap.",
+          deskripsi: [
+            "DIP singkatan dari Dual In-line Package: kaki-kakinya berjajar di dua sisi dan ditancapkan langsung ke papan atau ke soket.",
+            "Satu chip ini menyimpan 256 kilobit, sekitar 32 kilobita. Dibutuhkan ribuan keping seperti ini untuk menyamai satu modul RAM di panel sebelah."
+          ]
+        },
+        {
+          id: "hw-sm-kontrol",
+          nama: "Papan Kontrol Embedded",
+          namaPendek: "Kontrol",
+          julukan: "Jembatan sensor ke pengendali",
+          grup: "Memori Lawas",
+          foto: "public/assets/figures/hw-sm-kontrol.jpg",
+          glyph: "card",
+          tahun: "1990-an",
+          kode: "SM · 11",
+          meta: [
+            { label: "Jenis", nilai: "Interface board" },
+            { label: "Fungsi", nilai: "Penghubung antara sensor dengan kontroler" }
+          ],
+          ringkas: "Papan penghubung dari perangkat tertanam, bukan dari komputer meja.",
+          deskripsi: [
+            "Tidak semua papan rangkaian berasal dari komputer. Papan seperti ini dipakai di mesin industri, printer, dan alat ukur, untuk menerjemahkan sinyal sensor menjadi bentuk yang bisa dibaca pengendali.",
+            "Bentuknya mirip modul memori karena memakai soket tancap yang sama, tetapi isinya bukan memori."
+          ]
+        },
+        {
+          id: "hw-sm-dram-modul",
+          nama: "Modul DRAM Komputer Lama",
+          namaPendek: "DRAM 386/486",
+          julukan: "Memori era 386 dan 486",
+          grup: "Memori Lawas",
+          foto: "public/assets/figures/hw-sm-dram-modul.jpg",
+          glyph: "card",
+          tahun: "1990-an",
+          kode: "SM · 12",
+          meta: [
+            { label: "Jenis", nilai: "DRAM (Dynamic Random Access Memory)" },
+            { label: "Kapasitas per chip", nilai: "4 Mbit (512 × 8 bit)" },
+            { label: "Pemakaian", nilai: "Komputer lama (386/486), printer, mesin industri era 1990-an" }
+          ],
+          ringkas: "Modul memori dari komputer dua generasi sebelum Pentium.",
+          deskripsi: [
+            "Pada era 386 dan 486, menambah memori berarti membeli beberapa modul sekaligus dan memasangnya dalam satu kelompok, bukan satu keping seperti sekarang.",
+            "Modul seperti ini juga banyak ditemukan di printer laser dan mesin industri, yang umurnya jauh lebih panjang daripada komputer meja."
+          ]
+        },
+        {
+          id: "hw-sm-sdram-dimm",
+          nama: "SDRAM 128 MB",
+          namaPendek: "SDRAM",
+          julukan: "Satu data per detak",
+          grup: "RAM Desktop",
+          foto: "public/assets/figures/hw-sm-sdram-dimm.jpg",
+          glyph: "card",
+          tahun: "1999",
+          kode: "SM · 13",
+          meta: [
+            { label: "Tipe", nilai: "SDRAM (Single Data Rate)" },
+            { label: "Kapasitas", nilai: "128 MB" },
+            { label: "Kecepatan", nilai: "PC100" },
+            { label: "Form factor", nilai: "DIMM" }
+          ],
+          ringkas: "Titik awal deretan ini: satu data dipindahkan tiap satu detak.",
+          deskripsi: [
+            "SDRAM bekerja selaras dengan detak sistem. Pada tiap detak, satu paket data dipindahkan — dari situlah nama Single Data Rate.",
+            "Semua modul di sebelahnya adalah pengembangan dari sini, dengan pola yang berulang: kapasitas naik, kecepatan naik, tegangan turun."
+          ]
+        },
+        {
+          id: "hw-sm-ddr1-dimm",
+          nama: "RAM DDR1 512 MB",
+          namaPendek: "DDR1",
+          julukan: "Dua data per detak",
+          grup: "RAM Desktop",
+          foto: "public/assets/figures/hw-sm-ddr1-dimm.jpg",
+          glyph: "card",
+          tahun: "2000-an",
+          kode: "SM · 14",
+          meta: [
+            { label: "Tipe", nilai: "DDR (Double Data Rate)" },
+            { label: "Kapasitas", nilai: "512 MB" },
+            { label: "Kecepatan", nilai: "PC2700 (DDR-333)" },
+            { label: "Form factor", nilai: "DIMM" }
+          ],
+          ringkas: "Kecepatan berlipat tanpa menaikkan frekuensi detaknya.",
+          deskripsi: [
+            "Caranya sederhana: data dikirim dua kali dalam satu detak, saat detak naik dan saat detak turun. Frekuensinya sama, lajunya dua kali lipat.",
+            "Papan aslinya menuliskan kecepatan modul ini sebagai DDR-33 MHz; angka yang tepat untuk PC2700 adalah DDR-333."
+          ]
+        },
+        {
+          id: "hw-sm-ddr2-dimm",
+          nama: "RAM DDR2 1 GB",
+          namaPendek: "DDR2",
+          julukan: "Menembus satu gigabita",
+          grup: "RAM Desktop",
+          foto: "public/assets/figures/hw-sm-ddr2-dimm.jpg",
+          glyph: "card",
+          tahun: "2006",
+          kode: "SM · 15",
+          meta: [
+            { label: "Tipe", nilai: "DDR2" },
+            { label: "Kapasitas", nilai: "1 GB" },
+            { label: "Kecepatan", nilai: "PC2-5300" },
+            { label: "Form factor", nilai: "DIMM" }
+          ],
+          ringkas: "Generasi yang membawa kapasitas modul tunggal menembus satu gigabita.",
+          deskripsi: [
+            "Tegangannya turun dari 2,5 V ke 1,8 V, sehingga panas yang dihasilkan lebih sedikit meskipun lajunya naik.",
+            "Pada papan asli, modul ini tertulis \u201cTipe DDR3\u201d dan kecepatannya tertulis setara 1333 MHz. Keduanya tampaknya salah ketik: PC2-5300 adalah kecepatan DDR2, setara sekitar 667 MHz."
+          ]
+        },
+        {
+          id: "hw-sm-ddr3-udimm",
+          nama: "RAM DDR3 2 GB",
+          namaPendek: "DDR3",
+          julukan: "Yang paling lama bertahan",
+          grup: "RAM Desktop",
+          foto: "public/assets/figures/hw-sm-ddr3-udimm.jpg",
+          glyph: "card",
+          tahun: "2010",
+          kode: "SM · 16",
+          meta: [
+            { label: "Tipe", nilai: "DDR3" },
+            { label: "Kapasitas", nilai: "2 GB" },
+            { label: "Kecepatan", nilai: "PC3-10600 (setara 1333 MHz)" },
+            { label: "Form factor", nilai: "UDIMM" }
+          ],
+          ringkas: "Tipe memori yang paling lama dipakai di komputer kantor dan laptop pelajar.",
+          deskripsi: [
+            "Tegangannya turun lagi ke 1,5 V. Pola yang sama berulang sekali lagi: lebih cepat sekaligus lebih hemat.",
+            "Huruf U pada UDIMM berarti unbuffered, yaitu modul biasa tanpa penyangga tambahan. Modul berpenyangga dipakai di server, bukan di komputer meja."
+          ]
+        },
+        {
+          id: "hw-sm-ddr4-udimm",
+          nama: "RAM DDR4 4 GB",
+          namaPendek: "DDR4",
+          julukan: "Yang terbaru di panel ini",
+          grup: "RAM Desktop",
+          foto: "public/assets/figures/hw-sm-ddr4-udimm.jpg",
+          glyph: "card",
+          tahun: "2014",
+          kode: "SM · 17",
+          meta: [
+            { label: "Tipe", nilai: "DDR4" },
+            { label: "Kapasitas", nilai: "4 GB" },
+            { label: "Kecepatan", nilai: "2133 MHz" },
+            { label: "Form factor", nilai: "UDIMM" }
+          ],
+          ringkas: "Tiga puluh dua kali kapasitas SDRAM di ujung lain deretan ini.",
+          deskripsi: [
+            "Dari SDRAM 128 MB sampai DDR4 4 GB, jaraknya sekitar lima belas tahun. Kapasitasnya naik tiga puluh dua kali, kecepatannya dua puluh satu kali, sementara ukuran fisiknya tidak berubah sama sekali.",
+            "Takik pada deretan konektornya bergeser di tiap generasi. Itu sengaja, supaya modul baru tidak bisa dipaksa masuk ke soket lama."
+          ]
+        },
+        {
+          id: "hw-sm-ddr-sodimm",
+          nama: "SO-DIMM DDR 256 MB",
+          namaPendek: "SO DDR",
+          julukan: "Versi laptop dari DDR1",
+          grup: "RAM Laptop",
+          foto: "public/assets/figures/hw-sm-ddr-sodimm.jpg",
+          glyph: "card",
+          tahun: "2000-an",
+          kode: "SM · 18",
+          meta: [
+            { label: "Tipe", nilai: "DDR (PC2700)" },
+            { label: "Kapasitas", nilai: "256 MB" },
+            { label: "Kecepatan", nilai: "PC2700 (DDR-333)" },
+            { label: "Form factor", nilai: "SODIMM" }
+          ],
+          ringkas: "Isi yang sama dengan modul desktop, papan yang jauh lebih pendek.",
+          deskripsi: [
+            "Deretan empat modul ini adalah pasangan laptop dari empat modul desktop di sebelahnya. Teknologinya persis sama; hanya papannya yang dipotong pendek supaya muat.",
+            "Karena panjangnya berbeda, modul laptop dan modul desktop tidak bisa saling ditukar meskipun generasinya sama."
+          ]
+        },
+        {
+          id: "hw-sm-ddr2-sodimm",
+          nama: "SO-DIMM DDR2 256 MB",
+          namaPendek: "SO DDR2",
+          julukan: "Modul laptop generasi kedua",
+          grup: "RAM Laptop",
+          foto: "public/assets/figures/hw-sm-ddr2-sodimm.jpg",
+          glyph: "card",
+          tahun: "2000-an",
+          kode: "SM · 19",
+          meta: [
+            { label: "Tipe", nilai: "DDR2" },
+            { label: "Kapasitas", nilai: "256 MB" },
+            { label: "Kecepatan", nilai: "PC2100" },
+            { label: "Form factor", nilai: "SODIMM" }
+          ],
+          ringkas: "Modul laptop dengan label kecepatan yang perlu dicek ulang.",
+          deskripsi: [
+            "Papan asli memberi modul ini label DDR2 dengan kecepatan PC2100. PC2100 sebenarnya kecepatan DDR1, sedangkan DDR2 memakai penamaan PC2-xxxx.",
+            "Salah satu dari keduanya kemungkinan keliru ketik; perlu dicocokkan dengan tulisan pada modul aslinya."
+          ]
+        },
+        {
+          id: "hw-sm-ddr3-sodimm",
+          nama: "SO-DIMM DDR3 1 GB",
+          namaPendek: "SO DDR3",
+          julukan: "Modul laptop generasi ketiga",
+          grup: "RAM Laptop",
+          foto: "public/assets/figures/hw-sm-ddr3-sodimm.jpg",
+          glyph: "card",
+          tahun: "2010-an",
+          kode: "SM · 20",
+          meta: [
+            { label: "Tipe", nilai: "DDR3 (PC3)" },
+            { label: "Kapasitas", nilai: "1 GB" },
+            { label: "Kecepatan", nilai: "PC3-8500S (1066 MT/s)" },
+            { label: "Konfigurasi", nilai: "1Rx8 (single rank)" },
+            { label: "Form factor", nilai: "SODIMM" }
+          ],
+          ringkas: "Modul laptop yang sezaman dengan komputer Core i3 di panel sebelah.",
+          deskripsi: [
+            "Satuan MT/s berarti megatransfer per detik, yaitu berapa juta kali data dipindahkan tiap detik. Angka ini lebih jujur daripada MHz untuk memori DDR, karena tiap detak memindahkan dua kali data.",
+            "Kode 1Rx8 berarti satu rank dengan delapan chip; modul dua rank punya dua kelompok chip yang diakses bergantian."
+          ]
+        },
+        {
+          id: "hw-sm-ddr4-sodimm",
+          nama: "SO-DIMM DDR4 4 GB",
+          namaPendek: "SO DDR4",
+          julukan: "Modul laptop terbaru di panel ini",
+          grup: "RAM Laptop",
+          foto: "public/assets/figures/hw-sm-ddr4-sodimm.jpg",
+          glyph: "card",
+          tahun: "2014",
+          kode: "SM · 21",
+          meta: [
+            { label: "Tipe", nilai: "DDR4 (PC4)" },
+            { label: "Kapasitas", nilai: "4 GB" },
+            { label: "Kecepatan", nilai: "PC4-2133P (2133 MT/s)" },
+            { label: "Konfigurasi", nilai: "1Rx8 (single rank)" },
+            { label: "Form factor", nilai: "SODIMM" }
+          ],
+          ringkas: "Penutup deretan: enam belas kali kapasitas modul laptop paling tua di panel ini.",
+          deskripsi: [
+            "Dari SO-DIMM DDR 256 MB sampai DDR4 4 GB, selisihnya enam belas kali lipat dalam ruang fisik yang sama persis.",
+            "Setelah DDR4, modul laptop mulai berganti ke bentuk yang lebih ringkas lagi, dan pada sebagian laptop memorinya bahkan disolder langsung ke papan sehingga tidak bisa diganti."
+          ]
+        }
+      ]
     },
     "panel-laptop-1": {
       nama: "Panel Komponen Laptop (1)",
+      judulPapan: "Laptop Pentium III",
       kategori: "Jalur Hardware",
       papan: "Panel 4",
+      periode: "Toshiba Portege A200, sekitar 2003",
+      satuan: "komponen",
+      tata: "lanskap",
+      muat: "penuh",
       gambar: "public/assets/collections/panel-laptop-1.jpg",
-      deskripsi: [
-        "Sebuah laptop dibongkar dan setiap bagiannya dipajang terpisah: engsel layar, motherboard, drive optik (CD/DVD), serta rangka keyboard beserta touchpad.",
-        "Panel ini memperlihatkan bahwa laptop berisi komponen yang sama dengan komputer desktop, hanya dirancang jauh lebih ringkas."
-        // TODO: panel ini belum difoto ulang dari dekat. Merek dan tipe laptop
-        // tertulis pada panel tetapi belum terbaca.
-      ],
+      intro: "Sebuah Toshiba Portege A200 dibongkar habis, lalu setiap bagiannya dipajang terpisah. Isinya ternyata sama saja dengan komputer meja: ada prosesor, memori, papan induk, penyimpanan. Bedanya hanya satu, semuanya harus muat dalam ruang setipis mungkin.",
+      catatan: "Foto tiap komponen diambil dari panel asli di Museum Mini FILKOM. Papan asli menuliskan kecepatan memori sebagai PC2700 (33MHz); angka yang tepat untuk PC2700 adalah DDR-333. Dua bagian, papan audio dan baterai CMOS, terlalu kecil untuk difoto terpisah sehingga tampil sebagai plakat katalog.",
       perluCek: true,
-      audio: null
+      audio: null,
+      item: [
+        {
+          id: "hw-l1-prosesor",
+          nama: "Prosesor Pentium III Mobile",
+          namaPendek: "Prosesor",
+          julukan: "Pentium III versi hemat daya",
+          grup: "Inti",
+          foto: "public/assets/figures/hw-l1-prosesor.jpg",
+          glyph: "die",
+          tahun: "1999",
+          kode: "L1 · 01",
+          meta: [
+            { label: "Model", nilai: "Intel Pentium III 1,2 GHz (Mobile)" },
+            { label: "FSB", nilai: "133 MHz" },
+            { label: "Cache L2", nilai: "512 KB" }
+          ],
+          ringkas: "Prosesor yang sama dengan komputer meja, dirancang ulang supaya hemat baterai.",
+          deskripsi: [
+            "Versi Mobile memakai inti yang sama dengan Pentium III desktop, tetapi tegangannya dapat diturunkan saat beban ringan. Tanpa itu, baterai laptop habis dalam hitungan menit.",
+            "Bandingkan dengan prosesor Pentium III di panel pertama jalur ini: bentuk dan soketnya berbeda, meski keluarganya sama."
+          ],
+          tahukah: "Kemampuan menurunkan kecepatan dan tegangan saat santai, yang dulu khusus prosesor laptop, kini dipakai hampir semua prosesor termasuk di komputer meja."
+        },
+        {
+          id: "hw-l1-memory",
+          nama: "Memori DDR 256 MB",
+          namaPendek: "Memori",
+          julukan: "Seperempat gigabita",
+          grup: "Inti",
+          foto: "public/assets/figures/hw-l1-memory.jpg",
+          glyph: "card",
+          tahun: "2003",
+          kode: "L1 · 02",
+          meta: [
+            { label: "Kapasitas", nilai: "256 MB" },
+            { label: "Tipe", nilai: "DDR" },
+            { label: "Kecepatan", nilai: "PC2700" }
+          ],
+          ringkas: "Satu modul memori untuk menjalankan Windows XP seluruhnya.",
+          deskripsi: [
+            "256 MB adalah ukuran yang wajar untuk laptop kelas ini pada masanya. Windows XP berjalan, asal tidak terlalu banyak program dibuka sekaligus.",
+            "Modul SO-DIMM seperti ini bisa dilihat berjajar lengkap pada panel Storage & Memory di sebelahnya."
+          ]
+        },
+        {
+          id: "hw-l1-motherboard",
+          nama: "Motherboard Laptop",
+          namaPendek: "Motherboard",
+          julukan: "Papan induk yang dilipat ke dalam",
+          grup: "Inti",
+          foto: "public/assets/figures/hw-l1-motherboard.jpg",
+          glyph: "card",
+          tahun: "2003",
+          kode: "L1 · 03",
+          meta: [
+            { label: "Bentuk", nilai: "Papan khusus, mengikuti rangka laptop" },
+            { label: "Ciri", nilai: "Hampir semua komponen disolder langsung" }
+          ],
+          ringkas: "Tidak ada slot panjang berderet seperti motherboard desktop.",
+          deskripsi: [
+            "Pada komputer meja, motherboard berbentuk persegi baku dengan deretan slot. Di laptop, papannya dipotong mengikuti ruang kosong di sekitar baterai, kipas, dan drive.",
+            "Karena bentuknya khusus per model, papan dari satu laptop hampir tidak pernah bisa dipasang ke laptop lain, bahkan dari merek yang sama."
+          ]
+        },
+        {
+          id: "hw-l1-hdd",
+          nama: "Hard Disk Drive Toshiba MK6025GAS",
+          namaPendek: "HDD",
+          julukan: "Penyimpanan 2,5 inci",
+          grup: "Penyimpanan",
+          foto: "public/assets/figures/hw-l1-hdd.jpg",
+          glyph: "card",
+          tahun: "2003",
+          kode: "L1 · 04",
+          meta: [
+            { label: "Model", nilai: "Toshiba MK6025GAS" },
+            { label: "Ukuran", nilai: "2,5 inci" },
+            { label: "Antarmuka", nilai: "IDE / ATA" },
+            { label: "Daya", nilai: "DC +5 V, 0,7 A" }
+          ],
+          ringkas: "Hard disk kecil berkabel pita lebar, sebelum era SATA.",
+          deskripsi: [
+            "IDE memakai kabel pita lebar berisi empat puluh empat jalur. Kabel selebar itu menyita ruang dan menghalangi aliran udara, dan itulah salah satu alasan SATA kemudian menggantikannya.",
+            "Drive seukuran ini bisa dilihat dalam keadaan terbuka pada panel Storage & Memory di sebelahnya."
+          ]
+        },
+        {
+          id: "hw-l1-dvd-rw",
+          nama: "Drive Optik DVD+RW",
+          namaPendek: "DVD+RW",
+          julukan: "Pembaca dan perekam cakram",
+          grup: "Penyimpanan",
+          foto: "public/assets/figures/hw-l1-dvd-rw.jpg",
+          glyph: "card",
+          tahun: "2003",
+          kode: "L1 · 05",
+          meta: [
+            { label: "Jenis", nilai: "Slim-type internal optical drive" },
+            { label: "Antarmuka", nilai: "ATAPI / IDE (PATA)" },
+            { label: "Daya", nilai: "DC 5 V" }
+          ],
+          ringkas: "Setengah tinggi drive desktop, supaya muat di badan laptop.",
+          deskripsi: [
+            "Drive slim dibuat setipis mungkin dengan mekanisme baki yang lebih rapat. Semua bagian bergeraknya harus bekerja dalam ruang kurang dari dua sentimeter.",
+            "Bagian ini adalah yang pertama hilang ketika laptop mulai dibuat makin tipis pada 2010-an."
+          ]
+        },
+        {
+          id: "hw-l1-wireless",
+          nama: "Kartu Wireless LAN Intel WM3B2200B",
+          namaPendek: "WiFi",
+          julukan: "Pemutus kabel jaringan",
+          grup: "Penyimpanan",
+          foto: "public/assets/figures/hw-l1-wireless.jpg",
+          glyph: "card",
+          tahun: "2003",
+          kode: "L1 · 06",
+          meta: [
+            { label: "Model", nilai: "Intel WM3B2200B" },
+            { label: "Antarmuka", nilai: "Mini PCI" },
+            { label: "Frekuensi", nilai: "2,4 GHz" },
+            { label: "Standar", nilai: "IEEE 802.11b/g" },
+            { label: "Kecepatan", nilai: "54 Mbps" }
+          ],
+          ringkas: "Kartu sebesar dua jari yang membuat laptop benar-benar portabel.",
+          deskripsi: [
+            "Sebelum ada kartu seperti ini, laptop tetap harus dicolok kabel untuk tersambung ke jaringan, sehingga sifat portabelnya hanya setengah.",
+            "Standar 802.11g memberi kecepatan 54 Mbps, dan kartu ini masih memakai soket Mini PCI yang kemudian digantikan Mini PCI Express."
+          ]
+        },
+        {
+          id: "hw-l1-heatsink",
+          nama: "Heatsink Laptop",
+          namaPendek: "Heatsink",
+          julukan: "Pendingin bersistem pipa",
+          grup: "Pendinginan",
+          foto: "public/assets/figures/hw-l1-heatsink.jpg",
+          glyph: "cpu",
+          tahun: "2003",
+          kode: "L1 · 07",
+          meta: [
+            { label: "Jenis", nilai: "Cooler system" },
+            { label: "Bentuk", nilai: "Blok logam dengan pipa panas" }
+          ],
+          ringkas: "Panas tidak dibuang di tempat, melainkan dipindahkan dulu ke tepi badan laptop.",
+          deskripsi: [
+            "Di komputer meja, heatsink duduk langsung di atas prosesor dan membuang panas di situ juga. Di laptop tidak ada ruang untuk itu.",
+            "Karena itu panas dipindahkan lewat pipa logam ke sisi badan laptop, baru di sana dibuang keluar oleh kipas. Itulah sebabnya laptop terasa panas di satu sisi saja."
+          ]
+        },
+        {
+          id: "hw-l1-cooling-fan",
+          nama: "Kipas Pendingin",
+          namaPendek: "Kipas",
+          julukan: "Kipas tiup samping",
+          grup: "Pendinginan",
+          foto: "public/assets/figures/hw-l1-cooling-fan.jpg",
+          glyph: "cpu",
+          tahun: "2003",
+          kode: "L1 · 08",
+          meta: [
+            { label: "Jenis", nilai: "Blower sentrifugal" },
+            { label: "Arah angin", nilai: "Menyamping, bukan ke bawah" }
+          ],
+          ringkas: "Bentuknya pipih dan meniup ke samping, bukan ke bawah seperti kipas desktop.",
+          deskripsi: [
+            "Kipas desktop menyedot udara dari atas dan meniupnya lurus ke bawah ke arah heatsink. Di laptop tidak ada ruang vertikal untuk itu.",
+            "Kipas blower menyedot dari atas lalu membelokkan udara sembilan puluh derajat ke samping, langsung melewati sirip di ujung pipa panas dan keluar lewat lubang di sisi badan."
+          ]
+        },
+        {
+          id: "hw-l1-screen",
+          nama: "Panel Layar",
+          namaPendek: "Layar",
+          julukan: "Bagian paling rapuh",
+          grup: "Badan",
+          foto: "public/assets/figures/hw-l1-screen.jpg",
+          glyph: "console",
+          tahun: "2003",
+          kode: "L1 · 09",
+          meta: [
+            { label: "Jenis", nilai: "Panel LCD" },
+            { label: "Penerangan", nilai: "Lampu latar CCFL" }
+          ],
+          ringkas: "Layar LCD era ini masih diterangi lampu neon mini, bukan LED.",
+          deskripsi: [
+            "Di belakang panel ada tabung lampu CCFL setipis pensil yang menyala sepanjang tepi layar. Cahayanya disebar merata oleh lembaran plastik di belakang piksel.",
+            "Lampu CCFL butuh tegangan tinggi, sehingga ada papan inverter kecil khusus untuk menyalakannya. LED kemudian menggantikannya karena lebih hemat, lebih tipis, dan menyala seketika."
+          ]
+        },
+        {
+          id: "hw-l1-hinges",
+          nama: "Engsel Layar",
+          namaPendek: "Engsel",
+          julukan: "Bagian yang paling sering patah",
+          grup: "Badan",
+          foto: "public/assets/figures/hw-l1-hinges.jpg",
+          glyph: "card",
+          tahun: "2003",
+          kode: "L1 · 10",
+          meta: [
+            { label: "Bahan", nilai: "Logam" },
+            { label: "Fungsi", nilai: "Penopang layar sekaligus jalur kabel" }
+          ],
+          ringkas: "Sepasang logam yang menanggung beban setiap kali laptop dibuka dan ditutup.",
+          deskripsi: [
+            "Engsel bukan hanya penopang. Kabel layar, kabel webcam, dan kabel antena WiFi semuanya lewat melalui lubang di dalamnya.",
+            "Karena itu engsel yang longgar atau patah sering berakibat lebih jauh daripada sekadar layar yang goyang: kabel yang tertekuk berulang kali lama-lama putus."
+          ]
+        },
+        {
+          id: "hw-l1-chasing",
+          nama: "Rangka Keyboard dan Palmrest",
+          namaPendek: "Rangka",
+          julukan: "Bagian yang disentuh pengguna",
+          grup: "Badan",
+          foto: "public/assets/figures/hw-l1-chasing.jpg",
+          glyph: "keyboard",
+          tahun: "2003",
+          kode: "L1 · 11",
+          meta: [
+            { label: "Isi", nilai: "Keyboard, touchpad, sandaran tangan" },
+            { label: "Ciri khas", nilai: "Penunjuk batang di tengah keyboard" }
+          ],
+          ringkas: "Keyboard, touchpad, dan sandaran tangan menyatu sebagai satu bagian.",
+          deskripsi: [
+            "Pada laptop, keyboard bukan alat terpisah melainkan satu lapis dengan badan. Tombolnya sangat pendek jaraknya karena harus muat dalam ketebalan beberapa milimeter.",
+            "Seri Portege menyediakan dua alat penunjuk sekaligus: touchpad di bawah dan penunjuk batang kecil di tengah keyboard, untuk pengguna yang tidak ingin memindahkan jari dari posisi mengetik."
+          ]
+        },
+        {
+          id: "hw-l1-battery",
+          nama: "Baterai Toshiba PA3364U-1BAS",
+          namaPendek: "Baterai",
+          julukan: "Sumber tenaga lepas kabel",
+          grup: "Daya",
+          foto: "public/assets/figures/hw-l1-battery.jpg",
+          glyph: "card",
+          tahun: "2003",
+          kode: "L1 · 12",
+          meta: [
+            { label: "Model", nilai: "Toshiba Li-ion Battery Pack PA3364U-1BAS" },
+            { label: "Jenis", nilai: "Lithium-ion" },
+            { label: "Tegangan", nilai: "DC 10,8 V" },
+            { label: "Kapasitas", nilai: "4400 mAh" }
+          ],
+          ringkas: "Tiga sel lithium-ion yang disusun seri di dalam satu cangkang.",
+          deskripsi: [
+            "Satu sel lithium-ion menghasilkan sekitar 3,6 volt. Tegangan 10,8 volt pada baterai ini berarti tiga sel disusun berderet.",
+            "Baterai adalah bagian laptop yang paling cepat menua. Komponen lain bisa bertahan puluhan tahun, sementara baterai kehilangan kapasitas sejak hari pertama dipakai."
+          ]
+        },
+        {
+          id: "hw-l1-audio-board",
+          nama: "Papan Audio",
+          namaPendek: "Papan Audio",
+          julukan: "Terlalu kecil untuk difoto",
+          grup: "Daya",
+          glyph: "card",
+          tahun: "2003",
+          kode: "L1 · 13",
+          meta: [
+            { label: "Port", nilai: "Jack audio (mic & headphone)" },
+            { label: "Isi lain", nilai: "Konektor kabel audio" },
+            { label: "Pengeras suara", nilai: "Speaker internal kecil (buzzer/piezo)" }
+          ],
+          ringkas: "Papan kecil berisi lubang mikrofon, lubang headphone, dan pengeras suara mungil.",
+          deskripsi: [
+            "Lubang audio ditaruh di papan terpisah supaya posisinya bisa menempel tepat di tepi badan, tanpa memaksa motherboard dibuat lebih lebar.",
+            "Ukurannya terlalu kecil untuk dipotong dari foto panel dengan hasil yang jelas, sehingga di sini ditampilkan sebagai plakat katalog."
+          ]
+        },
+        {
+          id: "hw-l1-backup-battery",
+          nama: "Baterai Cadangan CMOS",
+          namaPendek: "Baterai CMOS",
+          julukan: "Penjaga jam dan setelan",
+          grup: "Daya",
+          glyph: "card",
+          tahun: "2003",
+          kode: "L1 · 14",
+          meta: [
+            { label: "Jenis", nilai: "CMOS Battery (baterai BIOS)" },
+            { label: "Fungsi", nilai: "Menjaga jam dan setelan saat laptop mati" }
+          ],
+          ringkas: "Baterai sekecil kelereng yang membuat jam komputer tetap jalan saat dimatikan.",
+          deskripsi: [
+            "Setelan BIOS dan jam internal disimpan di memori yang butuh listrik terus-menerus, meski hanya sedikit sekali. Baterai inilah yang menyuplainya.",
+            "Ketika baterai ini habis, gejalanya khas: jam komputer kembali ke tahun yang jauh setiap kali dinyalakan."
+          ],
+          tahukah: "Pada komputer meja, baterai ini berbentuk koin perak di motherboard yang mudah dilihat. Di laptop, bentuknya dibungkus plastik dan diselipkan di sela-sela badan."
+        }
+      ]
     },
     "panel-laptop-2": {
       nama: "Panel Komponen Laptop (2)",
+      judulPapan: "Laptop AMD Turion",
       kategori: "Jalur Hardware",
       papan: "Panel 5",
+      periode: "Acer Aspire 4520, sekitar 2007",
+      satuan: "komponen",
+      tata: "lanskap",
+      muat: "penuh",
       gambar: "public/assets/collections/panel-laptop-2.jpg",
-      deskripsi: [
-        "Laptop kedua dibongkar untuk menunjukkan baterai, kartu WiFi dan Bluetooth, hard disk 2,5 inci, drive optik, motherboard, dan keyboard.",
-        "Setiap komponen diberi keterangan singkat mengenai fungsi dan spesifikasinya."
-        // TODO: panel ini belum difoto ulang dari dekat. Merek dan tipe laptop
-        // belum terbaca.
-      ],
+      intro: "Acer Aspire 4520, sekitar empat tahun lebih muda daripada laptop di panel sebelumnya. Perbandingan keduanya menunjukkan apa yang berubah dalam waktu sesingkat itu: dua inti prosesor, penyimpanan empat kali lipat, dan papan-papan kecil yang makin terpisah dari papan induknya.",
+      catatan: "Foto tiap komponen diambil dari panel asli di Museum Mini FILKOM. Dua keterangan pada papan perlu dicek: kecepatan putar hard disk tertulis 55400 RPM (seharusnya 5400 RPM), dan form factor RAM tertulis \u201cDIMM (untuk desktop pc)\u201d padahal modul laptop memakai SODIMM.",
       perluCek: true,
-      audio: null
+      audio: null,
+      item: [
+        {
+          id: "hw-l2-prosesor",
+          nama: "Prosesor AMD Turion 64 X2 TL-60",
+          namaPendek: "Prosesor",
+          julukan: "Dua inti di laptop",
+          grup: "Inti",
+          foto: "public/assets/figures/hw-l2-prosesor.jpg",
+          glyph: "die",
+          tahun: "2007",
+          kode: "L2 · 01",
+          meta: [
+            { label: "Model", nilai: "AMD Turion 64 X2 TL-60" },
+            { label: "Kecepatan", nilai: "2,0 GHz" },
+            { label: "FSB", nilai: "800 MHz (HyperTransport)" },
+            { label: "Soket", nilai: "S1 (S1g1)" }
+          ],
+          ringkas: "Jawaban AMD untuk prosesor laptop dua inti, pesaing Core 2 Duo.",
+          deskripsi: [
+            "Tanda X2 pada namanya berarti dua inti. Empat tahun sebelumnya, laptop di panel sebelah masih memakai satu inti; di sini dua pekerjaan berat bisa berjalan benar-benar bersamaan.",
+            "Angka 64 menunjuk pada dukungan 64-bit, yang memungkinkan komputer memakai memori lebih dari empat gigabita."
+          ],
+          tahukah: "HyperTransport adalah jalur penghubung rancangan AMD yang menggantikan bus depan tradisional. Intel kemudian memakai pendekatan serupa dengan nama QuickPath."
+        },
+        {
+          id: "hw-l2-motherboard",
+          nama: "Motherboard Acer",
+          namaPendek: "Motherboard",
+          julukan: "Papan induk bentuk khusus",
+          grup: "Inti",
+          foto: "public/assets/figures/hw-l2-motherboard.jpg",
+          glyph: "card",
+          tahun: "2007",
+          kode: "L2 · 02",
+          meta: [
+            { label: "Model", nilai: "HP 486542-001" },
+            { label: "Soket", nilai: "S1" },
+            { label: "Memori", nilai: "DDR2" },
+            { label: "Chipset", nilai: "AMD M780G + SB700" }
+          ],
+          ringkas: "Papan induk dengan grafis yang sudah menyatu di chipsetnya.",
+          deskripsi: [
+            "Chipset M780G sudah membawa pengolah grafis di dalamnya, sehingga laptop ini tidak perlu kartu grafis terpisah sama sekali.",
+            "Nomor model yang tercetak pada papan ini berawalan HP, sedangkan laptopnya bermerek Acer. Penomoran seperti itu bisa terjadi karena papan dibuat oleh pabrik pihak ketiga yang sama; sebaiknya dicocokkan ulang dengan papan aslinya."
+          ]
+        },
+        {
+          id: "hw-l2-ram",
+          nama: "RAM DDR2 2 GB",
+          namaPendek: "RAM",
+          julukan: "Delapan kali memori panel sebelah",
+          grup: "Inti",
+          foto: "public/assets/figures/hw-l2-ram.jpg",
+          glyph: "card",
+          tahun: "2007",
+          kode: "L2 · 03",
+          meta: [
+            { label: "Tipe", nilai: "DDR2 SDRAM" },
+            { label: "Kapasitas", nilai: "2 GB" },
+            { label: "Kecepatan", nilai: "PC2-6400 (800 MHz)" },
+            { label: "Tegangan", nilai: "1,8 V" }
+          ],
+          ringkas: "Dari 256 MB ke 2 GB hanya dalam empat tahun.",
+          deskripsi: [
+            "Laptop Pentium III di panel sebelah membawa 256 MB. Laptop ini membawa delapan kali lipatnya, dengan selisih usia hanya sekitar empat tahun.",
+            "Papan asli menuliskan form factor modul ini sebagai DIMM untuk desktop. Modul yang terpasang di laptop sebenarnya SODIMM, yang papannya lebih pendek."
+          ]
+        },
+        {
+          id: "hw-l2-hdd",
+          nama: "Hard Disk Drive Toshiba MQ01ABF032",
+          namaPendek: "HDD",
+          julukan: "Tiga ratus dua puluh gigabita",
+          grup: "Penyimpanan",
+          foto: "public/assets/figures/hw-l2-hdd.jpg",
+          glyph: "card",
+          tahun: "2007",
+          kode: "L2 · 04",
+          meta: [
+            { label: "Merk", nilai: "Toshiba" },
+            { label: "Model", nilai: "MQ01ABF032" },
+            { label: "Kapasitas", nilai: "320 GB" },
+            { label: "Ukuran", nilai: "2,5 inci" },
+            { label: "Antarmuka", nilai: "SATA" },
+            { label: "Kecepatan rotasi", nilai: "5400 RPM" }
+          ],
+          ringkas: "Sudah memakai SATA, tidak lagi kabel pita lebar IDE.",
+          deskripsi: [
+            "Perubahan dari IDE ke SATA terlihat langsung pada konektornya: dari deretan empat puluh empat pin menjadi dua konektor pipih yang jauh lebih kecil.",
+            "Papan asli menuliskan kecepatan putarnya 55400 RPM. Angka yang wajar dan umum untuk hard disk laptop adalah 5400 RPM."
+          ]
+        },
+        {
+          id: "hw-l2-optical",
+          nama: "Drive Optik Sony NEC Optiarc AD-7530B",
+          namaPendek: "Optical",
+          julukan: "Perekam DVD dan CD",
+          grup: "Penyimpanan",
+          foto: "public/assets/figures/hw-l2-optical.jpg",
+          glyph: "card",
+          tahun: "2007",
+          kode: "L2 · 05",
+          meta: [
+            { label: "Model", nilai: "Sony NEC Optiarc AD-7530B" },
+            { label: "Jenis", nilai: "DVD/CD Rewritable Drive (RW)" },
+            { label: "Daya", nilai: "5 V, 1,5 A" },
+            { label: "Antarmuka", nilai: "SATA slimline" }
+          ],
+          ringkas: "Huruf RW berarti cakramnya bisa ditulis ulang, bukan sekali pakai.",
+          deskripsi: [
+            "Drive ini tidak hanya membaca. Lasernya bisa diatur ke daya lebih tinggi untuk mengubah lapisan khusus pada cakram kosong, dan mengubahnya kembali jika isinya mau dihapus.",
+            "Pada masa itu, kemampuan membakar DVD adalah cara paling murah untuk mencadangkan data atau membagikan berkas besar."
+          ]
+        },
+        {
+          id: "hw-l2-wifi",
+          nama: "Kartu Mini PCIe WiFi dan Bluetooth",
+          namaPendek: "WiFi",
+          julukan: "Dua radio dalam satu kartu",
+          grup: "Penyimpanan",
+          foto: "public/assets/figures/hw-l2-wifi.jpg",
+          glyph: "card",
+          tahun: "2007",
+          kode: "L2 · 06",
+          meta: [
+            { label: "Jenis", nilai: "Wireless LAN + Bluetooth Combo Card" },
+            { label: "Antarmuka", nilai: "Mini PCI Express" },
+            { label: "Antena", nilai: "2 port u.FL" }
+          ],
+          ringkas: "WiFi dan Bluetooth digabung di satu kartu untuk menghemat ruang.",
+          deskripsi: [
+            "Keduanya sama-sama bekerja di pita 2,4 GHz, sehingga masuk akal menyatukannya dalam satu chip dan satu kartu daripada memakai dua slot terpisah.",
+            "Dua konektor kecil di tepinya adalah tempat kabel antena. Kabel itu memanjang ke atas melewati engsel dan berakhir di sisi kiri dan kanan bingkai layar, karena di sana sinyalnya paling leluasa."
+          ]
+        },
+        {
+          id: "hw-l2-cooling",
+          nama: "Modul Kipas dan Heatsink",
+          namaPendek: "Pendingin",
+          julukan: "Pipa panas tembaga",
+          grup: "Pendinginan",
+          foto: "public/assets/figures/hw-l2-cooling.jpg",
+          glyph: "cpu",
+          tahun: "2007",
+          kode: "L2 · 07",
+          meta: [
+            { label: "Model kipas", nilai: "ADDA AB7005HX-LD3" },
+            { label: "Tegangan", nilai: "DC 5 V" },
+            { label: "Arus", nilai: "0,40 A" },
+            { label: "Heatsink", nilai: "Heatpipe tembaga" }
+          ],
+          ringkas: "Kipas dan pipa panas dijadikan satu rakitan yang bisa dilepas utuh.",
+          deskripsi: [
+            "Pipa tembaga di dalamnya bukan logam padat. Di dalamnya ada sedikit cairan yang menguap di ujung panas, mengalir ke ujung dingin, mengembun, lalu kembali lagi. Siklus itu memindahkan panas jauh lebih cepat daripada logam biasa.",
+            "Bandingkan dengan pendingin di panel sebelah: fungsinya sama, tetapi di sini kipas dan pipa sudah dirakit menjadi satu bagian yang dilepas sekaligus."
+          ]
+        },
+        {
+          id: "hw-l2-lcd",
+          nama: "Panel LCD 14 Inci",
+          namaPendek: "LCD",
+          julukan: "Layar lebar dengan webcam",
+          grup: "Badan",
+          foto: "public/assets/figures/hw-l2-lcd.jpg",
+          glyph: "console",
+          tahun: "2007",
+          kode: "L2 · 08",
+          meta: [
+            { label: "Ukuran", nilai: "14 inci LCD TFT" },
+            { label: "Resolusi", nilai: "WXGA 1280 × 800" },
+            { label: "Kamera", nilai: "Crystal Eye (webcam internal)" }
+          ],
+          ringkas: "Layar lebar 16:10, dan untuk pertama kalinya ada kamera di bingkainya.",
+          deskripsi: [
+            "Resolusi 1280 × 800 berbanding 16:10, lebih lebar daripada layar 4:3 di panel sebelah. Perubahan itu menyusul film dan video yang memang berformat lebar.",
+            "Webcam yang tertanam di bingkai atas kini terasa biasa saja, tetapi pada 2007 itu masih fitur yang disebut khusus dalam iklan."
+          ]
+        },
+        {
+          id: "hw-l2-keyboard",
+          nama: "Keyboard dan Palmrest",
+          namaPendek: "Keyboard",
+          julukan: "Permukaan yang disentuh",
+          grup: "Badan",
+          foto: "public/assets/figures/hw-l2-keyboard.jpg",
+          glyph: "keyboard",
+          tahun: "2007",
+          kode: "L2 · 09",
+          meta: [
+            { label: "Isi", nilai: "Keyboard, touchpad, sandaran tangan" },
+            { label: "Ciri", nilai: "Touchpad dengan area gulir di tepi" }
+          ],
+          ringkas: "Hanya touchpad, tanpa penunjuk batang seperti laptop panel sebelah.",
+          deskripsi: [
+            "Laptop Portege di panel sebelah menyediakan dua alat penunjuk. Di sini hanya ada touchpad, yang saat itu sudah cukup baik sehingga penunjuk batang mulai ditinggalkan di laptop konsumen.",
+            "Tepi kanan touchpad berfungsi sebagai area gulir, pengganti roda gulir pada mouse."
+          ]
+        },
+        {
+          id: "hw-l2-battery",
+          nama: "Baterai Acer AS07A31",
+          namaPendek: "Baterai",
+          julukan: "Enam sel lithium-ion",
+          grup: "Daya",
+          foto: "public/assets/figures/hw-l2-battery.jpg",
+          glyph: "card",
+          tahun: "2007",
+          kode: "L2 · 10",
+          meta: [
+            { label: "Model", nilai: "AS07A31" },
+            { label: "Jenis", nilai: "SANYO Lithium-Ion Battery Pack" },
+            { label: "Tegangan", nilai: "11,1 V" },
+            { label: "Kapasitas", nilai: "4000 mAh" }
+          ],
+          ringkas: "Bentuk batang panjang yang dikunci di sisi belakang badan laptop.",
+          deskripsi: [
+            "Tegangan 11,1 volt menunjukkan tiga sel disusun berderet, sama seperti baterai di panel sebelah.",
+            "Baterai lepas-pasang seperti ini sudah jarang sekarang. Laptop masa kini umumnya memakai baterai yang disekrup di dalam, sehingga menggantinya berarti membuka seluruh badan."
+          ]
+        },
+        {
+          id: "hw-l2-daughterboard",
+          nama: "Daughterboard Port USB dan LAN",
+          namaPendek: "Daughterboard",
+          julukan: "Papan port di tepi badan",
+          grup: "Papan Kecil",
+          foto: "public/assets/figures/hw-l2-daughterboard.jpg",
+          glyph: "card",
+          tahun: "2007",
+          kode: "L2 · 11",
+          meta: [
+            { label: "Port", nilai: "2× USB Type-A, 1× RJ-45 (LAN) Ethernet" },
+            { label: "Model", nilai: "HannStar J MV-4" }
+          ],
+          ringkas: "Papan terpisah yang membawa port ke sisi badan laptop.",
+          deskripsi: [
+            "Istilah daughterboard berarti papan anak: papan kecil yang menempel pada papan induk lewat kabel pita, bukan berdiri sendiri.",
+            "Alasannya praktis. Port harus persis di lubang pada casing, dan menaruhnya di papan terpisah jauh lebih mudah daripada memaksa motherboard membentang sampai ke tepi."
+          ]
+        },
+        {
+          id: "hw-l2-audio-pcb",
+          nama: "Papan Antarmuka Audio",
+          namaPendek: "Papan Audio",
+          julukan: "Tiga lubang berwarna",
+          grup: "Papan Kecil",
+          foto: "public/assets/figures/hw-l2-audio-pcb.jpg",
+          glyph: "card",
+          tahun: "2007",
+          kode: "L2 · 12",
+          meta: [
+            { label: "Port", nilai: "Jack audio 3,5 mm" },
+            { label: "Biru", nilai: "Line-in" },
+            { label: "Merah muda", nilai: "Mic-in" },
+            { label: "Hijau", nilai: "Audio-out / speaker" }
+          ],
+          ringkas: "Warna lubangnya mengikuti standar yang sama dengan komputer meja.",
+          deskripsi: [
+            "Biru, merah muda, dan hijau bukan pilihan sembarangan. Ketiganya mengikuti standar warna PC97 yang disusun supaya pengguna tidak perlu membaca tulisan kecil di belakang komputer.",
+            "Standar itu lahir untuk komputer meja, lalu ikut terbawa ke laptop, meski di laptop lubangnya ada di sisi badan dan mudah terlihat."
+          ]
+        },
+        {
+          id: "hw-l2-power-button",
+          nama: "Papan Tombol Daya",
+          namaPendek: "Tombol Daya",
+          julukan: "Enam tombol dan enam lampu",
+          grup: "Papan Kecil",
+          foto: "public/assets/figures/hw-l2-power-button.jpg",
+          glyph: "card",
+          tahun: "2007",
+          kode: "L2 · 13",
+          meta: [
+            { label: "Tombol", nilai: "6 switch (sw1 – sw6)" },
+            { label: "Indikator", nilai: "6 LED (LED1 – LED6)" },
+            { label: "Sambungan", nilai: "Konektor pita fleksibel" },
+            { label: "Model", nilai: "HannStar J MV-4, PCB ID DA0Z03PI6E0 REV:E" }
+          ],
+          ringkas: "Bukan hanya tombol daya: ada enam tombol pintas sekaligus.",
+          deskripsi: [
+            "Laptop era ini gemar menaruh deretan tombol pintas di atas keyboard: menyalakan WiFi, membuka peramban, mengatur suara, dan seterusnya.",
+            "Enam lampu LED di sebelahnya menunjukkan status daya, pengisian baterai, aktivitas hard disk, dan radio nirkabel."
+          ]
+        },
+        {
+          id: "hw-l2-speaker",
+          nama: "Pengeras Suara Internal",
+          namaPendek: "Speaker",
+          julukan: "Sepasang, bukan satu",
+          grup: "Papan Kecil",
+          foto: "public/assets/figures/hw-l2-speaker.jpg",
+          glyph: "card",
+          tahun: "2007",
+          kode: "L2 · 14",
+          meta: [
+            { label: "Tipe", nilai: "Stereo" },
+            { label: "Konektor", nilai: "4 pin" }
+          ],
+          ringkas: "Dua unit kecil yang diselipkan di bawah sandaran tangan.",
+          deskripsi: [
+            "Laptop panel sebelah hanya punya satu pengeras suara mungil sekelas buzzer. Di sini sudah sepasang, kiri dan kanan, sehingga suara stereo benar-benar terdengar terpisah.",
+            "Ruang di dalam laptop terlalu sempit untuk kotak resonansi, dan itulah sebabnya suara bas dari pengeras suara laptop hampir selalu terasa tipis."
+          ]
+        }
+      ]
     },
     /* ----------------------------------------------------------------
        PAPAN JALUR SEJARAH (tampilan kartu per item)

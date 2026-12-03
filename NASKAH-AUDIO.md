@@ -61,9 +61,9 @@ sesuai tabel berikut. Semua sekarang masih bernilai `null`.
 | 3 | `plakat-museum.mp3` | `collections["plakat-museum"].audio` | 40 detik |
 | 4 | `panel-pentium-4.mp3` | `collections["panel-pentium-4"].audio` | 60 detik |
 | 5 | `panel-core-i3.mp3` | `collections["panel-core-i3"].audio` | 60 detik |
-| 6 | `panel-storage-memory.mp3` | `collections["panel-storage-memory"].audio` | 45 detik |
-| 7 | `panel-laptop-1.mp3` | `collections["panel-laptop-1"].audio` | 45 detik |
-| 8 | `panel-laptop-2.mp3` | `collections["panel-laptop-2"].audio` | 45 detik |
+| 6 | `panel-storage-memory.mp3` | `collections["panel-storage-memory"].audio` | 70 detik |
+| 7 | `panel-laptop-1.mp3` | `collections["panel-laptop-1"].audio` | 60 detik |
+| 8 | `panel-laptop-2.mp3` | `collections["panel-laptop-2"].audio` | 60 detik |
 | 9 | `pioneers-1.mp3` | `collections["pioneers-babbage-turing-hopper"].audio` | 60 detik |
 | 10 | `pioneers-2.mp3` | `collections["pioneers-neumann-bernerslee-ritchie"].audio` | 60 detik |
 | 11 | `komputer-generasi-awal.mp3` | `collections["komputer-generasi-awal"].audio` | 60 detik |
@@ -83,13 +83,13 @@ Contoh satu barisnya:
 }
 ```
 
-Total sekitar **13 menit** rekaman.
+Total sekitar **14 menit** rekaman.
 
 ### Narasi per item (opsional)
 
 Setiap item di dalam papan juga bisa punya narasinya sendiri lewat properti
 `audio` pada item itu. Bila ada, narasi item yang dipakai; bila tidak, jatuh ke
-narasi papannya. Tetapi itu berarti 46 rekaman, jadi sebaiknya dikerjakan nanti
+narasi papannya. Tetapi itu berarti lebih dari seratus rekaman, jadi sebaiknya dikerjakan nanti
 dan hanya untuk item yang benar-benar perlu.
 
 ---
@@ -241,58 +241,73 @@ bahasan.
 
 ### 6. `panel-storage-memory.mp3` — Panel 3: Storage & Memory
 
-> Panel ini dibagi dua. ///
+> Panel ini memajang dua hal yang sering tertukar. ///
 >
-> Bagian atas adalah Storage Device, // tempat data disimpan dan tetap tersimpan
-> meskipun komputer dimatikan. // Di sana terpajang cakram optik, // hard disk
-> yang sengaja dibuka tutupnya sehingga piringan dan lengan bacanya terlihat, //
-> serta SSD yang sama sekali tidak punya bagian bergerak. ///
+> Bagian atas adalah Storage Device, // tempat data disimpan dan tetap ada
+> meskipun listrik padam. // Urutannya dari yang paling tua: // disket tiga
+> setengah inci berkapasitas satu koma empat empat megabita, // cakram CD, //
+> hard disk yang sengaja dibuka tutupnya sehingga piringan dan lengan bacanya
+> terlihat, // lalu SSD yang sama sekali tidak punya bagian bergerak. ///
 >
-> Bagian bawah adalah Memory Device, berisi deretan modul RAM dari beberapa
-> generasi. // RAM bekerja sebaliknya: // sangat cepat, tetapi isinya hilang
-> begitu listrik padam. ///
+> Perhatikan dua benda di ujung kanan. // SSD berkapasitas lima ratus gigabita,
+> // dan di sebelahnya sebatang NVMe sebesar permen karet berkapasitas lima
+> ratus dua belas gigabita. // Batang kecil itu menyimpan lebih dari tiga ratus
+> ribu disket. ///
 >
-> Dijajarkan seperti ini, satu pola langsung terlihat. // Dari generasi ke
-> generasi, bentuk fisiknya nyaris tidak berubah atau malah mengecil, //
-> sementara kapasitasnya naik berlipat-lipat.
+> Bagian bawah adalah Memory Device. // Memori bekerja sebaliknya: // sangat
+> cepat, tetapi isinya hilang begitu listrik padam. // Di sebelah kiri ada
+> chip-chip memori dari era 1980-an dan 1990-an, // di tengah deretan modul
+> untuk komputer meja, // dan di kanan deretan modul laptop yang isinya sama
+> tetapi papannya dipotong pendek. ///
+>
+> Dijajarkan seperti ini, satu pola langsung terlihat. // Dari SDRAM seratus
+> dua puluh delapan megabita sampai DDR4 empat gigabita, // kapasitasnya naik
+> tiga puluh dua kali // sementara ukuran fisiknya sama sekali tidak berubah.
 
 ---
 
-### 7. `panel-laptop-1.mp3` — Panel 4: Komponen Laptop (1)
+### 7. `panel-laptop-1.mp3` — Panel 4: Laptop Pentium III
 
-> Sebuah laptop dibongkar habis, // lalu setiap bagiannya dipajang terpisah di
-> panel ini. ///
+> Sebuah Toshiba Portege A200 dibongkar habis, // lalu setiap bagiannya
+> dipajang terpisah. ///
 >
-> Ada engsel layar, // motherboard, // drive optik untuk CD dan DVD, // serta
-> rangka keyboard lengkap dengan touchpad-nya. ///
+> Isinya ternyata sama saja dengan komputer meja. // Ada prosesor Pentium III
+> satu koma dua gigahertz, // memori dua ratus lima puluh enam megabita, //
+> papan induk, // hard disk dua setengah inci, // dan drive DVD. // Bedanya
+> hanya satu: // semuanya harus muat dalam ruang setipis mungkin. ///
 >
-> Yang menarik dari panel ini bukan komponennya satu per satu, // melainkan apa
-> yang terlihat begitu semuanya dijejer. // Isi laptop pada dasarnya sama persis
-> dengan isi komputer desktop: // ada prosesor, ada memori, ada papan induk, ada
-> penyimpanan. // Bedanya hanya satu: // semuanya dirancang supaya muat dalam
-> ruang setipis mungkin. ///
+> Perhatikan pendinginnya. // Di komputer meja, heatsink duduk langsung di atas
+> prosesor dan membuang panas di situ juga. // Di laptop tidak ada ruang untuk
+> itu, // jadi panas dipindahkan lebih dulu lewat pipa logam ke tepi badan, //
+> baru di sana ditiup keluar oleh kipas. // Itulah sebabnya laptop terasa panas
+> di satu sisi saja. ///
 >
-> Itulah sebabnya komponen laptop jarang bisa ditukar antar merek, // bahkan
-> antar model dari merek yang sama.
+> Perhatikan juga kartu wireless LAN sebesar dua jari itu. // Sebelum ada kartu
+> seperti itu, laptop tetap harus dicolok kabel untuk tersambung ke jaringan,
+> // sehingga sifat portabelnya baru setengah jalan.
 
 ---
 
-### 8. `panel-laptop-2.mp3` — Panel 5: Komponen Laptop (2)
+### 8. `panel-laptop-2.mp3` — Panel 5: Laptop AMD Turion
 
-> Laptop kedua dibongkar untuk menunjukkan bagian-bagian yang tidak ada di panel
-> sebelumnya. ///
+> Panel terakhir Jalur Hardware memajang Acer Aspire 4520, // sekitar empat
+> tahun lebih muda daripada laptop di panel sebelumnya. ///
 >
-> Di sini terlihat baterai, // kartu WiFi dan Bluetooth, // hard disk berukuran
-> dua setengah inci, // drive optik, // motherboard, // dan keyboard. ///
+> Dalam waktu sesingkat itu, yang berubah cukup banyak. // Prosesornya kini dua
+> inti: AMD Turion 64 X2. // Memorinya delapan kali lipat, dari dua ratus lima
+> puluh enam megabita menjadi dua gigabita. // Hard disknya tiga ratus dua
+> puluh gigabita dan sudah memakai SATA, // tidak lagi kabel pita lebar seperti
+> laptop sebelah. ///
 >
-> Perhatikan kartu WiFi-nya. // Ukurannya hanya sebesar dua jari, // padahal
-> benda kecil itulah yang membuat laptop tidak perlu lagi dicolok kabel
-> jaringan. ///
+> Yang menarik justru papan-papan kecil di bagian bawah panel. // Ada papan
+> port USB dan jaringan, // papan audio dengan tiga lubang berwarna, // papan
+> tombol daya dengan enam tombol dan enam lampu, // dan sepasang pengeras suara
+> stereo. ///
 >
-> Perhatikan juga hard disk-nya: // dua setengah inci, // lebih kecil daripada
-> hard disk komputer desktop yang berukuran tiga setengah inci. // Ruang di
-> dalam laptop jauh lebih sempit, // dan hampir setiap komponen di panel ini
-> adalah hasil penyesuaian terhadap keterbatasan itu.
+> Semuanya sengaja dipisah dari papan induk. // Alasannya praktis: // port
+> harus persis di lubang pada casing, // dan menaruhnya di papan kecil
+> tersendiri jauh lebih mudah daripada memaksa papan induk membentang sampai ke
+> tepi badan.
 
 ---
 
@@ -464,10 +479,8 @@ bahasan.
 
 ## 5. Catatan
 
-- Naskah nomor 6, 7, dan 8 sengaja ditulis umum. Ketiga panel itu
-  (Storage & Memory dan dua panel laptop) belum difoto dari dekat, sehingga
-  keterangan yang tercetak di papannya belum terbaca. Setelah panelnya difoto
-  ulang dan datanya dilengkapi, naskah ketiganya sebaiknya ditulis ulang supaya
-  sedetail naskah panel 1 dan 2.
+- Seluruh panel Jalur Hardware kini sudah difoto dari dekat, sehingga naskah
+  nomor 4 sampai 8 semuanya mengacu pada benda dan angka yang benar-benar
+  tertulis di papan.
 - Naskah nomor 5 menyebutkan kartu grafis GeForce 210 yang tidak ada di
   tempatnya. Kalau kartunya nanti dipasang kembali, buang kalimat terakhirnya.

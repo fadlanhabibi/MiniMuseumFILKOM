@@ -160,6 +160,9 @@ difoto dari dekat:
 | `keyboard-mouse` | 4 | 10 perangkat | foto (DATAR plakat), 2 kelompok |
 | `panel-pentium-4` | HW 1 | 11 komponen | foto panel, 3 kelompok, 1 tabel |
 | `panel-core-i3` | HW 2 | 12 komponen | foto panel (GeForce 210 plakat), 3 kelompok, 1 tabel |
+| `panel-storage-memory` | HW 3 | 21 komponen | foto panel, 4 kelompok |
+| `panel-laptop-1` | HW 4 | 14 komponen | foto panel (2 plakat), 4 kelompok |
+| `panel-laptop-2` | HW 5 | 14 komponen | foto panel, 5 kelompok |
 
 Simpan gambar di `public/assets/figures/`. Potret tokoh memakai rasio potret
 (sisi terpanjang sekitar 800 px), foto mesin memakai rasio lanskap (lebar
@@ -218,10 +221,15 @@ luar, sehingga tidak ada baris kredit. Spesifikasi pada `meta` disalin apa
 adanya dari keterangan yang tercetak di panel.
 
 Panel 3 sampai 5 (`panel-storage-memory`, `panel-laptop-1`, `panel-laptop-2`)
-masih memakai tampilan panel lama dengan satu foto, karena foto yang ada baru
-potongan dari pano 360 dan teks pada panelnya belum terbaca. Begitu panelnya
-difoto dari dekat, ubah koleksinya menjadi bentuk `item` seperti dua panel
-pertama; tampilan papan akan aktif dengan sendirinya.
+juga sudah difoto dari dekat, tetapi pada resolusi 960 x 1280 — sekitar
+sepersepuluh piksel dibanding panel 1 dan 2. Teksnya masih terbaca, namun
+potongan komponen kecil (modul RAM, papan-papan mungil) terlihat lembut.
+Bila ketiganya dipotret ulang pada resolusi penuh, jalankan ulang pemotongan
+dan timpa berkas `hw-sm-*`, `hw-l1-*`, dan `hw-l2-*`.
+
+Beberapa item sengaja tetap memakai plakat katalog karena bendanya terlalu
+kecil untuk dipotong dengan hasil yang jelas: papan audio dan baterai CMOS
+pada panel 4.
 
 Foto sumber ada di `foto360/jalur_hardware/`. Folder itu diabaikan Git, jadi
 hasil potongannya harus disalin ke `public/assets/figures/` dengan awalan `hw-`.
