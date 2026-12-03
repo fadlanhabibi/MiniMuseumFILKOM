@@ -129,18 +129,161 @@ Simpan foto di `public/assets/collections/` (rasio 4:3 disarankan), lalu ubah en
 `collections`:
 
 ```js
-"monitor-crt": {
-  nama: "Monitor CRT",
-  periode: "1985",
-  kategori: "Perangkat Tampilan",
-  gambar: "public/assets/collections/monitor-crt.jpg",
+"plakat-museum": {
+  nama: "Plakat Peresmian Museum Mini",
+  periode: "Diresmikan 5 Juni 2025",
+  kategori: "Museum Mini",
+  gambar: "public/assets/collections/plakat-museum.jpg",
   deskripsi: ["Paragraf pertama...", "Paragraf kedua..."],
-  audio: "public/assets/audio/monitor-crt.mp3",
-  status: "terverifikasi"   // hapus label "Konten contoh"
+  audio: "public/assets/audio/plakat-museum.mp3"   // null bila belum direkam
 }
 ```
 
 Koleksi otomatis tampil di landing page, panel info VR Tour, dan Daftar Barcode.
+
+### 3.4b Papan kartu per item
+
+Koleksi yang memiliki properti `item` dibuka dengan tampilan papan: judul papan
+menempel di atas, deretan gambar sebagai pemilih, lalu satu kartu untuk item
+terpilih (gambar, identitas, penjelasan, linimasa, dan fakta singkat). Dipakai
+oleh seluruh papan Jalur Sejarah dan oleh panel Jalur Hardware yang sudah
+difoto dari dekat:
+
+| Koleksi | Papan | Isi | Gambar |
+| --- | --- | --- | --- |
+| `pioneers-babbage-turing-hopper` | 1 - 1 | 3 tokoh | foto |
+| `pioneers-neumann-bernerslee-ritchie` | 1 - 2 | 3 tokoh | foto |
+| `komputer-generasi-awal` | 2 - 1 | 5 mesin | foto, tata lanskap |
+| `mainframe-hingga-apple-ii` | 2 - 2 | 5 mesin | foto, tata lanskap |
+| `cpu-intel` | 3 - 1 | 5 generasi | foto, tata lanskap |
+| `gpu` | 3 - 2 | 10 tonggak | foto (CUDA plakat), tata lanskap |
+| `keyboard-mouse` | 4 | 10 perangkat | foto (DATAR plakat), 2 kelompok |
+| `panel-pentium-4` | HW 1 | 11 komponen | foto panel, 3 kelompok, 1 tabel |
+| `panel-core-i3` | HW 2 | 12 komponen | foto panel (GeForce 210 plakat), 3 kelompok, 1 tabel |
+
+Simpan gambar di `public/assets/figures/`. Potret tokoh memakai rasio potret
+(sisi terpanjang sekitar 800 px), foto mesin memakai rasio lanskap (lebar
+sekitar 900 px). **Jangan simpan di `foto360/`** karena folder itu diabaikan Git
+(lihat `.gitignore`) sehingga tidak ikut terbit ke GitHub Pages.
+
+#### Bentuk data
+
+```js
+"cpu-intel": {
+  nama: "Perkembangan Prosesor (CPU)",   // judul di grid koleksi beranda
+  judulPapan: "Central Processing Unit", // judul besar di panel
+  kategori: "Computer Peripheral",
+  papan: "Papan 3 · Bagian 1",
+  satuan: "generasi",        // dipakai pada "2 dari 5 generasi"
+  tata: "lanskap",           // hilangkan untuk tata potret (bawaan)
+  muat: "penuh",             // foto tampil utuh (contain), tidak dipotong
+  intro: "Kalimat pengantar papan...",
+  catatan: "Catatan kecil di bawah kartu, mis. data yang masih perlu dicek.",
+  gambar: "public/assets/collections/cpu-intel.jpg",  // foto papan aslinya
+  item: [
+    {
+      id: "intel-4004",            // harus unik di seluruh file
+      nama: "Intel 4004",
+      namaPendek: "4004",          // label di pemilih; bawaan = kata terakhir "nama"
+      julukan: "Mikroprosesor Komersial Pertama",
+      grup: "Keyboard",            // opsional, memunculkan sekat di pemilih
+      foto: "public/assets/figures/intel-4004.jpg",   // bila ada
+      kredit: "Foto: Thomas Nguyen / Wikimedia Commons (CC BY-SA 4.0)",
+      kreditUrl: "https://commons.wikimedia.org/wiki/File:Intel_C4004.jpg",
+      glyph: "cpu",                // dipakai bila "foto" kosong
+      tahun: "1971",               // tulisan besar pada plakat
+      kode: "CPU · 01",            // tulisan kecil pada plakat
+      meta: [
+        { label: "Tahun", nilai: "1971" },
+        { label: "Arsitektur", nilai: "4-bit" }
+      ],
+      ringkas: "Satu kalimat inti.",
+      deskripsi: ["Paragraf pertama...", "Paragraf kedua..."],
+      judulPoin: "Jejak sejarah",  // bawaan "Kontribusi utama"
+      poin: [
+        { tahun: "1971", judul: "Dirilis", teks: "Keterangan singkat." }
+      ],
+      tahukah: "Fakta singkat yang menarik.",
+      audio: null                  // narasi khusus item, opsional
+    }
+  ]
+}
+```
+
+#### Jalur Hardware
+
+Panel 1 dan 2 (`panel-pentium-4`, `panel-core-i3`) sudah difoto dari dekat.
+Foto tiap komponennya adalah potongan dari foto panel itu, bukan gambar dari
+luar, sehingga tidak ada baris kredit. Spesifikasi pada `meta` disalin apa
+adanya dari keterangan yang tercetak di panel.
+
+Panel 3 sampai 5 (`panel-storage-memory`, `panel-laptop-1`, `panel-laptop-2`)
+masih memakai tampilan panel lama dengan satu foto, karena foto yang ada baru
+potongan dari pano 360 dan teks pada panelnya belum terbaca. Begitu panelnya
+difoto dari dekat, ubah koleksinya menjadi bentuk `item` seperti dua panel
+pertama; tampilan papan akan aktif dengan sendirinya.
+
+Foto sumber ada di `foto360/jalur_hardware/`. Folder itu diabaikan Git, jadi
+hasil potongannya harus disalin ke `public/assets/figures/` dengan awalan `hw-`.
+
+#### Tabel perbandingan
+
+Panel hardware memuat tabel perbandingan yang tercetak di papan aslinya. Tabel
+itu disimpan sebagai satu item tersendiri di akhir deretan, memakai properti
+`tabel`:
+
+```js
+{
+  id: "hw-banding-p3-p4",
+  nama: "Perbandingan Pentium III dan Pentium 4",
+  grup: "Ringkasan",
+  glyph: "tabel",            // item ini tidak berfoto, jadi tampil sebagai plakat
+  ringkas: "...",
+  tabel: {
+    kolom: ["Aspek", "Komputer Pentium III", "Komputer Pentium 4"],
+    baris: [
+      ["Tahun populer", "1999 - 2002", "2001 - 2006"],
+      ["Prosesor", "Intel Pentium III", "Intel Pentium 4"]
+    ]
+  }
+}
+```
+
+Kolom pertama selalu menjadi judul baris. Jumlah sel tiap baris harus sama
+dengan jumlah `kolom`. Panel info selalu sempit, jadi tabel tidak ditampilkan
+sebagai tabel biasa: tiap baris menjadi kartu kecil dengan judul baris di atas
+dan nilai-nilainya berdampingan di bawahnya.
+
+#### Sumber dan lisensi foto
+
+Foto papan 1 dan 2 berasal dari berkas yang disiapkan tim. Foto papan 3 dan 4
+diambil dari **Wikimedia Commons** dengan lisensi bebas (domain publik, CC0,
+CC BY, atau CC BY-SA). Lisensi CC BY dan CC BY-SA mewajibkan pencantuman
+pembuat, karena itu setiap item memiliki:
+
+- `kredit` — teks yang tampil kecil di bawah foto
+- `kreditUrl` — tautan ke halaman berkas di Commons
+
+**Jangan hapus baris kredit** pada foto berlisensi CC BY / CC BY-SA, karena
+itu syarat pemakaiannya. Bila foto diganti dengan hasil pemotretan sendiri,
+hapus `kredit` dan `kreditUrl`, lalu baris itu hilang dengan sendirinya.
+
+Dua item sengaja tetap memakai plakat: **CUDA** (perangkat lunak, bukan benda)
+dan **DATAR Trackball** (tidak ada fotonya yang berlisensi bebas).
+
+#### Plakat katalog untuk item tanpa foto
+
+Item tanpa `foto` digambar sebagai plakat katalog: ilustrasi garis dengan tahun
+dan kode. Ini dipakai pada Papan 3 dan 4 yang memang belum memiliki foto
+komponen. Begitu `foto` diisi, plakat otomatis digantikan foto tersebut, tanpa
+perubahan kode.
+
+Pilihan `glyph`: `cpu`, `card`, `console`, `die`, `code`, `typewriter`,
+`punchcard`, `keyboard`, `trackball`, `mouse`, `mouse-optik`, `tabel`. Bentuknya diatur
+di `GLYPH` pada `js/tour/tour.js`.
+
+Pada headset VR, papan tetap ditampilkan sebagai panel teks ringkas, satu baris
+per item.
 
 ### 3.5 Audio narasi
 
@@ -150,8 +293,13 @@ Koleksi otomatis tampil di landing page, panel info VR Tour, dan Daftar Barcode.
    *"Narasi audio belum tersedia"* dan **tidak** menampilkan tombol putar.
    Audio tidak pernah diputar otomatis.
 
-Saat ini hanya *Monitor CRT* yang memakai `contoh-audio-uji.wav` (nada uji, bukan narasi)
-untuk membuktikan pemutar berfungsi. Hapus file dan referensinya setelah narasi asli tersedia.
+Semua `audio` saat ini masih `null`; belum ada rekaman narasi di proyek ini.
+
+**Naskahnya sudah siap.** Lihat [`NASKAH-AUDIO.md`](NASKAH-AUDIO.md): 15 klip
+narasi lengkap (sekitar 13 menit), beserta panduan merekam, panduan pelafalan
+istilah teknis, dan tabel yang menunjukkan berkas mana dipasang di properti
+mana. Tidak ada kode yang perlu diubah — cukup rekam, simpan ke
+`public/assets/audio/`, lalu isi satu baris `audio:` per klip.
 
 ### 3.6 Marker / kartu AR
 
@@ -248,5 +396,5 @@ Tips agar tidak bentrok:
 ## 7. Tahap berikutnya
 
 - Cocokkan keterangan bertanda `TODO: cek fakta` dengan panel asli di museum, lalu hapus `perluCek`.
-- Rekam narasi audio dan isi field `audio`.
+- Rekam narasi audio memakai naskah di [`NASKAH-AUDIO.md`](NASKAH-AUDIO.md), lalu isi field `audio`.
 - Tambahkan marker dan model 3D untuk koleksi Museum Mini di AR Mode.

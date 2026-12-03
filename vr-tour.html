@@ -7,8 +7,8 @@
   <meta name="description" content="Tur virtual 360° museum sejarah komputer FILKOM Universitas Brawijaya.">
   <meta name="theme-color" content="#191816">
   <link rel="icon" href="public/assets/images/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/base.css?v=202611261228">
-  <link rel="stylesheet" href="css/tour.css?v=202611261228">
+  <link rel="stylesheet" href="css/base.css?v=202612031414">
+  <link rel="stylesheet" href="css/tour.css?v=202612031414">
   <!-- A-Frame disimpan lokal (vendor/) agar tur tetap berjalan tanpa CDN -->
   <script src="vendor/aframe.min.js"></script>
 </head>
@@ -110,7 +110,31 @@
 
   <!-- ================= PANEL INFORMASI KOLEKSI ================= -->
   <aside class="info-panel" id="info-panel" role="dialog" aria-modal="false" aria-labelledby="info-title" hidden>
-    <div class="info-scroll">
+
+    <!-- Tampilan A: papan tokoh (koleksi yang punya daftar "tokoh") -->
+    <div class="figures" id="info-figures" hidden>
+      <header class="fig-head">
+        <p class="eyebrow" id="fig-eyebrow"></p>
+        <h2 id="fig-board-title"></h2>
+        <p class="fig-intro" id="fig-intro"></p>
+        <div class="fig-tabs" id="fig-tabs" role="tablist" aria-label="Pilih tokoh pada papan ini"></div>
+      </header>
+      <div class="fig-scroll" id="fig-scroll"></div>
+      <footer class="fig-foot">
+        <button class="fig-nav" type="button" id="fig-prev">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Sebelumnya</span>
+        </button>
+        <span class="fig-count" id="fig-count" aria-live="polite"></span>
+        <button class="fig-nav" type="button" id="fig-next">
+          <span>Berikutnya</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </footer>
+    </div>
+
+    <!-- Tampilan B: koleksi biasa (satu foto + keterangan) -->
+    <div class="info-scroll" id="info-scroll">
       <div class="info-media img-frame">
         <img id="info-img" alt="">
         <span class="badge badge-sample info-flag" id="info-flag">Perlu dicek</span>
@@ -201,11 +225,11 @@
     <div class="debug-box"><code id="debug-out">yaw 0 · pitch 0</code><button type="button" id="debug-copy">Salin</button></div>
   </div>
 
-  <script src="data/museum-data.js?v=202611261228"></script>
-  <script src="js/common.js?v=202611261228"></script>
-  <script src="js/tour/textures.js?v=202611261228"></script>
-  <script src="js/tour/components.js?v=202611261228"></script>
-  <script src="js/tour/audio.js?v=202611261228"></script>
-  <script src="js/tour/tour.js?v=202611261228"></script>
+  <script src="data/museum-data.js?v=202612031414"></script>
+  <script src="js/common.js?v=202612031414"></script>
+  <script src="js/tour/textures.js?v=202612031414"></script>
+  <script src="js/tour/components.js?v=202612031414"></script>
+  <script src="js/tour/audio.js?v=202612031414"></script>
+  <script src="js/tour/tour.js?v=202612031414"></script>
 </body>
 </html>

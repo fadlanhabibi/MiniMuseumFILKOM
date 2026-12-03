@@ -32,6 +32,7 @@
     opened: new Set(),
     pointerMoved: false,
     infoAudio: null,
+    figures: null,     // { koleksi, tokoh[], aktif } saat papan tokoh terbuka
     welcomeAudio: null,
     lastFocus: null,
     finishedShown: false,
@@ -356,6 +357,21 @@
   /* ------------------------------------------------------------
      Panel informasi koleksi (HTML, untuk layar 2D)
      ------------------------------------------------------------ */
+  /** Paragraf datar dari sebuah koleksi (dipakai panel VR & pembaca layar). */
+  function flatDesc(k) {
+    var list = k.item || k.tokoh;
+    if (Array.isArray(list) && list.length) {
+      var out = k.intro ? [k.intro] : [];
+      list.forEach(function (t) {
+        var tahun = t.hidup || t.tahun || "";
+        var kepala = t.nama + (tahun ? " (" + tahun + ")" : "") + (t.julukan ? ", " + t.julukan : "") + ".";
+        out.push(kepala + " " + (t.ringkas || (Array.isArray(t.deskripsi) ? t.deskripsi[0] : t.deskripsi) || ""));
+      });
+      return out;
+    }
+    return Array.isArray(k.deskripsi) ? k.deskripsi : [k.deskripsi || ""];
+  }
+
   function openInfo(id, hs) {
     var k = COLL[id];
     if (!k) return;
@@ -363,6 +379,8 @@
     if (sceneEl.is("vr-mode")) { openWorldInfo(k, hs); return; }
 
     hideWelcome();
+    if (itemsOf(k).length) { openFigures(id, k); return; }
+    showPanel(false);
     var panel = $("info-panel");
     var frame = panel.querySelector(".info-media");
     var img = $("info-img");
@@ -407,6 +425,7 @@
     var panel = $("info-panel");
     if (panel.hidden) return;
     if (state.infoAudio) { state.infoAudio.destroy(); state.infoAudio = null; }
+    state.figures = null;
     document.body.classList.remove("info-open");
     var done = function () {
       panel.hidden = true;
@@ -418,6 +437,276 @@
     if (immediate === true) { done(); return; }
     panel.classList.add("is-closing");
     setTimeout(done, 280);
+  }
+
+  /* ------------------------------------------------------------
+     Papan bertingkat: satu kartu per item (tokoh / mesin / komponen),
+     dipilih lewat deretan gambar di bagian atas panel.
+     Dipakai oleh koleksi yang punya properti "item".
+     Item tanpa foto digambar sebagai plakat katalog (lihat PLAKAT).
+     ------------------------------------------------------------ */
+  function showPanel(isFigures) {
+    $("info-figures").hidden = !isFigures;
+    $("info-scroll").hidden = !!isFigures;
+    $("info-panel").classList.toggle("is-figures", !!isFigures);
+  }
+
+  function esc(v) { return window.Museum ? window.Museum.esc(v) : String(v == null ? "" : v); }
+
+  /** Daftar item sebuah koleksi ("tokoh" tetap didukung demi data lama). */
+  function itemsOf(k) {
+    var a = k && (k.item || k.tokoh);
+    return Array.isArray(a) ? a : [];
+  }
+
+  /* --- PLAKAT: gambar pengganti untuk item yang belum punya foto --- */
+  var GLYPH = {
+    cpu: '<path d="M16 16h16v16H16z"/><path d="M21 21h6v6h-6z"/>' +
+         '<path d="M20 12v4M24 12v4M28 12v4M20 32v4M24 32v4M28 32v4"/>' +
+         '<path d="M12 20h4M12 24h4M12 28h4M32 20h4M32 24h4M32 28h4"/>',
+    card: '<path d="M8 13h26v19H8z"/><path d="M38 9v30"/><path d="M34 15h4M34 21h4"/>' +
+          '<path d="M14 18h10v8H14z"/><path d="M13 32v4M17 32v4M23 32v4M27 32v4"/>',
+    console: '<path d="M8 23h32v13H8z"/><path d="M19 17h10v6H19z"/>' +
+             '<path d="M14 29h5M31 27v4M29 29h4"/>',
+    die: '<path d="M12 12h24v24H12z"/><path d="M20 12v24M28 12v24M12 20h24M12 28h24"/>',
+    code: '<path d="M18 17l-7 7 7 7"/><path d="M30 17l7 7-7 7"/><path d="M27 13l-6 22"/>',
+    typewriter: '<path d="M17 7h14v9H17z"/><path d="M11 19h26l3 13H8z"/>' +
+                '<path d="M16 25h2M23 25h2M30 25h2M18 29h12"/>',
+    punchcard: '<path d="M11 13h21l5 5v17H11z"/><path d="M32 13v5h5"/>' +
+               '<path d="M16 23h3M22 23h3M28 23h3M16 29h3M22 29h3"/>',
+    keyboard: '<path d="M7 16h34v16H7z"/><path d="M13 21h2M19 21h2M25 21h2M31 21h2"/>' +
+              '<path d="M16 27h16"/>',
+    trackball: '<path d="M24 34a9 9 0 1 1 0-18 9 9 0 0 1 0 18z"/><path d="M10 38h28"/>' +
+               '<path d="M19 22a7 7 0 0 1 7-3"/>',
+    mouse: '<path d="M24 8c6 0 10 4 10 10v12c0 6-4 10-10 10s-10-4-10-10V18c0-6 4-10 10-10z"/>' +
+           '<path d="M24 8v9M14 19h20"/>',
+    "mouse-optik": '<path d="M24 6c6 0 10 4 10 10v11c0 6-4 10-10 10s-10-4-10-10V16c0-6 4-10 10-10z"/>' +
+                   '<path d="M24 6v8M14 17h20"/><path d="M19 42l2-3M24 43v-3M29 42l-2-3"/>',
+    tabel: '<path d="M9 11h30v26H9z"/><path d="M9 19h30M9 28h30M24 19v18"/>'
+  };
+
+  function plate(t, kelas) {
+    var g = GLYPH[t.glyph] || GLYPH.die;
+    return '<div class="' + kelas + ' fig-plate" role="img" aria-label="Ilustrasi katalog ' + esc(t.nama) + '">' +
+           '<svg class="fig-plate-glyph" viewBox="0 0 48 48" fill="none" stroke="currentColor"' +
+           ' stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + g + "</svg>" +
+           (t.tahun ? '<span class="fig-plate-year">' + esc(t.tahun) + "</span>" : "") +
+           (t.kode ? '<span class="fig-plate-kode">' + esc(t.kode) + "</span>" : "") +
+           "</div>";
+  }
+
+  /** Gambar utama item: foto bila ada, selain itu plakat katalog. */
+  function figureMedia(t, k, kelas) {
+    if (!t.foto) return plate(t, kelas);
+    var awalan = (k && k.satuan === "tokoh") ? "Potret " : "Foto ";
+    return '<div class="' + kelas + ' img-frame">' +
+           '<img src="' + esc(t.foto) + '" alt="' + esc(t.alt || (awalan + t.nama)) + '" loading="lazy"></div>';
+  }
+
+  /** Pasangan label/nilai di samping judul. Data lama (hidup/asal/bidang) tetap jalan. */
+  function metaOf(t) {
+    if (Array.isArray(t.meta)) return t.meta;
+    var out = [];
+    if (t.hidup) out.push({ label: "Hidup", nilai: t.hidup });
+    if (t.asal) out.push({ label: "Asal", nilai: t.asal });
+    if (t.bidang) out.push({ label: "Bidang", nilai: t.bidang });
+    return out;
+  }
+
+  /** Baris kredit di bawah foto. Wajib untuk lisensi CC BY / CC BY-SA. */
+  function figureKredit(t) {
+    if (!t.foto || !t.kredit) return "";
+    var isi = esc(t.kredit);
+    if (t.kreditUrl) {
+      isi = '<a href="' + esc(t.kreditUrl) + '" target="_blank" rel="noopener noreferrer">' + isi + "</a>";
+    }
+    return '<p class="fig-kredit">' + isi + "</p>";
+  }
+
+  /**
+   * Tabel perbandingan, seperti yang tercetak pada papan aslinya.
+   * Bentuk data: { kolom: ["Aspek", "A", "B"], baris: [["Tahun", "1999", "2001"], ...] }
+   * Di layar sempit tiap baris berubah jadi blok bertumpuk, memakai data-label.
+   */
+  function figureTabel(t) {
+    var tb = t.tabel;
+    if (!tb || !Array.isArray(tb.kolom) || !Array.isArray(tb.baris)) return "";
+    var h = '<section class="fig-tabel">';
+    if (tb.judul) h += "<h4>" + esc(tb.judul) + "</h4>";
+    h += '<div class="fig-tabel-gulir"><table><thead><tr>';
+    tb.kolom.forEach(function (c, i) {
+      h += '<th scope="col"' + (i === 0 ? ' class="fig-tabel-aspek"' : "") + ">" + esc(c) + "</th>";
+    });
+    h += "</tr></thead><tbody>";
+    tb.baris.forEach(function (b) {
+      h += "<tr>";
+      b.forEach(function (sel, i) {
+        if (i === 0) h += '<th scope="row">' + esc(sel) + "</th>";
+        else h += '<td data-label="' + esc(tb.kolom[i] || "") + '">' + esc(sel) + "</td>";
+      });
+      h += "</tr>";
+    });
+    h += "</tbody></table></div></section>";
+    return h;
+  }
+
+  function figurePane(t, k) {
+    var kelas = "fig-pane";
+    if (k && k.tata === "lanskap") kelas += " fig-pane-lebar";
+    if (k && k.muat === "penuh") kelas += " fig-pane-muat";
+    if (t.tabel && !t.foto) kelas += " fig-pane-tabel";
+    var h = '<article class="' + kelas + '" id="figpane-' + esc(t.id) + '"' +
+            ' role="tabpanel" tabindex="0" aria-labelledby="figtab-' + esc(t.id) + '">';
+
+    h += '<div class="fig-hero">' +
+         (t.tabel && !t.foto
+           ? ""
+           : '<div class="fig-media">' + figureMedia(t, k, "fig-portrait") + figureKredit(t) + "</div>") +
+         '<div class="fig-id">' +
+         (t.julukan ? '<p class="fig-role">' + esc(t.julukan) + "</p>" : "") +
+         "<h3>" + esc(t.nama) + "</h3>" +
+         '<dl class="fig-meta">';
+    metaOf(t).forEach(function (m) {
+      h += "<div><dt>" + esc(m.label) + "</dt><dd>" + esc(m.nilai) + "</dd></div>";
+    });
+    h += "</dl></div></div>";
+
+    if (t.ringkas) h += '<p class="fig-lead">' + esc(t.ringkas) + "</p>";
+
+    var paras = Array.isArray(t.deskripsi) ? t.deskripsi : (t.deskripsi ? [t.deskripsi] : []);
+    if (paras.length) {
+      h += '<div class="fig-desc">';
+      paras.forEach(function (x) { h += "<p>" + esc(x) + "</p>"; });
+      h += "</div>";
+    }
+
+    h += figureTabel(t);
+
+    var poin = t.poin || t.kontribusi;
+    if (Array.isArray(poin) && poin.length) {
+      h += '<section class="fig-contrib"><h4>' + esc(t.judulPoin || t.judulKontribusi || "Kontribusi utama") +
+           "</h4><ol>";
+      poin.forEach(function (c) {
+        h += '<li><span class="fig-year">' + esc(c.tahun || "") + "</span>" +
+             "<div><strong>" + esc(c.judul || "") + "</strong>" +
+             (c.teks ? "<p>" + esc(c.teks) + "</p>" : "") + "</div></li>";
+      });
+      h += "</ol></section>";
+    }
+
+    if (t.tahukah) {
+      h += '<aside class="fig-fact"><p class="fig-fact-label">Tahukah kamu</p><p>' + esc(t.tahukah) + "</p></aside>";
+    }
+
+    h += '<div class="fig-audio" id="fig-audio-' + esc(t.id) + '"></div>';
+
+    if (k && k.catatan) h += '<p class="fig-catatan">' + esc(k.catatan) + "</p>";
+
+    if (k && k.gambar) {
+      h += '<details class="fig-board"><summary>Lihat foto papan aslinya di museum</summary>' +
+           '<div class="fig-board-img img-frame"><img src="' + esc(k.gambar) + '" alt="Foto papan ' +
+           esc(k.nama) + ' di Museum Mini FILKOM" loading="lazy"></div></details>';
+    }
+    h += "</article>";
+    return h;
+  }
+
+  /** Geser deretan pemilih secukupnya saja (scrollIntoView ikut menggeser panel). */
+  function geserTab(el, keAwal) {
+    var box = $("fig-tabs");
+    if (!el) return;
+    if (keAwal) { box.scrollLeft = 0; return; }
+    var kiri = el.offsetLeft, kanan = kiri + el.offsetWidth;
+    var tampakKiri = box.scrollLeft, tampakKanan = tampakKiri + box.clientWidth;
+    var tepi = 40;
+    if (kiri < tampakKiri + 8) box.scrollLeft = Math.max(0, kiri - tepi);
+    else if (kanan > tampakKanan - 8) box.scrollLeft = kanan - box.clientWidth + tepi;
+  }
+
+  function selectFigure(i, moveFocus) {
+    var f = state.figures;
+    if (!f) return;
+    var n = f.item.length;
+    f.aktif = (i + n) % n;
+    var t = f.item[f.aktif];
+    var tabs = $("fig-tabs").querySelectorAll(".fig-tab");
+
+    tabs.forEach(function (b, idx) {
+      var on = idx === f.aktif;
+      b.classList.toggle("is-active", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+      b.tabIndex = on ? 0 : -1;
+    });
+    $("fig-scroll").innerHTML = figurePane(t, f.koleksi);
+    $("fig-count").textContent = (f.aktif + 1) + " dari " + n + " " + (f.koleksi.satuan || "bagian");
+
+    if (state.infoAudio) state.infoAudio.destroy();
+    state.infoAudio = window.TourAudio.mount($("fig-audio-" + t.id), {
+      src: t.audio || f.koleksi.audio, note: t.catatanAudio || f.koleksi.catatanAudio,
+      label: "Narasi " + t.nama,
+      unavailableText: "Narasi audio untuk bagian ini belum tersedia."
+    });
+
+    $("fig-scroll").scrollTop = 0;
+    geserTab(tabs[f.aktif], f.aktif === 0);
+    if (moveFocus && tabs[f.aktif]) tabs[f.aktif].focus({ preventScroll: true });
+  }
+
+  function openFigures(id, k) {
+    var panel = $("info-panel");
+    var item = itemsOf(k);
+    showPanel(true);
+
+    $("fig-eyebrow").textContent = [k.kategori || "Koleksi", k.papan].filter(Boolean).join(" · ");
+    $("fig-board-title").textContent = k.judulPapan || k.nama;
+    $("info-title").textContent = k.nama;   // dipakai aria-labelledby panel
+    $("fig-intro").textContent = k.intro || "";
+    $("fig-intro").hidden = !k.intro;
+
+    var tabs = $("fig-tabs");
+    tabs.classList.toggle("fig-tabs-lebar", k.tata === "lanskap");
+    tabs.classList.toggle("fig-tabs-muat", k.muat === "penuh");
+    var html = "", grup = null;
+    item.forEach(function (t, i) {
+      if (t.grup && t.grup !== grup) {
+        grup = t.grup;
+        html += '<span class="fig-tab-group" role="presentation">' + esc(grup) + "</span>";
+      }
+      html += '<button class="fig-tab" type="button" role="tab" id="figtab-' + esc(t.id) + '"' +
+              ' aria-controls="figpane-' + esc(t.id) + '" aria-selected="' + (i === 0) + '"' +
+              ' tabindex="' + (i === 0 ? 0 : -1) + '" data-i="' + i + '">' +
+              (t.foto
+                ? '<span class="fig-tab-img img-frame"><img src="' + esc(t.foto) + '" alt="" loading="lazy"></span>'
+                : plate(t, "fig-tab-img")) +
+              '<span class="fig-tab-name">' + esc(t.namaPendek || (t.nama || "").split(" ").slice(-1)[0]) + "</span>" +
+              "</button>";
+    });
+    tabs.innerHTML = html;
+
+    state.figures = { koleksi: k, item: item, aktif: 0 };
+    selectFigure(0, false);
+
+    if (panel.hidden) state.lastFocus = document.activeElement;
+    panel.classList.remove("is-closing");
+    panel.hidden = false;
+    document.body.classList.add("info-open");
+    $("info-close").focus({ preventScroll: true });
+  }
+
+  function bindFigures() {
+    $("fig-tabs").addEventListener("click", function (e) {
+      var b = e.target.closest(".fig-tab");
+      if (b) selectFigure(parseInt(b.dataset.i, 10), true);
+    });
+    $("fig-tabs").addEventListener("keydown", function (e) {
+      if (!state.figures) return;
+      var d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+      if (d) { e.preventDefault(); selectFigure(state.figures.aktif + d, true); return; }
+      if (e.key === "Home") { e.preventDefault(); selectFigure(0, true); }
+      if (e.key === "End") { e.preventDefault(); selectFigure(state.figures.item.length - 1, true); }
+    });
+    $("fig-prev").addEventListener("click", function () { selectFigure(state.figures.aktif - 1, false); });
+    $("fig-next").addEventListener("click", function () { selectFigure(state.figures.aktif + 1, false); });
   }
 
   /* ------------------------------------------------------------
@@ -509,7 +798,7 @@
       eyebrow: (k.kategori || "Koleksi") + (k.perluCek ? " · perlu dicek" : ""),
       title: k.nama,
       meta: k.periode,
-      body: Array.isArray(k.deskripsi) ? k.deskripsi : [k.deskripsi || ""],
+      body: flatDesc(k),
       imageSrc: k.gambar,
       note: k.audio ? "" : "Narasi audio belum tersedia."
     }, btns, yaw);
@@ -786,6 +1075,7 @@
     $("btn-restart").addEventListener("click", restart);
     $("btn-continue").addEventListener("click", function () { hideOverlay($("end")); });
     $("info-close").addEventListener("click", function () { closeInfo(); });
+    bindFigures();
     $("welcome-close").addEventListener("click", hideWelcome);
 
     document.addEventListener("keydown", function (e) {
