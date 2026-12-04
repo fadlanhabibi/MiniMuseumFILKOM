@@ -78,8 +78,8 @@ window.MUSEUM_DATA = {
         welcome: {
           judul: "Selamat datang di FILKOM Universitas Brawijaya",
           teks: "Tur ini mengajak Anda masuk ke lobi lalu menjelajahi Museum Mini FILKOM melalui dua jalur: Jalur Hardware dan Jalur Sejarah. Pilih panah di depan pintu untuk masuk ke lobi.",
-          audio: null,
-          catatanAudio: "Audio pembuka belum tersedia."
+          audio: "public/assets/audio/pembuka.mp3",
+          catatanAudio: "Audio pembuka tersedia."
         },
         hotspots: [
           { type: "nav", target: "lobi", yaw: 0, pitch: -5, label: "Masuk ke Lobi" }
@@ -246,7 +246,7 @@ window.MUSEUM_DATA = {
         "Lorong di depan lobi ini adalah Museum Mini Fakultas Ilmu Komputer Universitas Brawijaya.",
         "Sisi dinding museum memajang panel komponen perangkat keras komputer (Jalur Hardware), sedangkan deretan banner di depannya menceritakan tokoh dan perkembangan komputer (Jalur Sejarah). Pilih salah satu jalur untuk mulai menjelajah."
       ],
-      audio: null
+      audio: "public/assets/audio/museum-mini.mp3"
     },
     "plakat-museum": {
       nama: "Plakat Peresmian Museum Mini",
@@ -257,7 +257,7 @@ window.MUSEUM_DATA = {
         "Plakat hitam ini menandai peresmian Museum Mini Fakultas Ilmu Komputer Universitas Brawijaya. Di bagian atas berjajar lambang Universitas Brawijaya, Garuda Pancasila, dan logo FILKOM.",
         "Teksnya berbunyi: Dengan Rahmat Tuhan Yang Maha Esa, MUSEUM MINI Fakultas Ilmu Komputer Universitas Brawijaya, diresmikan tanggal 05 Juni 2025 oleh Prof. Ir. Wayan Firdaus Mahmudy, S.Si., M.T., Ph.D., Dekan FILKOM."
       ],
-      audio: null
+      audio: "public/assets/audio/plakat-museum.mp3"
     },
     "panel-pentium-4": {
       nama: "Panel Pentium III dan Pentium 4",
@@ -271,7 +271,7 @@ window.MUSEUM_DATA = {
       gambar: "public/assets/collections/panel-pentium-4.jpg",
       intro: "Dua komputer dari pergantian milenium dibongkar dan dipasang berdampingan. Bagian atas panel adalah komputer Pentium III, bagian bawah Pentium 4. Pilih satu komponen untuk membaca spesifikasi yang tertulis pada papan aslinya.",
       catatan: "Foto tiap komponen diambil dari panel asli di Museum Mini FILKOM. Spesifikasi disalin apa adanya dari keterangan yang tercetak pada panel.",
-      audio: null,
+      audio: "public/assets/audio/panel-pentium-4.mp3",
       item: [
         {
           id: "hw-p3-prosesor",
@@ -545,7 +545,7 @@ window.MUSEUM_DATA = {
       intro: "Panel kedua melompat ke era banyak inti. Bagian atas adalah komputer Core 2 Duo, bagian bawah Core i3, dua generasi yang menggeser perlombaan kecepatan menjadi perlombaan efisiensi.",
       catatan: "Foto tiap komponen diambil dari panel asli di Museum Mini FILKOM. Dua hal perlu dicek ulang di papan aslinya: prosesor pada bagian Core 2 Duo tertulis Intel Pentium Dual-Core E2180, dan soket motherboard Core i3 tertulis terpotong sebagai LGA 115.",
       perluCek: true,
-      audio: null,
+      audio: "public/assets/audio/panel-core-i3.mp3",
       item: [
         {
           id: "hw-c2d-prosesor",
@@ -836,7 +836,7 @@ window.MUSEUM_DATA = {
       intro: "Panel ini memajang dua hal yang sering tertukar: penyimpanan, yang isinya bertahan saat listrik padam, dan memori, yang isinya hilang. Dijajarkan dari yang paling tua ke yang paling baru, keduanya memperlihatkan pola yang sama — bentuknya mengecil, kapasitasnya melonjak.",
       catatan: "Foto tiap komponen diambil dari panel asli di Museum Mini FILKOM. Beberapa keterangan pada papan tampaknya keliru ketik dan perlu dicocokkan: modul DDR2 dan DDR1 sama-sama tertulis \u201cTipe DDR3\u201d, PC2-5300 tertulis setara 1333 MHz (seharusnya sekitar 667 MHz), PC2700 tertulis DDR-33 MHz (seharusnya DDR-333), dan SODIMM PC2100 diberi label DDR2 (PC2100 adalah kecepatan DDR1).",
       perluCek: true,
-      audio: null,
+      audio: "public/assets/audio/panel-storage-memory.mp3",
       item: [
         {
           id: "hw-sm-disket",
@@ -1311,7 +1311,7 @@ window.MUSEUM_DATA = {
       intro: "Sebuah Toshiba Portege A200 dibongkar habis, lalu setiap bagiannya dipajang terpisah. Isinya ternyata sama saja dengan komputer meja: ada prosesor, memori, papan induk, penyimpanan. Bedanya hanya satu, semuanya harus muat dalam ruang setipis mungkin.",
       catatan: "Foto tiap komponen diambil dari panel asli di Museum Mini FILKOM. Papan asli menuliskan kecepatan memori sebagai PC2700 (33MHz); angka yang tepat untuk PC2700 adalah DDR-333. Dua bagian, papan audio dan baterai CMOS, terlalu kecil untuk difoto terpisah sehingga tampil sebagai plakat katalog.",
       perluCek: true,
-      audio: null,
+      audio: "public/assets/audio/panel-laptop-1.mp3",
       item: [
         {
           id: "hw-l1-prosesor",
@@ -1619,7 +1619,7 @@ window.MUSEUM_DATA = {
       intro: "Acer Aspire 4520, sekitar empat tahun lebih muda daripada laptop di panel sebelumnya. Perbandingan keduanya menunjukkan apa yang berubah dalam waktu sesingkat itu: dua inti prosesor, penyimpanan empat kali lipat, dan papan-papan kecil yang makin terpisah dari papan induknya.",
       catatan: "Foto tiap komponen diambil dari panel asli di Museum Mini FILKOM. Dua keterangan pada papan perlu dicek: kecepatan putar hard disk tertulis 55400 RPM (seharusnya 5400 RPM), dan form factor RAM tertulis \u201cDIMM (untuk desktop pc)\u201d padahal modul laptop memakai SODIMM.",
       perluCek: true,
-      audio: null,
+      audio: "public/assets/audio/panel-laptop-2.mp3",
       item: [
         {
           id: "hw-l2-prosesor",
@@ -2040,7 +2040,7 @@ window.MUSEUM_DATA = {
           tahukah: "Istilah debugging ikut populer dari catatan timnya pada 1947, ketika seekor ngengat benar-benar tersangkut di relay Harvard Mark II dan harus dikeluarkan."
         }
       ],
-      audio: null
+      audio: "public/assets/audio/pioneers-1.mp3"
     },
     "pioneers-neumann-bernerslee-ritchie": {
       nama: "Computer Pioneers: von Neumann, Berners-Lee, Ritchie",
@@ -2120,7 +2120,7 @@ window.MUSEUM_DATA = {
           tahukah: "Program hello, world yang muncul di halaman awal buku K&R menjadi tradisi program pertama di hampir semua bahasa pemrograman."
         }
       ],
-      audio: null
+      audio: "public/assets/audio/pioneers-2.mp3"
     },
 
     /* ============ PAPAN 2: MESIN GENERASI AWAL ============ */
@@ -2256,7 +2256,7 @@ window.MUSEUM_DATA = {
           tahukah: "Spacewar! begitu populer sampai DEC menyertakannya sebagai program uji ketika mengirim PDP-1 ke pelanggan baru."
         }
       ],
-      audio: null
+      audio: "public/assets/audio/komputer-generasi-awal.mp3"
     },
     "mainframe-hingga-apple-ii": {
       nama: "Dari Mainframe ke Komputer Pribadi",
@@ -2390,7 +2390,7 @@ window.MUSEUM_DATA = {
           tahukah: "Saat bertanding, Watson sama sekali tidak tersambung ke internet. Seluruh bahan bacaannya, sekitar 200 juta halaman, disimpan di memori mesin itu sendiri."
         }
       ],
-      audio: null
+      audio: "public/assets/audio/mainframe-hingga-apple-ii.mp3"
     },
 
     /* ============ PAPAN 3: CPU & GPU (belum ada foto, memakai plakat) ============ */
@@ -2558,7 +2558,7 @@ window.MUSEUM_DATA = {
           tahukah: "Ini perpindahan arsitektur keempat bagi Mac: dari Motorola 68k ke PowerPC, lalu ke Intel, dan kini ke ARM."
         }
       ],
-      audio: null
+      audio: "public/assets/audio/cpu-intel.mp3"
     },
     "gpu": {
       nama: "Perkembangan Pengolah Grafis (GPU)",
@@ -2856,7 +2856,7 @@ window.MUSEUM_DATA = {
           tahukah: "Arsitektur ini dinamai menurut Alan Turing, tokoh yang juga tampil di Papan 1 museum ini."
         }
       ],
-      audio: null
+      audio: "public/assets/audio/gpu.mp3"
     },
 
     /* ============ PAPAN 4: PERANGKAT MASUKAN ============ */
@@ -3168,7 +3168,7 @@ window.MUSEUM_DATA = {
           tahukah: "Roda gulir yang sekarang terasa wajib baru muncul pada 1996. Sebelum itu, menggulir halaman berarti menyeret batang gulir di tepi layar."
         }
       ],
-      audio: null
+      audio: "public/assets/audio/keyboard-mouse.mp3"
     }
   },
 
