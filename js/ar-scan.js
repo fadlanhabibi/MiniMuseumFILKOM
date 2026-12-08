@@ -11,6 +11,8 @@
   var DATA = window.MUSEUM_DATA || { markers: [], collections: {} };
   var AR_LIB = "vendor/ar/aframe-ar.js";
   var CAMERA_PARAMS = "public/assets/ar/camera_para.dat";
+  // model dari Sketchfab/pc-anatomy dikompres dengan meshopt, perlu decoder ini
+  var GLTF_SYS = 'gltf-model="meshoptDecoderPath: vendor/ar/meshopt_decoder.js" ';
 
   var $ = function (id) { return document.getElementById(id); };
   var stage = $("stage");
@@ -463,7 +465,7 @@
 
     stage.innerHTML =
       '<a-scene embedded vr-mode-ui="enabled: false" xr-mode-ui="enabled: false" loading-screen="enabled: false" ' +
-      'device-orientation-permission-ui="enabled: false" ' +
+      'device-orientation-permission-ui="enabled: false" ' + GLTF_SYS +
       'renderer="logarithmicDepthBuffer: true; antialias: true; alpha: true; colorManagement: true" ' +
       'arjs="sourceType: webcam; debugUIEnabled: false; detectionMode: mono; patternRatio: 0.5; ' +
       "cameraParametersUrl: " + CAMERA_PARAMS + "; " +
@@ -584,7 +586,7 @@
 
     stage.innerHTML =
       '<a-scene embedded vr-mode-ui="enabled: false" xr-mode-ui="enabled: false" loading-screen="enabled: false" ' +
-      'device-orientation-permission-ui="enabled: false" renderer="antialias: true; alpha: true; colorManagement: true">' +
+      'device-orientation-permission-ui="enabled: false" ' + GLTF_SYS + 'renderer="antialias: true; alpha: true; colorManagement: true">' +
       lightsHTML() +
       '<a-entity id="preview-root" position="0 0 0">' +
       '<a-plane rotation="-90 0 0" width="1.25" height="1.25" material="src: url(' + esc(m.gambar) + '); shader: flat"></a-plane>' +

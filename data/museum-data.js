@@ -3245,6 +3245,224 @@ window.MUSEUM_DATA = {
       kreditUrl: "https://sketchfab.com/3d-models/alan-turing-bust-8f96712c8299416eb9f5cebe331830a6",
       contoh: false,
       aktif: true
+    },
+
+    /* ---------- Komponen komputer (model dari proyek pc-anatomy, sumber Sketchfab) ----------
+       Marker pola kotak-kotak sementara, dibuat dengan tools/generate_grid_markers.py.
+       Bila kartu desain sendiri sudah siap, cukup ganti `pola`, `gambar`, dan `fileUnduh`.
+       Model CC BY dikompres (tekstur maks. 1024 px, meshopt) dan kreditnya wajib tetap ada.
+       ram.glb berlisensi CC BY-NC-ND: dipakai apa adanya, TIDAK boleh diubah atau dikompres. */
+    {
+      id: "cpu",
+      kode: "HW-01",
+      nama: "Prosesor (CPU)",
+      kategori: "Komponen Komputer",
+      deskripsi: [
+        "CPU (Central Processing Unit) atau prosesor adalah komponen yang menjalankan instruksi program. Prosesor melakukan perhitungan, membandingkan data, dan mengatur jalannya pekerjaan di dalam komputer.",
+        "Prosesor modern berisi miliaran transistor dalam satu keping silikon kecil. Umumnya prosesor memiliki beberapa inti (core) sehingga dapat mengerjakan banyak tugas sekaligus.",
+        "Model 3D ini menggambarkan prosesor AMD Ryzen 5 3600. Bandingkan dengan prosesor Intel Pentium dan Core yang dipamerkan di Jalur Hardware Museum Mini FILKOM."
+      ],
+      bagian: [
+        { nama: "Pelindung logam (heat spreader)", teks: "Melindungi keping silikon dan menyalurkan panas ke pendingin." },
+        { nama: "Inti (core)", teks: "Unit yang menjalankan instruksi. Makin banyak inti, makin banyak tugas yang dapat dikerjakan bersamaan." },
+        { nama: "Cache", teks: "Memori sangat cepat di dalam prosesor untuk menyimpan data yang sering dipakai." },
+        { nama: "Pin atau kontak", teks: "Menghubungkan prosesor dengan soket di motherboard." }
+      ],
+      gambar: "public/assets/markers/cpu.png",
+      fileUnduh: "public/assets/markers/cpu.png",
+      pola: "public/assets/ar/patt.cpu",
+      model: "public/assets/models/cpu.glb",
+      ukuran: 1.0,
+      rotasiY: 0,
+      kredit: "Model 3D \"CPU Ryzen 5 3600\" oleh Fochdog (Sketchfab), lisensi CC BY 4.0. Dikompres untuk web.",
+      kreditUrl: "https://skfb.ly/on9Ao",
+      contoh: false,
+      aktif: true
+    },
+    {
+      id: "motherboard",
+      kode: "HW-02",
+      nama: "Motherboard",
+      kategori: "Komponen Komputer",
+      deskripsi: [
+        "Motherboard atau papan induk adalah papan sirkuit utama tempat semua komponen komputer dipasang dan saling terhubung.",
+        "Prosesor, RAM, kartu grafis, dan media penyimpanan berkomunikasi melalui jalur-jalur di motherboard. Chipset di papan ini mengatur lalu lintas data antarkomponen.",
+        "Model 3D ini menggambarkan motherboard ASUS Prime H510M-K untuk prosesor Intel."
+      ],
+      bagian: [
+        { nama: "Soket CPU", teks: "Tempat prosesor dipasang." },
+        { nama: "Slot RAM", teks: "Tempat memori kerja (RAM) dipasang." },
+        { nama: "Slot PCI Express", teks: "Tempat kartu tambahan seperti kartu grafis." },
+        { nama: "Konektor penyimpanan", teks: "Port SATA dan slot M.2 untuk HDD dan SSD." },
+        { nama: "Port belakang", teks: "Port USB, video, audio, dan jaringan yang terlihat di belakang casing." }
+      ],
+      gambar: "public/assets/markers/motherboard.png",
+      fileUnduh: "public/assets/markers/motherboard.png",
+      pola: "public/assets/ar/patt.motherboard",
+      model: "public/assets/models/motherboard.glb",
+      ukuran: 1.3,
+      rotasiY: 0,
+      kredit: "Model 3D \"PC motherboard ASUS Prime H510M-K\" oleh zhigulinsky (Sketchfab), lisensi CC BY 4.0. Dikompres untuk web.",
+      kreditUrl: "https://skfb.ly/oFrRt",
+      contoh: false,
+      aktif: true
+    },
+    {
+      id: "ram",
+      kode: "HW-03",
+      nama: "Memori (RAM)",
+      kategori: "Komponen Komputer",
+      deskripsi: [
+        "RAM (Random Access Memory) adalah memori kerja komputer. Program dan data yang sedang dipakai disimpan sementara di RAM agar dapat diakses prosesor dengan cepat.",
+        "Isi RAM hilang ketika komputer dimatikan, berbeda dengan HDD atau SSD yang menyimpan data secara permanen. Kapasitas RAM yang cukup membuat komputer lancar menjalankan banyak aplikasi sekaligus.",
+        "Model 3D ini menggambarkan modul RAM DDR4 G.Skill Trident Z NEO."
+      ],
+      bagian: [
+        { nama: "Chip memori", teks: "Menyimpan data dalam bentuk muatan listrik." },
+        { nama: "Pelindung panas", teks: "Pelat logam yang membantu membuang panas dari chip memori." },
+        { nama: "Kontak emas", teks: "Deretan pin yang tertancap ke slot RAM di motherboard." },
+        { nama: "Takik (notch)", teks: "Celah kecil yang mencegah modul terpasang terbalik atau di slot yang salah." }
+      ],
+      gambar: "public/assets/markers/ram.png",
+      fileUnduh: "public/assets/markers/ram.png",
+      pola: "public/assets/ar/patt.ram",
+      model: "public/assets/models/ram.glb",
+      ukuran: 1.3,
+      rotasiY: 0,
+      kredit: "Model 3D \"[RAM DDR4] G.Skill Trident Z NEO\" oleh Zon Digital (Sketchfab), lisensi CC BY-NC-ND 4.0. Dipakai tanpa diubah untuk keperluan pendidikan non-komersial.",
+      kreditUrl: "https://skfb.ly/6WOrn",
+      contoh: false,
+      aktif: true
+    },
+    {
+      id: "hdd",
+      kode: "HW-04",
+      nama: "Hard Disk (HDD)",
+      kategori: "Media Penyimpanan",
+      deskripsi: [
+        "Hard disk drive (HDD) menyimpan data secara magnetis pada piringan logam yang berputar cepat. Data tetap tersimpan meskipun komputer dimatikan.",
+        "Sebuah lengan dengan head baca tulis bergerak di atas piringan untuk membaca dan menulis data. Karena ada bagian yang bergerak, HDD lebih lambat dan lebih rentan guncangan dibanding SSD, tetapi harganya lebih murah untuk kapasitas besar.",
+        "Model 3D ini menggambarkan hard disk WD Green 1 TB."
+      ],
+      bagian: [
+        { nama: "Piringan (platter)", teks: "Cakram berlapis bahan magnetis tempat data disimpan." },
+        { nama: "Head baca tulis", teks: "Membaca dan menulis data tanpa menyentuh permukaan piringan." },
+        { nama: "Motor spindel", teks: "Memutar piringan dengan kecepatan tetap." },
+        { nama: "Konektor SATA", teks: "Menghubungkan HDD ke motherboard dan catu daya." }
+      ],
+      gambar: "public/assets/markers/hdd.png",
+      fileUnduh: "public/assets/markers/hdd.png",
+      pola: "public/assets/ar/patt.hdd",
+      model: "public/assets/models/hdd.glb",
+      ukuran: 1.1,
+      rotasiY: 0,
+      kredit: "Model 3D \"WD Green 1TB Hard Disk HDD\" oleh MajdyModels (Sketchfab), lisensi CC BY 4.0. Dikompres untuk web.",
+      kreditUrl: "https://skfb.ly/oESOn",
+      contoh: false,
+      aktif: true
+    },
+    {
+      id: "ssd",
+      kode: "HW-05",
+      nama: "Solid State Drive (SSD)",
+      kategori: "Media Penyimpanan",
+      deskripsi: [
+        "Solid state drive (SSD) menyimpan data pada chip memori flash, bukan pada piringan yang berputar. Seperti HDD, data di SSD tetap tersimpan saat komputer dimatikan.",
+        "Karena tidak memiliki bagian yang bergerak, SSD jauh lebih cepat, lebih hemat daya, dan lebih tahan guncangan. Komputer dengan SSD dapat menyala dan membuka aplikasi dalam hitungan detik.",
+        "Model 3D ini menggambarkan SSD berukuran 2,5 inci dengan antarmuka SATA."
+      ],
+      bagian: [
+        { nama: "Chip NAND flash", teks: "Tempat data disimpan secara permanen." },
+        { nama: "Controller", teks: "Mengatur penulisan, pembacaan, dan pemerataan pemakaian sel memori." },
+        { nama: "Konektor SATA", teks: "Menghubungkan SSD ke motherboard dan catu daya." }
+      ],
+      gambar: "public/assets/markers/ssd.png",
+      fileUnduh: "public/assets/markers/ssd.png",
+      pola: "public/assets/ar/patt.ssd",
+      model: "public/assets/models/ssd.glb",
+      ukuran: 1.0,
+      rotasiY: 0,
+      kredit: "Model 3D \"(SSD) Solid State Drive\" oleh MarkCP (Sketchfab), lisensi CC BY 4.0. Dikompres untuk web.",
+      kreditUrl: "https://skfb.ly/otSKU",
+      contoh: false,
+      aktif: true
+    },
+    {
+      id: "keyboard",
+      kode: "HW-06",
+      nama: "Keyboard",
+      kategori: "Perangkat Masukan",
+      deskripsi: [
+        "Keyboard atau papan ketik adalah perangkat masukan utama untuk mengetik teks, angka, dan perintah ke komputer.",
+        "Susunan huruf QWERTY yang dipakai hingga kini berasal dari mesin ketik abad ke-19. Setiap tombol yang ditekan dikirim ke komputer sebagai kode yang kemudian diterjemahkan menjadi huruf atau perintah."
+      ],
+      bagian: [
+        { nama: "Tombol huruf dan angka", teks: "Bagian utama dengan susunan QWERTY." },
+        { nama: "Tombol fungsi", teks: "Tombol F1 sampai F12 untuk perintah khusus di tiap aplikasi." },
+        { nama: "Tombol pengubah", teks: "Shift, Ctrl, dan Alt yang dipakai bersama tombol lain untuk pintasan." },
+        { nama: "Numpad", teks: "Kelompok tombol angka di sisi kanan untuk memasukkan angka dengan cepat." }
+      ],
+      gambar: "public/assets/markers/keyboard.png",
+      fileUnduh: "public/assets/markers/keyboard.png",
+      pola: "public/assets/ar/patt.keyboard",
+      model: "public/assets/models/keyboard.glb",
+      ukuran: 1.6,
+      rotasiY: 0,
+      kredit: "Model 3D \"keyboard\" oleh 45P3R4 (Sketchfab), lisensi CC BY 4.0. Dikompres untuk web.",
+      kreditUrl: "https://skfb.ly/6UFI8",
+      contoh: false,
+      aktif: true
+    },
+    {
+      id: "mouse",
+      kode: "HW-07",
+      nama: "Mouse",
+      kategori: "Perangkat Masukan",
+      deskripsi: [
+        "Mouse adalah perangkat penunjuk untuk menggerakkan kursor di layar serta memilih, membuka, dan menyeret objek.",
+        "Mouse pertama dikembangkan oleh Douglas Engelbart dan timnya pada 1960-an. Mouse modern memakai sensor optik yang membaca pergerakan di atas permukaan meja."
+      ],
+      bagian: [
+        { nama: "Tombol kiri dan kanan", teks: "Untuk memilih objek dan membuka menu." },
+        { nama: "Roda gulir", teks: "Untuk menggulir halaman ke atas dan ke bawah." },
+        { nama: "Sensor optik", teks: "Membaca gerakan mouse di permukaan meja." }
+      ],
+      gambar: "public/assets/markers/mouse.png",
+      fileUnduh: "public/assets/markers/mouse.png",
+      pola: "public/assets/ar/patt.mouse",
+      model: "public/assets/models/mouse.glb",
+      ukuran: 0.9,
+      rotasiY: 0,
+      kredit: "Model 3D \"Low poly - Computer Mouse\" oleh IQINISO (Sketchfab), lisensi CC BY 4.0. Dikompres untuk web.",
+      kreditUrl: "https://skfb.ly/pM8xn",
+      contoh: false,
+      aktif: true
+    },
+    {
+      id: "monitor",
+      kode: "HW-08",
+      nama: "Monitor",
+      kategori: "Perangkat Keluaran",
+      deskripsi: [
+        "Monitor adalah perangkat keluaran yang menampilkan hasil kerja komputer dalam bentuk gambar dan teks.",
+        "Monitor generasi awal memakai tabung CRT yang tebal dan berat. Kini monitor memakai panel datar LCD atau LED yang lebih tipis, hemat daya, dan beresolusi tinggi."
+      ],
+      bagian: [
+        { nama: "Panel layar", teks: "Tersusun dari jutaan piksel yang membentuk gambar." },
+        { nama: "Bingkai (bezel)", teks: "Tepi yang melindungi panel layar." },
+        { nama: "Dudukan", teks: "Menopang layar dan mengatur sudut pandang." },
+        { nama: "Port video", teks: "Konektor seperti HDMI, DisplayPort, atau VGA untuk menerima gambar dari komputer." }
+      ],
+      gambar: "public/assets/markers/monitor.png",
+      fileUnduh: "public/assets/markers/monitor.png",
+      pola: "public/assets/ar/patt.monitor",
+      model: "public/assets/models/monitor.glb",
+      ukuran: 1.4,
+      rotasiY: 0,
+      kredit: "Model 3D \"Acer monitor\" oleh Turtle_Flipper (Sketchfab), lisensi CC BY 4.0. Dikompres untuk web.",
+      kreditUrl: "https://skfb.ly/o8vT7",
+      contoh: false,
+      aktif: true
     }
   ]
 };

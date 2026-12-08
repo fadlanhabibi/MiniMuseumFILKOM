@@ -6,7 +6,7 @@
     var M = window.Museum;
     var data = M.data;
     var list = document.getElementById("sample-cards");
-    var markers = (data.markers || []).slice(0, 4);
+    var markers = (data.markers || []).filter(function (m) { return m.aktif; });
 
     list.innerHTML = markers.map(function (m) {
       var k = data.collections[m.koleksi] || {};

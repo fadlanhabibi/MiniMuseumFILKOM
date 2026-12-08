@@ -6,7 +6,7 @@ Proyek mata kuliah **Realitas Terkembang** — Kelompok 5.
 | Menu | Status |
 |---|---|
 | **VR Tour** (panorama 360°, A-Frame/WebXR) | 10 foto 360° asli Museum Mini FILKOM, dua jalur (Hardware & Sejarah) |
-| **AR Mode** | Demo AR.js: marker Hiro (laptop) dan Kanji (Alan Turing) |
+| **AR Mode** | AR.js: marker Hiro (laptop), Kanji (Alan Turing), dan 8 komponen komputer |
 | **Daftar Barcode** | Katalog marker aktif, pratinjau, unduh, tata letak cetak |
 
 > Keterangan objek yang detailnya belum terbaca dari foto diberi `perluCek: true`
@@ -345,6 +345,17 @@ model `public/assets/models/laptop.glb` beserta penjelasan objek.
      `npx @gltf-transform/cli resize alan-turing.glb alan-turing.glb --width 1024 --height 1024`
      lalu `npx @gltf-transform/cli simplify alan-turing.glb alan-turing.glb --ratio 0.3`.
   Kredit pembuat model wajib dicantumkan (sudah diisi pada field `kredit` dan tampil di kartu penjelasan).
+- **8 marker komponen komputer** (CPU, motherboard, RAM, HDD, SSD, keyboard, mouse, monitor):
+  - Model diambil dari proyek `pc-anatomy` (aslinya dari Sketchfab). Kredit dan lisensi tiap model
+    ada di field `kredit`/`kreditUrl` dan **wajib tetap ada**.
+  - Model CC BY dikompres dengan
+    `npx @gltf-transform/cli optimize in.glb out.glb --compress meshopt --texture-compress webp --texture-size 1024`.
+    Model terkompres meshopt butuh `vendor/ar/meshopt_decoder.js` (sudah dipasang di scene AR).
+  - `ram.glb` berlisensi **CC BY-NC-ND**: hanya untuk non-komersial dan **tidak boleh diubah atau dikompres**.
+  - Marker berupa pola kotak-kotak 4×4 sementara, dibuat oleh `tools/generate_grid_markers.py`
+    (pola dipilih agar tidak mirip satu sama lain). Untuk mengganti dengan kartu desain sendiri,
+    buat `.patt` baru dari desain kartu lalu ganti `pola`, `gambar`, dan `fileUnduh` pada marker.
+    Hindari desain bagian dalam yang mirip antarkartu, karena marker bisa tertukar.
 - Setelah mengubah data atau kode, jalankan `python tools/bump_version.py` agar browser memuat versi terbaru.
 
 ### 3.8 Teks sambutan & identitas

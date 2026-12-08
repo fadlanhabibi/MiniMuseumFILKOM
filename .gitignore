@@ -8,6 +8,10 @@
 /*.pdf
 /*.pptx
 
+# Salinan proyek lain (pc-anatomy, Next.js, 174 MB dengan node_modules & .git sendiri).
+# Model yang dipakai disalin satu per satu ke public/assets/models/.
+/pc-anatomy/
+
 # Python / Node
 __pycache__/
 *.pyc

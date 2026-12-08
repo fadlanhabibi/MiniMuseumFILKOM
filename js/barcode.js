@@ -41,7 +41,10 @@
         "<h3>" + M.esc(k.nama) + "</h3>" +
         "<p>" + M.esc(shortDesc(k)) + "</p>" +
         '<div class="mcard-actions">' + dl +
-        (m.aktif && m.pola && m.model ? '<a class="btn btn-ghost btn-sm" href="ar-scan.html">Pindai di AR</a>' : "") +
+        (m.aktif && m.pola && m.model
+          ? '<a class="btn btn-ghost btn-sm" href="ar-scan.html">Pindai di AR</a>' +
+            '<a class="btn btn-ghost btn-sm" href="ar-scan.html?pratinjau=1&amp;marker=' + encodeURIComponent(m.id) + '">Lihat 3D</a>'
+          : "") +
         '<button class="btn btn-ghost btn-sm" type="button" data-act="print">Cetak</button></div>' +
         "</div></li>"
       );
