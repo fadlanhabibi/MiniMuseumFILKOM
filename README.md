@@ -6,7 +6,7 @@ Proyek mata kuliah **Realitas Terkembang** — Kelompok 5.
 | Menu | Status |
 |---|---|
 | **VR Tour** (panorama 360°, A-Frame/WebXR) | 10 foto 360° asli Museum Mini FILKOM, dua jalur (Hardware & Sejarah) |
-| **AR Mode** | MindAR image tracking: 10 kartu edukasi (laptop, Alan Turing, 8 komponen komputer) |
+| **AR Mode** | MindAR image tracking: 9 kartu edukasi (laptop dan 8 komponen komputer) |
 | **Daftar Barcode** | Katalog kartu edukasi AR, pratinjau, unduh, tata letak cetak |
 
 > Keterangan objek yang detailnya belum terbaca dari foto diberi `perluCek: true`
@@ -327,7 +327,7 @@ Tombol **Cetak** sudah menyiapkan tata letak A4 dua kartu per baris dengan garis
 
 Pemindai AR ada di `ar-scan.html` dan memakai **MindAR 1.2.5 (image tracking)** di atas
 A-Frame 1.6.0, keduanya lokal di `vendor/`. Kamera mengenali **gambar kartu secara utuh**,
-jadi tidak perlu marker hitam putih. Ada 10 kartu (`public/assets/kartu/`): Laptop, Alan Turing,
+jadi tidak perlu marker hitam putih. Ada 9 kartu (`public/assets/kartu/`): Laptop
 dan 8 komponen komputer (CPU, motherboard, RAM, HDD, SSD, keyboard, mouse, monitor).
 
 - **Demo cepat di laptop:** buka gambar kartu di layar HP, lalu hadapkan ke webcam. Tombol
@@ -348,7 +348,7 @@ dan 8 komponen komputer (CPU, motherboard, RAM, HDD, SSD, keyboard, mouse, monit
   Kartu yang mudah dikenali: banyak detail dan sudut, kontras tinggi, tidak didominasi warna polos.
   Cetak tanpa memotong bagian kartu dan gunakan kertas yang tidak mengilap.
 - **Audio narasi:** pemutarnya sama dengan VR Tour (Putar, Jeda, Berhenti; tidak diputar otomatis).
-  Simpan rekaman di `public/assets/audio/` dengan nama `ar-<nama>.mp3`: `ar-laptop`, `ar-alan-turing`,
+  Simpan rekaman di `public/assets/audio/` dengan nama `ar-<nama>.mp3`: `ar-laptop`,
   `ar-cpu`, `ar-motherboard`, `ar-ram`, `ar-hdd`, `ar-ssd`, `ar-keyboard`, `ar-mouse`, `ar-monitor`.
   Tidak perlu mengubah kode.
 - **Model 3D:** format `.glb`, ukuran disarankan < 5 MB. 1 unit = lebar kartu. `ukuran` membuat
@@ -359,11 +359,6 @@ dan 8 komponen komputer (CPU, motherboard, RAM, HDD, SSD, keyboard, mouse, monit
     `npx @gltf-transform/cli optimize in.glb out.glb --compress meshopt --texture-compress webp --texture-size 1024`.
     Model terkompres meshopt butuh `vendor/ar/meshopt_decoder.js` (sudah dipasang di scene AR).
   - `ram.glb` berlisensi **CC BY-NC-ND**: hanya untuk non-komersial dan **tidak boleh diubah atau dikompres**.
-- **Model Alan Turing** perlu diunduh manual:
-  1. Buka [Alan Turing Bust](https://sketchfab.com/3d-models/alan-turing-bust-8f96712c8299416eb9f5cebe331830a6)
-     (stephenprestonengineer, CC BY 4.0), login Sketchfab, klik **Download 3D Model**, pilih **GLB**.
-  2. Ganti nama file menjadi `alan-turing.glb`, simpan di `public/assets/models/`.
-  3. Bila file terlalu besar, kompres dengan perintah `optimize` di atas.
 - Setelah mengubah data atau kode, jalankan `python tools/bump_version.py` agar browser memuat versi terbaru.
 
 ### 3.8 Teks sambutan & identitas

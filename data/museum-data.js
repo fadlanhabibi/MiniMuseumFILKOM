@@ -3195,11 +3195,10 @@ window.MUSEUM_DATA = {
       kode: "PC-00",
       nama: "Laptop",
       kategori: "Perangkat Komputasi",
-      periode: "Contoh periode: 1980-an hingga sekarang",
+      periode: "1980-an hingga sekarang",
       deskripsi: [
         "Laptop adalah komputer pribadi portabel yang menggabungkan layar, papan ketik, perangkat penunjuk, dan baterai dalam satu badan yang dapat dilipat.",
-        "Karena ringkas dan dapat bekerja tanpa sumber listrik langsung, laptop memungkinkan komputasi dilakukan di mana saja, misalnya di ruang kuliah, perpustakaan, maupun perjalanan.",
-        "Model ini adalah model 3D contoh untuk demo AR. Pada tahap berikutnya, model dan penjelasan akan diganti dengan koleksi museum FILKOM yang sebenarnya."
+        "Karena ringkas dan dapat bekerja tanpa sumber listrik langsung, laptop memungkinkan komputasi dilakukan di mana saja, misalnya di ruang kuliah, perpustakaan, maupun perjalanan."
       ],
       bagian: [
         { nama: "Layar", teks: "Menampilkan keluaran visual dan menyatu dengan tutup laptop." },
@@ -3214,44 +3213,15 @@ window.MUSEUM_DATA = {
       audio: "public/assets/audio/ar-laptop.mp3",
       ukuran: 0.9,
       rotasiY: 0,
-      contoh: true,
-      aktif: true
-    },
-    /* Kartu Alan Turing.
-       - ukuran : model otomatis diskalakan agar dimensi terbesarnya = nilai ini
-                  (1 = selebar kartu) dan diletakkan tepat di atas kartu.
-       - kredit : wajib untuk model berlisensi CC BY. */
-    {
-      id: "alan-turing",
-      kode: "TK-01",
-      nama: "Alan Turing",
-      kategori: "Tokoh Ilmu Komputer",
-      periode: "Lahir 1912, wafat 1954",
-      deskripsi: [
-        "Alan Mathison Turing adalah matematikawan dan ilmuwan komputer asal Inggris. Ia dikenal sebagai salah satu bapak ilmu komputer teoretis dan kecerdasan buatan.",
-        "Pada 1936 Turing memperkenalkan konsep mesin Turing, model matematis sederhana yang mampu menjalankan algoritma apa pun. Gagasan ini menjadi dasar teori komputasi dan konsep komputer serbaguna yang menyimpan program di dalam memorinya.",
-        "Selama Perang Dunia II, Turing bekerja di Bletchley Park dan berperan penting dalam memecahkan sandi mesin Enigma milik Jerman. Setelah perang, ia menyusun rancangan Automatic Computing Engine (ACE), salah satu rancangan awal komputer dengan program tersimpan.",
-        "Pada 1950 ia mengajukan Uji Turing untuk menilai apakah sebuah mesin dapat menunjukkan perilaku cerdas. Penghargaan tertinggi di bidang ilmu komputer, Turing Award, dinamai untuk menghormatinya."
-      ],
-      judulBagian: "Kontribusi utama",
-      bagian: [
-        { nama: "Mesin Turing (1936)", teks: "Model teoretis komputasi yang menjadi fondasi ilmu komputer." },
-        { nama: "Pemecahan Enigma", teks: "Merancang mesin Bombe untuk membantu membaca pesan bersandi Enigma." },
-        { nama: "Rancangan ACE (1945)", teks: "Rancangan rinci komputer elektronik dengan program tersimpan." },
-        { nama: "Uji Turing (1950)", teks: "Gagasan awal untuk menguji kecerdasan mesin." }
-      ],
-      gambar: "public/assets/kartu/alan-turing.png",
-      fileUnduh: "public/assets/kartu/alan-turing.png",
-      targetIndex: 1,
-      model: "public/assets/models/alan-turing.glb",
-      audio: "public/assets/audio/ar-alan-turing.mp3",
-      ukuran: 0.81,
-      rotasiY: 0,
-      kredit: "Model 3D \"Alan Turing Bust\" oleh stephenprestonengineer (Sketchfab), lisensi CC BY 4.0.",
-      kreditUrl: "https://sketchfab.com/3d-models/alan-turing-bust-8f96712c8299416eb9f5cebe331830a6",
+      // model berwarna sangat terang: diredupkan agar tombol keyboard tidak menyatu dengan badan
+      redup: 0.4,
       contoh: false,
       aktif: true
     },
+    /* Field untuk model dari sumber luar:
+       - ukuran : model otomatis diskalakan agar dimensi terbesarnya = nilai ini
+                  (1 = selebar kartu) dan diletakkan tepat di atas kartu.
+       - kredit : wajib untuk model berlisensi CC BY. */
 
     /* ---------- Komponen komputer (model dari proyek pc-anatomy, sumber Sketchfab) ----------
        Model CC BY dikompres (tekstur maks. 1024 px, meshopt) dan kreditnya wajib tetap ada.
@@ -3274,7 +3244,7 @@ window.MUSEUM_DATA = {
       ],
       gambar: "public/assets/kartu/cpu.png",
       fileUnduh: "public/assets/kartu/cpu.png",
-      targetIndex: 2,
+      targetIndex: 1,
       model: "public/assets/models/cpu.glb",
       audio: "public/assets/audio/ar-cpu.mp3",
       ukuran: 0.62,
@@ -3303,7 +3273,7 @@ window.MUSEUM_DATA = {
       ],
       gambar: "public/assets/kartu/motherboard.png",
       fileUnduh: "public/assets/kartu/motherboard.png",
-      targetIndex: 3,
+      targetIndex: 2,
       model: "public/assets/models/motherboard.glb",
       audio: "public/assets/audio/ar-motherboard.mp3",
       ukuran: 0.81,
@@ -3331,7 +3301,7 @@ window.MUSEUM_DATA = {
       ],
       gambar: "public/assets/kartu/ram.png",
       fileUnduh: "public/assets/kartu/ram.png",
-      targetIndex: 4,
+      targetIndex: 3,
       model: "public/assets/models/ram.glb",
       audio: "public/assets/audio/ar-ram.mp3",
       ukuran: 0.81,
@@ -3359,7 +3329,7 @@ window.MUSEUM_DATA = {
       ],
       gambar: "public/assets/kartu/hdd.png",
       fileUnduh: "public/assets/kartu/hdd.png",
-      targetIndex: 5,
+      targetIndex: 4,
       model: "public/assets/models/hdd.glb",
       audio: "public/assets/audio/ar-hdd.mp3",
       ukuran: 0.68,
@@ -3386,7 +3356,7 @@ window.MUSEUM_DATA = {
       ],
       gambar: "public/assets/kartu/ssd.png",
       fileUnduh: "public/assets/kartu/ssd.png",
-      targetIndex: 6,
+      targetIndex: 5,
       model: "public/assets/models/ssd.glb",
       audio: "public/assets/audio/ar-ssd.mp3",
       ukuran: 0.62,
@@ -3413,7 +3383,7 @@ window.MUSEUM_DATA = {
       ],
       gambar: "public/assets/kartu/keyboard.png",
       fileUnduh: "public/assets/kartu/keyboard.png",
-      targetIndex: 7,
+      targetIndex: 6,
       model: "public/assets/models/keyboard.glb",
       audio: "public/assets/audio/ar-keyboard.mp3",
       ukuran: 0.99,
@@ -3439,7 +3409,7 @@ window.MUSEUM_DATA = {
       ],
       gambar: "public/assets/kartu/mouse.png",
       fileUnduh: "public/assets/kartu/mouse.png",
-      targetIndex: 8,
+      targetIndex: 7,
       model: "public/assets/models/mouse.glb",
       audio: "public/assets/audio/ar-mouse.mp3",
       ukuran: 0.56,
@@ -3466,7 +3436,7 @@ window.MUSEUM_DATA = {
       ],
       gambar: "public/assets/kartu/monitor.png",
       fileUnduh: "public/assets/kartu/monitor.png",
-      targetIndex: 9,
+      targetIndex: 8,
       model: "public/assets/models/monitor.glb",
       audio: "public/assets/audio/ar-monitor.mp3",
       ukuran: 0.87,

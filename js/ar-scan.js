@@ -177,6 +177,18 @@
     }
   }
 
+  /** `redup` (0 sampai 1) pada marker menggelapkan warna model yang terlalu terang. */
+  function dimModel(gltf, m) {
+    var mesh = gltf.getObject3D("mesh");
+    if (!mesh || !m.redup) return;
+    var done = []; // satu material bisa dipakai beberapa mesh
+    mesh.traverse(function (o) {
+      if (!o.isMesh || !o.material || done.indexOf(o.material) !== -1) return;
+      done.push(o.material);
+      o.material.color.multiplyScalar(m.redup);
+    });
+  }
+
   /** Bila file model tidak ada, tampilkan papan keterangan 3D sebagai gantinya. */
   function modelMissing(root, m) {
     m._modelError = true;
@@ -215,7 +227,7 @@
       var m = markerById(id);
       state.roots[id] = root;
       var gltf = root.firstElementChild;
-      gltf.addEventListener("model-loaded", function () { fitModel(root, gltf, m); });
+      gltf.addEventListener("model-loaded", function () { dimModel(gltf, m); fitModel(root, gltf, m); });
       gltf.addEventListener("model-error", function () {
         console.error("[AR] model gagal dimuat:", m.model);
         modelMissing(root, m);
@@ -576,7 +588,7 @@
   function startPreview() {
     document.body.classList.add("is-preview");
     $("ar-intro").hidden = true;
-    // ?pratinjau=1&marker=alan-turing memilih kartu tertentu; bawaan kartu pertama
+    // ?pratinjau=1&marker=cpu memilih kartu tertentu; bawaan kartu pertama
     var m = markerById(new URLSearchParams(location.search).get("marker")) || markers[0];
     if (!m) { setStatus("Belum ada kartu aktif", "error"); return; }
     state.current = m;
