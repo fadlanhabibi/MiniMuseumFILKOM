@@ -133,3 +133,26 @@ body.ar-page { margin: 0; overflow: hidden; background: #111; color: var(--on-da
 }
 .spinner { width: 18px; height: 18px; border-radius: 50%; border: 2px solid rgba(243, 237, 226, .25); border-top-color: var(--bronze-2); animation: spin .9s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---- kartu ringkas di HP: model 3D harus tetap terlihat ---- */
+@media (max-width: 600px), (max-height: 500px) {
+  .ar-card { left: 8px; right: 8px; bottom: calc(8px + env(safe-area-inset-bottom, 0px)); padding: 12px 14px; max-height: 46vh; }
+  .ar-card.is-expanded { max-height: 70vh; }
+  .ar-card .eyebrow { font-size: .66rem; margin: 0 0 2px; }
+  .ar-card h1 { font-size: 1.15rem; margin: 0; }
+  .ar-card:not(.is-expanded) .ar-card-meta { display: none; }
+  .ar-card .ar-tools { margin-top: 8px; gap: 6px; flex-wrap: nowrap; }
+  .ar-card .ar-tool { height: 36px; min-height: 36px; }
+  .ar-card .ar-card-body { margin-top: 8px; padding-top: 8px; }
+  .ar-card .ar-card-lead { font-size: .86rem; line-height: 1.45; margin: 0; }
+  .ar-card:not(.is-expanded) .ar-card-lead { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  .ar-card .ar-toggle { margin-top: 6px; font-size: .84rem; }
+
+  /* pemutar audio satu baris: tombol ikon + bar waktu */
+  .ar-card .audio { margin-top: 8px; padding: 6px 8px; display: flex; align-items: center; gap: 10px; }
+  .ar-card .audio-head, .ar-card .audio-note { display: none; }
+  .ar-card .audio-ctrl { gap: 6px; flex: none; }
+  .ar-card .audio-ctrl button { width: 36px; height: 36px; min-height: 36px; padding: 0; justify-content: center; font-size: 0; gap: 0; }
+  .ar-card .audio-track { flex: 1; min-width: 0; gap: 6px; font-size: .72rem; }
+  .ar-card .audio-off { font-size: .78rem; }
+}

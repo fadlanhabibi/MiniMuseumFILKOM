@@ -290,6 +290,7 @@
   }
   function setExpanded(on) {
     $("ar-more").hidden = !on;
+    $("ar-card").classList.toggle("is-expanded", on);
     $("ar-toggle").setAttribute("aria-expanded", String(on));
     $("ar-toggle").textContent = on ? "Tutup penjelasan" : "Baca selengkapnya";
     if (!on) $("ar-card").scrollTop = 0;
