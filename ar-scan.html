@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Pemindai AR | FILKOM Computer History Virtual Museum</title>
-  <meta name="description" content="Pindai marker kartu edukasi untuk menampilkan model 3D koleksi komputer.">
+  <meta name="description" content="Pindai kartu edukasi untuk menampilkan model 3D koleksi komputer.">
   <meta name="theme-color" content="#191816">
   <link rel="icon" href="public/assets/images/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/base.css?v=202612082241">
-  <link rel="stylesheet" href="css/ar-scan.css?v=202612082241">
-  <!-- AR.js 3.4.7 membutuhkan A-Frame 1.6.0 (disimpan lokal). AR.js sendiri dimuat
-       oleh js/ar-scan.js setelah izin kamera didapat (kamera menyala otomatis saat halaman dibuka). -->
+  <link rel="stylesheet" href="css/base.css?v=202612090758">
+  <link rel="stylesheet" href="css/ar-scan.css?v=202612090758">
+  <!-- A-Frame 1.6.0 (lokal). MindAR (vendor/mindar) dimuat oleh js/ar-scan.js
+       setelah izin kamera didapat (kamera menyala otomatis saat halaman dibuka). -->
   <script src="vendor/ar/aframe-1.6.0.min.js"></script>
 </head>
 <body class="ar-page">
@@ -27,28 +27,28 @@
     <div class="ar-status" id="ar-status" role="status" aria-live="polite">
       <span class="ar-dot" aria-hidden="true"></span><span id="ar-status-text">Kamera belum aktif</span>
     </div>
-    <a class="ar-btn" href="daftar-barcode.html" title="Daftar Barcode">
+    <a class="ar-btn" href="daftar-barcode.html" title="Daftar kartu">
       <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="8" y="7" width="8" height="8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
-      <span>Marker</span>
+      <span>Kartu</span>
     </a>
   </header>
 
-  <!-- bingkai bidik saat mencari marker -->
+  <!-- bingkai bidik saat mencari kartu -->
   <div class="ar-aim" id="ar-aim" hidden aria-hidden="true">
     <span class="c tl"></span><span class="c tr"></span><span class="c bl"></span><span class="c br"></span>
-    <p>Arahkan kamera ke marker</p>
+    <p>Arahkan kamera ke kartu</p>
   </div>
 
-  <!-- tips bila marker belum terdeteksi -->
+  <!-- tips bila kartu belum terdeteksi -->
   <aside class="ar-tip" id="ar-tip" hidden>
     <button class="ar-tip-close" type="button" aria-label="Tutup tips" onclick="this.parentNode.hidden = true">×</button>
-    <strong>Marker belum terdeteksi?</strong>
+    <strong>Kartu belum terdeteksi?</strong>
     <ul>
-      <li>Pastikan <b>seluruh kotak hitam beserta tepi putihnya</b> terlihat di kamera.</li>
-      <li>Jarak sekitar 20 sampai 40 cm. Marker sebaiknya mengisi sekitar sepertiga layar.</li>
+      <li>Pastikan <b>seluruh kartu</b> terlihat di kamera dan tidak tertutup jari.</li>
+      <li>Jarak sekitar 20 sampai 40 cm. Kartu sebaiknya mengisi sekitar separuh layar.</li>
       <li>Layar HP: kecerahan sedang sampai tinggi, miringkan sedikit agar tidak ada pantulan lampu.</li>
-      <li>Kertas: jangan terlipat, dan ruangan cukup terang tanpa bayangan menutupi marker.</li>
-      <li>Tahan marker diam 1 sampai 2 detik.</li>
+      <li>Kertas: jangan terlipat atau mengilap, dan ruangan cukup terang.</li>
+      <li>Tahan kartu diam 1 sampai 2 detik.</li>
     </ul>
   </aside>
 
@@ -61,7 +61,7 @@
       <p class="ar-card-meta" id="ar-card-meta"></p>
     </div>
     <div class="ar-tools" role="group" aria-label="Kontrol model">
-      <button class="ar-tool" type="button" id="tool-orient" aria-pressed="false" title="Tegak: untuk marker yang dihadapkan ke kamera. Datar: untuk kartu di atas meja.">
+      <button class="ar-tool" type="button" id="tool-orient" aria-pressed="false" title="Tegak: untuk kartu yang dihadapkan ke kamera. Datar: untuk kartu di atas meja.">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="13" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M4 20h16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
         <span class="sr-only">Tampilan tegak</span>
       </button>
@@ -96,26 +96,26 @@
       <p class="eyebrow">Pemindai AR</p>
       <h1>Kamera belum aktif</h1>
       <div class="ar-intro-grid">
-        <a class="ar-hiro" href="public/assets/markers/hiro.png" target="_blank" rel="noopener" title="Buka marker Hiro ukuran penuh">
-          <img src="public/assets/markers/hiro.png" alt="Marker Hiro">
+        <a class="ar-sample" href="public/assets/kartu/cpu.png" target="_blank" rel="noopener" title="Buka kartu Prosesor ukuran penuh">
+          <img src="public/assets/kartu/cpu.png" alt="Kartu Prosesor (CPU)">
         </a>
         <ol class="ar-steps">
-          <li>Cetak marker Hiro atau Kanji, atau buka gambarnya di layar HP lain.</li>
+          <li>Cetak kartu dari Daftar Barcode, atau buka gambarnya di layar HP lain.</li>
           <li>Izinkan akses kamera (ikon kamera atau gembok di address bar), lalu tekan <strong>Coba Lagi</strong>.</li>
-          <li>Arahkan kamera ke marker sampai model laptop muncul.</li>
+          <li>Arahkan kamera ke kartu sampai model 3D muncul.</li>
         </ol>
       </div>
       <div class="ar-actions">
         <button class="btn btn-primary" type="button" id="btn-camera">Coba Lagi</button>
         <a class="btn btn-ghost" href="ar-scan.html?pratinjau=1" id="btn-preview">Lihat Model tanpa Kamera</a>
-        <a class="btn btn-ghost" href="daftar-barcode.html">Unduh Marker</a>
+        <a class="btn btn-ghost" href="daftar-barcode.html">Unduh Kartu</a>
       </div>
       <div class="ar-camsel" id="ar-camsel" hidden>
         <label for="cam-select">Kamera</label>
         <select id="cam-select"></select>
       </div>
       <p class="ar-msg" id="ar-msg" role="alert" hidden></p>
-      <p class="ar-note">Gambar kamera hanya diproses di perangkat Anda dan tidak dikirim atau disimpan. Model laptop adalah model contoh, bukan koleksi museum.</p>
+      <p class="ar-note">Gambar kamera hanya diproses di perangkat Anda dan tidak dikirim atau disimpan.</p>
     </div>
   </div>
 
@@ -123,7 +123,7 @@
     <span class="spinner" aria-hidden="true"></span><span id="ar-loading-text">Menyalakan kamera…</span>
   </div>
 
-  <script src="data/museum-data.js?v=202612082241"></script>
-  <script src="js/ar-scan.js?v=202612082241"></script>
+  <script src="data/museum-data.js?v=202612090758"></script>
+  <script src="js/ar-scan.js?v=202612090758"></script>
 </body>
 </html>

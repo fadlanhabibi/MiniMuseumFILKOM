@@ -1,5 +1,5 @@
 /* AR Mode: daftar kartu dari data/museum-data.js.
-   Pemindaian sungguhan ada di ar-scan.html (AR.js). */
+   Pemindaian sungguhan ada di ar-scan.html (MindAR). */
 (function () {
   "use strict";
   document.addEventListener("DOMContentLoaded", function () {
@@ -11,7 +11,7 @@
     list.innerHTML = markers.map(function (m) {
       var k = data.collections[m.koleksi] || {};
       var nama = m.nama || k.nama || m.kode;
-      var aktif = m.aktif && m.pola && m.model;
+      var aktif = m.aktif && m.targetIndex != null && m.model;
       var href = aktif ? "ar-scan.html" : "daftar-barcode.html";
       return (
         '<li><a class="sample-card' + (aktif ? " is-active" : "") + '" href="' + href + '">' +

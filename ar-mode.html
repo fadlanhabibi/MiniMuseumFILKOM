@@ -7,8 +7,8 @@
   <meta name="description" content="AR Mode: mempelajari koleksi komputer melalui kartu edukasi berbasis Augmented Reality.">
   <meta name="theme-color" content="#f5f0e7">
   <link rel="icon" href="public/assets/images/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/base.css?v=202612082241">
-  <link rel="stylesheet" href="css/pages.css?v=202612082241">
+  <link rel="stylesheet" href="css/base.css?v=202612090758">
+  <link rel="stylesheet" href="css/pages.css?v=202612090758">
 </head>
 <body>
   <a class="skip-link" href="#konten">Lewati ke konten</a>
@@ -20,52 +20,48 @@
         <p class="eyebrow">Mode Augmented Reality</p>
         <h1>AR Mode</h1>
         <p class="lead">Pelajari koleksi komputer menggunakan kartu edukasi. Arahkan kamera ke kartu, lalu objek komputer 3D akan muncul di atasnya beserta penjelasan tentang objek tersebut.</p>
-        <div class="badges"><span class="badge badge-ok">10 marker aktif</span><span class="badge badge-proto">Marker sementara, desain kartu menyusul</span></div>
+        <div class="badges"><span class="badge badge-ok">10 kartu aktif</span><span class="badge badge-proto">Image tracking MindAR</span></div>
       </div>
     </section>
 
     <section class="section ar-main">
       <div class="wrap ar-grid">
-        <!-- Demo AR dengan marker Hiro & Kanji -->
+        <!-- Demo AR dengan kartu edukasi (MindAR) -->
         <div class="demo">
           <div class="demo-stage">
             <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
             <span class="scan-line" aria-hidden="true"></span>
             <div class="demo-markers">
-              <a class="demo-marker" href="public/assets/markers/hiro.png" target="_blank" rel="noopener" title="Buka marker Hiro ukuran penuh">
-                <img src="public/assets/markers/hiro.png" alt="Marker Hiro">
+              <a class="demo-marker" href="public/assets/kartu/cpu.png" target="_blank" rel="noopener" title="Buka kartu Prosesor ukuran penuh">
+                <img src="public/assets/kartu/cpu.png" alt="Kartu Prosesor (CPU)">
               </a>
-              <a class="demo-marker" href="public/assets/markers/kanji.png" target="_blank" rel="noopener" title="Buka marker Kanji ukuran penuh">
-                <img src="public/assets/markers/kanji.png" alt="Marker Kanji">
+              <a class="demo-marker" href="public/assets/kartu/alan-turing.png" target="_blank" rel="noopener" title="Buka kartu Alan Turing ukuran penuh">
+                <img src="public/assets/kartu/alan-turing.png" alt="Kartu Alan Turing">
               </a>
             </div>
-            <div class="scanner-status"><span class="rec" aria-hidden="true"></span>2 marker demo · siap dipindai</div>
+            <div class="scanner-status"><span class="rec" aria-hidden="true"></span>10 kartu · siap dipindai</div>
           </div>
           <div class="demo-body">
-            <h2>Coba AR dengan marker demo</h2>
-            <p>Arahkan kamera ke salah satu marker. Model 3D akan muncul di atas marker beserta penjelasan tentang objek tersebut.</p>
+            <h2>Coba AR dengan kartu edukasi</h2>
+            <p>Arahkan kamera ke salah satu kartu. Model 3D akan muncul di atas kartu beserta penjelasan tentang objek tersebut. Kamera mengenali gambar kartu secara utuh, jadi tidak perlu barcode khusus.</p>
             <ul class="demo-list">
               <li>
-                <strong>Marker Hiro</strong> menampilkan <strong>laptop</strong> (model contoh).
-                <span><a href="ar-scan.html?pratinjau=1&amp;marker=hiro">Pratinjau</a> · <a href="public/assets/markers/hiro.png" download="marker-hiro.png">Unduh marker</a></span>
+                <strong>8 kartu komponen komputer</strong>: CPU, motherboard, RAM, HDD, SSD, keyboard, mouse, dan monitor.
+                <span><a href="ar-scan.html?pratinjau=1&amp;marker=cpu">Pratinjau</a> · <a href="daftar-barcode.html">Lihat dan unduh semua kartu</a></span>
               </li>
               <li>
-                <strong>Marker Kanji</strong> menampilkan <strong>Alan Turing</strong>, tokoh ilmu komputer.
-                <span><a href="ar-scan.html?pratinjau=1&amp;marker=kanji">Pratinjau</a> · <a href="public/assets/markers/kanji.png" download="marker-kanji.png">Unduh marker</a></span>
-              </li>
-              <li>
-                <strong>8 marker komponen komputer</strong> menampilkan CPU, motherboard, RAM, HDD, SSD, keyboard, mouse, dan monitor.
-                <span><a href="daftar-barcode.html">Lihat dan unduh di Daftar Barcode</a></span>
+                <strong>Kartu Alan Turing</strong> menampilkan tokoh ilmu komputer, dan <strong>kartu Laptop</strong> menampilkan model laptop contoh.
+                <span><a href="ar-scan.html?pratinjau=1&amp;marker=alan-turing">Pratinjau Alan Turing</a> · <a href="ar-scan.html?pratinjau=1&amp;marker=laptop">Pratinjau Laptop</a></span>
               </li>
             </ul>
             <div class="scanner-actions">
               <a class="btn btn-primary" href="ar-scan.html">Mulai Pemindaian AR</a>
             </div>
-            <p class="demo-tip"><strong>Tips demo di laptop:</strong> buka gambar marker di layar HP lain dengan kecerahan sedang sampai tinggi, lalu hadapkan ke webcam laptop. Bisa juga dicetak minimal 6 × 6 cm tanpa memotong tepi putihnya.</p>
+            <p class="demo-tip"><strong>Tips demo di laptop:</strong> buka gambar kartu di layar HP lain dengan kecerahan sedang sampai tinggi, lalu hadapkan ke webcam laptop. Bisa juga dicetak, minimal seukuran kartu remi, di kertas yang tidak mengilap.</p>
           </div>
           <div class="notice">
             <span data-icon="info"></span>
-            <p><strong>Marker komponen masih berupa pola kotak-kotak sementara.</strong> Desain kartu edukasi final akan menggantikannya. Model 3D komponen berasal dari Sketchfab dengan kredit pembuat yang tampil saat marker terpindai.</p>
+            <p><strong>Model 3D komponen berasal dari Sketchfab.</strong> Kredit pembuat dan lisensinya tampil di penjelasan saat kartu terpindai.</p>
           </div>
         </div>
 
@@ -73,9 +69,9 @@
         <div class="ar-info">
           <h2>Cara kerja AR berbasis kartu</h2>
           <ol class="howto">
-            <li><span>1</span><div><h3>Siapkan kartu edukasi</h3><p>Cetak kartu dari halaman Daftar Barcode. Setiap kartu memiliki marker unik untuk satu koleksi.</p></div></li>
+            <li><span>1</span><div><h3>Siapkan kartu edukasi</h3><p>Cetak kartu dari halaman Daftar Barcode, atau buka gambarnya di layar HP lain. Setiap kartu mewakili satu objek.</p></div></li>
             <li><span>2</span><div><h3>Buka pemindai &amp; izinkan kamera</h3><p>Browser akan meminta izin akses kamera. Kamera hanya dipakai untuk mengenali kartu dan gambarnya tidak dikirim ke mana pun.</p></div></li>
-            <li><span>3</span><div><h3>Arahkan kamera ke kartu</h3><p>Posisikan seluruh marker di dalam bingkai pemindaian dengan pencahayaan yang cukup.</p></div></li>
+            <li><span>3</span><div><h3>Arahkan kamera ke kartu</h3><p>Posisikan seluruh kartu di dalam bingkai pemindaian dengan pencahayaan yang cukup.</p></div></li>
             <li><span>4</span><div><h3>Pelajari objek 3D</h3><p>Model 3D muncul di atas kartu beserta penjelasannya. Gerakkan kartu untuk melihat dari berbagai sisi, lalu buka "Baca selengkapnya" untuk penjelasan lengkap.</p></div></li>
           </ol>
 
@@ -83,7 +79,7 @@
           <ul class="tips">
             <li>Gunakan kartu yang dicetak jelas, tidak terlipat, dan tidak memantulkan cahaya.</li>
             <li>Jaga jarak sekitar 20 sampai 40 cm antara kamera dan kartu.</li>
-            <li>Pastikan seluruh bingkai hitam marker terlihat oleh kamera.</li>
+            <li>Pastikan seluruh kartu terlihat oleh kamera dan tidak tertutup jari.</li>
             <li>Gunakan browser terbaru (Chrome, Edge, atau Safari).</li>
           </ul>
         </div>
@@ -107,8 +103,8 @@
 
   <footer data-site-footer></footer>
 
-  <script src="data/museum-data.js?v=202612082241"></script>
-  <script src="js/common.js?v=202612082241"></script>
-  <script src="js/ar-mode.js?v=202612082241"></script>
+  <script src="data/museum-data.js?v=202612090758"></script>
+  <script src="js/common.js?v=202612090758"></script>
+  <script src="js/ar-mode.js?v=202612090758"></script>
 </body>
 </html>

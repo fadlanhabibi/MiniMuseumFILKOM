@@ -31,17 +31,17 @@
         : '<span class="badge badge-sample">Contoh · belum aktif</span>';
       var dl = m.fileUnduh
         ? '<a class="btn btn-primary btn-sm" href="' + M.esc(m.fileUnduh) + '" download>Unduh</a>'
-        : '<button class="btn btn-primary btn-sm" type="button" disabled title="File marker final belum tersedia">Unduh belum tersedia</button>';
+        : '<button class="btn btn-primary btn-sm" type="button" disabled title="File kartu belum tersedia">Unduh belum tersedia</button>';
       return (
         '<li class="mcard" data-id="' + M.esc(m.id) + '" data-search="' + M.esc((k.nama + " " + m.kode + " " + (k.kategori || "")).toLowerCase()) + '">' +
         '<button type="button" class="mcard-media img-frame" data-act="preview" aria-label="Pratinjau kartu ' + M.esc(k.nama) + '">' +
-        '<img src="' + M.esc(m.gambar) + '" alt="Marker ' + M.esc(k.nama) + '" loading="lazy"></button>' +
+        '<img src="' + M.esc(m.gambar) + '" alt="Kartu ' + M.esc(k.nama) + '" loading="lazy"></button>' +
         '<div class="mcard-body">' +
         '<div class="mcard-top"><span class="mcard-code">' + M.esc(m.kode) + "</span>" + status + "</div>" +
         "<h3>" + M.esc(k.nama) + "</h3>" +
         "<p>" + M.esc(shortDesc(k)) + "</p>" +
         '<div class="mcard-actions">' + dl +
-        (m.aktif && m.pola && m.model
+        (m.aktif && m.targetIndex != null && m.model
           ? '<a class="btn btn-ghost btn-sm" href="ar-scan.html">Pindai di AR</a>' +
             '<a class="btn btn-ghost btn-sm" href="ar-scan.html?pratinjau=1&amp;marker=' + encodeURIComponent(m.id) + '">Lihat 3D</a>'
           : "") +
@@ -86,10 +86,10 @@
       img.closest(".img-frame").classList.remove("is-broken");
       img.onerror = function () { img.closest(".img-frame").classList.add("is-broken"); };
       img.src = m.gambar;
-      img.alt = "Marker " + k.nama;
+      img.alt = "Kartu " + k.nama;
       document.getElementById("preview-desc").textContent = m.aktif
         ? "Kartu ini sudah dapat dipindai di AR Mode."
-        : "Marker contoh, belum dapat dipindai. Akan diganti dengan marker final pada tahap berikutnya.";
+        : "Kartu ini belum dapat dipindai di AR Mode.";
       if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
     }
     document.getElementById("preview-close").addEventListener("click", function () { dlg.close(); });

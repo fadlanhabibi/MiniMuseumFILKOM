@@ -6,8 +6,8 @@ Proyek mata kuliah **Realitas Terkembang** — Kelompok 5.
 | Menu | Status |
 |---|---|
 | **VR Tour** (panorama 360°, A-Frame/WebXR) | 10 foto 360° asli Museum Mini FILKOM, dua jalur (Hardware & Sejarah) |
-| **AR Mode** | AR.js: marker Hiro (laptop), Kanji (Alan Turing), dan 8 komponen komputer |
-| **Daftar Barcode** | Katalog marker aktif, pratinjau, unduh, tata letak cetak |
+| **AR Mode** | MindAR image tracking: 10 kartu edukasi (laptop, Alan Turing, 8 komponen komputer) |
+| **Daftar Barcode** | Katalog kartu edukasi AR, pratinjau, unduh, tata letak cetak |
 
 > Keterangan objek yang detailnya belum terbaca dari foto diberi `perluCek: true`
 > (tampil sebagai label "Perlu dicek") dan komentar `// TODO: cek fakta` di data.
@@ -53,12 +53,15 @@ public/assets/
   panoramas/            Foto panorama 360° (equirectangular 2:1)
   collections/          Foto koleksi
   audio/                Narasi (.mp3 / .wav)
-  markers/              Gambar marker / kartu edukasi
+  kartu/                Gambar kartu edukasi AR
+  mindar/targets.mind   Data kartu untuk MindAR (hasil tools/compile_mindar.py)
+  models/               Model 3D .glb untuk AR
   images/               Hero, og-image, favicon
   fonts/                Fraunces & Instrument Sans (lokal)
 foto360/fix/            Foto 360° asli (sumber, tidak dipakai langsung oleh web)
 tools/prepare_panoramas.py      Mengubah foto asli menjadi panorama web + gambar info + hero
 tools/bump_version.py           Memperbarui penanda versi ?v= agar browser tidak memakai cache lama
+tools/compile_mindar.py         Mengompilasi gambar kartu menjadi public/assets/mindar/targets.mind
 ```
 
 Komponen di `js/` tidak berisi data museum. **Untuk mengganti konten, cukup ubah
@@ -311,51 +314,52 @@ mana. Tidak ada kode yang perlu diubah — cukup rekam, simpan ke
 
 ### 3.6 Marker / kartu AR
 
-Simpan gambar kartu di `public/assets/markers/`, lalu ubah entri di `markers`:
+Simpan gambar kartu di `public/assets/kartu/`, lalu ubah entri di `markers`
+(langkah lengkap dan kompilasi target MindAR ada di bagian 3.7):
 
+- `gambar` — gambar kartu yang tampil di katalog dan yang dikenali kamera.
 - `fileUnduh` — path file siap cetak (PNG/PDF). Bila diisi, tombol **Unduh** aktif.
-- `aktif: true` — label berubah menjadi *Aktif untuk AR* (setelah AR Mode benar-benar dibuat).
+- `aktif: true` — kartu dapat dipindai (wajib disertai `targetIndex` dan `model`).
 
 Tombol **Cetak** sudah menyiapkan tata letak A4 dua kartu per baris dengan garis potong.
 
-### 3.7 AR Mode: marker, model 3D, dan penjelasan
+### 3.7 AR Mode: kartu edukasi, model 3D, dan penjelasan
 
-Pemindai AR ada di `ar-scan.html` (AR.js 3.4.7 + A-Frame 1.6.0, keduanya lokal di `vendor/ar/`).
-Saat ini tersedia **demo marker Hiro** (`public/assets/markers/hiro.png`) yang menampilkan
-model `public/assets/models/laptop.glb` beserta penjelasan objek.
+Pemindai AR ada di `ar-scan.html` dan memakai **MindAR 1.2.5 (image tracking)** di atas
+A-Frame 1.6.0, keduanya lokal di `vendor/`. Kamera mengenali **gambar kartu secara utuh**,
+jadi tidak perlu marker hitam putih. Ada 10 kartu (`public/assets/kartu/`): Laptop, Alan Turing,
+dan 8 komponen komputer (CPU, motherboard, RAM, HDD, SSD, keyboard, mouse, monitor).
 
-- **Demo cepat di laptop:** buka gambar marker Hiro di layar HP (kecerahan maksimum), lalu
-  hadapkan ke webcam. Tombol *Tegak/Datar* menyesuaikan posisi model: tegak untuk marker yang
-  dihadapkan ke kamera, datar untuk kartu di atas meja.
-- **Tanpa kamera:** `ar-scan.html?pratinjau=1` menampilkan model yang bisa diputar.
-- **Menambah marker baru:** buat file pola `.patt` dari gambar marker dengan
-  [AR.js Marker Training](https://ar-js-org.github.io/AR.js/three.js/examples/marker-training/examples/generator.html),
-  simpan di `public/assets/ar/`, lalu isi `pola`, `model`, `skala`, dan `aktif: true` pada entri
-  `markers`. Penjelasan yang muncul saat marker terdeteksi diambil dari `nama`, `kategori`,
-  `periode`, `deskripsi` (paragraf), dan `bagian` pada marker, atau dari koleksi yang dirujuk `koleksi`.
-- **Model 3D:** format `.glb`, ukuran disarankan < 5 MB. 1 unit = lebar marker. Model laptop contoh
-  dibuat oleh `tools/generate_laptop_glb.py` (bebas lisensi). Isi `ukuran` pada marker agar model
-  dari sumber luar diskalakan dan diletakkan di atas marker secara otomatis.
-- **Marker Kanji → Alan Turing:** gambar marker `public/assets/markers/kanji.png` dibuat dari pola
-  resmi `patt.kanji` oleh `tools/generate_marker_from_patt.py`. File model perlu diunduh manual:
-  1. Buka [Alan Turing Bust](https://sketchfab.com/3d-models/alan-turing-bust-8f96712c8299416eb9f5cebe331830a6)
-     (stephenprestonengineer, CC BY 4.0), login Sketchfab, klik **Download 3D Model**, pilih **GLB**.
-  2. Ganti nama file menjadi `alan-turing.glb`, simpan di `public/assets/models/`.
-  3. Bila file terlalu besar (> 10 MB), perkecil tekstur dan poligonnya, misalnya:
-     `npx @gltf-transform/cli resize alan-turing.glb alan-turing.glb --width 1024 --height 1024`
-     lalu `npx @gltf-transform/cli simplify alan-turing.glb alan-turing.glb --ratio 0.3`.
-  Kredit pembuat model wajib dicantumkan (sudah diisi pada field `kredit` dan tampil di kartu penjelasan).
-- **8 marker komponen komputer** (CPU, motherboard, RAM, HDD, SSD, keyboard, mouse, monitor):
-  - Model diambil dari proyek `pc-anatomy` (aslinya dari Sketchfab). Kredit dan lisensi tiap model
-    ada di field `kredit`/`kreditUrl` dan **wajib tetap ada**.
+- **Demo cepat di laptop:** buka gambar kartu di layar HP, lalu hadapkan ke webcam. Tombol
+  *Tegak/Datar* menyesuaikan posisi model: tegak untuk kartu yang dihadapkan ke kamera,
+  datar untuk kartu di atas meja yang dilihat dari HP.
+- **Tanpa kamera:** `ar-scan.html?pratinjau=1&marker=cpu` menampilkan model yang bisa diputar.
+- **Data kartu** ada di `markers` pada `data/museum-data.js`: `gambar` (gambar kartu),
+  `targetIndex` (urutan kartu di file target), `model`, `ukuran`, serta penjelasan (`nama`,
+  `kategori`, `periode`, `deskripsi`, `bagian`, `kredit`).
+- **Menambah atau mengganti kartu:**
+  1. Simpan gambar kartu di `public/assets/kartu/` dan isi entri `markers` dengan `targetIndex`
+     berikutnya (harus berurutan mulai 0).
+  2. Kompilasi ulang file target: `python tools/compile_mindar.py` (butuh `pip install playwright`
+     dan Edge/Chrome). Hasilnya `public/assets/mindar/targets.mind`. Alternatif tanpa skrip:
+     [compiler online MindAR](https://hiukim.github.io/mind-ar-js-doc/tools/compile), unggah kartu
+     sesuai urutan `targetIndex`.
+  3. Jalankan `python tools/bump_version.py`.
+  Kartu yang mudah dikenali: banyak detail dan sudut, kontras tinggi, tidak didominasi warna polos.
+  Cetak tanpa memotong bagian kartu dan gunakan kertas yang tidak mengilap.
+- **Model 3D:** format `.glb`, ukuran disarankan < 5 MB. 1 unit = lebar kartu. `ukuran` membuat
+  model dari sumber luar diskalakan dan diletakkan di atas kartu secara otomatis.
+- **Model komponen** diambil dari proyek `pc-anatomy` (aslinya dari Sketchfab). Kredit dan lisensi
+  tiap model ada di `kredit`/`kreditUrl` dan **wajib tetap ada**.
   - Model CC BY dikompres dengan
     `npx @gltf-transform/cli optimize in.glb out.glb --compress meshopt --texture-compress webp --texture-size 1024`.
     Model terkompres meshopt butuh `vendor/ar/meshopt_decoder.js` (sudah dipasang di scene AR).
   - `ram.glb` berlisensi **CC BY-NC-ND**: hanya untuk non-komersial dan **tidak boleh diubah atau dikompres**.
-  - Marker berupa pola kotak-kotak 4×4 sementara, dibuat oleh `tools/generate_grid_markers.py`
-    (pola dipilih agar tidak mirip satu sama lain). Untuk mengganti dengan kartu desain sendiri,
-    buat `.patt` baru dari desain kartu lalu ganti `pola`, `gambar`, dan `fileUnduh` pada marker.
-    Hindari desain bagian dalam yang mirip antarkartu, karena marker bisa tertukar.
+- **Model Alan Turing** perlu diunduh manual:
+  1. Buka [Alan Turing Bust](https://sketchfab.com/3d-models/alan-turing-bust-8f96712c8299416eb9f5cebe331830a6)
+     (stephenprestonengineer, CC BY 4.0), login Sketchfab, klik **Download 3D Model**, pilih **GLB**.
+  2. Ganti nama file menjadi `alan-turing.glb`, simpan di `public/assets/models/`.
+  3. Bila file terlalu besar, kompres dengan perintah `optimize` di atas.
 - Setelah mengubah data atau kode, jalankan `python tools/bump_version.py` agar browser memuat versi terbaru.
 
 ### 3.8 Teks sambutan & identitas
@@ -416,4 +420,4 @@ Tips agar tidak bentrok:
 
 - Cocokkan keterangan bertanda `TODO: cek fakta` dengan panel asli di museum, lalu hapus `perluCek`.
 - Rekam narasi audio memakai naskah di [`NASKAH-AUDIO.md`](NASKAH-AUDIO.md), lalu isi field `audio`.
-- Tambahkan marker dan model 3D untuk koleksi Museum Mini di AR Mode.
+- Tambahkan kartu dan model 3D untuk koleksi Museum Mini di AR Mode.

@@ -25,3 +25,6 @@ Desktop.ini
 .DS_Store
 *.tmp
 ~$*
+
+# Sumber kartu dari desainer; salinan yang dipakai web ada di public/assets/kartu/
+/kartu-mindar/

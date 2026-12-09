@@ -28,7 +28,7 @@
   content: ""; position: absolute; inset: 0; opacity: .25;
   background-image: repeating-linear-gradient(0deg, rgba(255, 255, 255, .05) 0 1px, transparent 1px 3px);
 }
-/* demo marker Hiro */
+/* demo kartu AR */
 .demo { display: grid; gap: 18px; }
 .demo-stage {
   position: relative; aspect-ratio: 4 / 3; border-radius: 22px; overflow: hidden; display: grid; place-items: center;
@@ -41,7 +41,7 @@
 .demo-stage .scan-line { left: 22%; right: 22%; top: 10%; animation-name: scanDemo; }
 @keyframes scanDemo { 0%, 100% { top: 10%; } 50% { top: 89%; } }
 .demo-markers { display: flex; gap: 6%; width: 64%; justify-content: center; }
-.demo-marker { flex: 1; max-width: 220px; display: block; background: #fff; border-radius: 6px; transform: perspective(800px) rotateX(18deg); box-shadow: 0 24px 40px rgba(0, 0, 0, .4); transition: transform .3s var(--ease); }
+.demo-marker { flex: 1; max-width: 170px; display: block; background: #fff; border-radius: 8px; overflow: hidden; transform: perspective(800px) rotateX(18deg); box-shadow: 0 24px 40px rgba(0, 0, 0, .4); transition: transform .3s var(--ease); }
 .demo-marker:hover { transform: perspective(800px) rotateX(8deg) translateY(-4px); }
 .demo-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .demo-list li { padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); font-size: .93rem; }
@@ -136,7 +136,7 @@
 .cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: clamp(20px, 2.5vw, 28px); }
 .mcard { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; display: flex; flex-direction: column; }
 .mcard[hidden] { display: none; }
-.mcard-media { border: 0; padding: 18px; aspect-ratio: 1 / 1; cursor: zoom-in; background: var(--beige); width: 100%; }
+.mcard-media { border: 0; padding: 18px; aspect-ratio: 4 / 5; cursor: zoom-in; background: var(--beige); width: 100%; }
 .mcard-media img { object-fit: contain; transition: transform .5s var(--ease); }
 .mcard-media:hover img { transform: scale(1.03); }
 .mcard-body { padding: 18px 20px 20px; display: grid; gap: 8px; flex: 1; align-content: start; }

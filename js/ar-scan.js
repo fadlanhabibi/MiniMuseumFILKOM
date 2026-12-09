@@ -1,16 +1,18 @@
 /* ==========================================================
-   PEMINDAI AR: AR.js (marker pattern) + model .glb
-   - Marker & model dibaca dari MUSEUM_DATA.markers (aktif: true).
-   - Kamera menyala otomatis saat halaman dibuka. AR.js baru dimuat setelah izin kamera didapat,
-     karena library tersebut langsung menyalakan webcam saat dimuat.
+   PEMINDAI AR: MindAR (image tracking kartu edukasi) + model .glb
+   - Kartu & model dibaca dari MUSEUM_DATA.markers (aktif, targetIndex, model).
+   - Gambar kartu dikompilasi menjadi public/assets/mindar/targets.mind
+     (tools/compile_mindar.py); targetIndex = urutan kartu di file tersebut.
+   - Kamera menyala otomatis saat halaman dibuka.
    - ?pratinjau=1 menampilkan model tanpa kamera.
    ========================================================== */
 (function () {
   "use strict";
 
   var DATA = window.MUSEUM_DATA || { markers: [], collections: {} };
-  var AR_LIB = "vendor/ar/aframe-ar.js";
-  var CAMERA_PARAMS = "public/assets/ar/camera_para.dat";
+  var AR_LIB = "vendor/mindar/mindar-image-aframe.prod.js";
+  var TARGETS = "public/assets/mindar/targets.mind";
+  var CARD_RATIO = 1680 / 1200; // tinggi : lebar kartu (lebar kartu = 1 unit)
   // model dari Sketchfab/pc-anatomy dikompres dengan meshopt, perlu decoder ini
   var GLTF_SYS = 'gltf-model="meshoptDecoderPath: vendor/ar/meshopt_decoder.js" ';
 
@@ -18,7 +20,7 @@
   var stage = $("stage");
   var PREVIEW = new URLSearchParams(location.search).get("pratinjau") === "1";
 
-  var markers = (DATA.markers || []).filter(function (m) { return m.aktif && m.pola && m.model; });
+  var markers = (DATA.markers || []).filter(function (m) { return m.aktif && m.targetIndex != null && m.model; });
 
   var state = { current: null, roots: {}, spin: false };
 
@@ -76,24 +78,34 @@
   }
 
   /* ---------------- entity model ---------------- */
-  /* Orientasi model terhadap marker:
-     - datar : model berdiri di atas kartu yang diletakkan di meja (sumbu atas = normal marker)
-     - tegak : marker dihadapkan ke kamera (mis. webcam laptop), model diputar -90° pada sumbu X
-               sehingga tampak berdiri menghadap kamera, bukan terlihat dari atas. */
-  var UPRIGHT_ROT = "-90 0 0";
+  /* Orientasi model terhadap kartu. Di MindAR, kartu berada pada bidang XY dan sumbu +Z
+     mengarah keluar dari kartu (ke kamera).
+     - tegak : kartu dihadapkan ke kamera (mis. webcam laptop); model berdiri di depan
+               bagian bawah kartu dan sedikit dimiringkan ke kamera agar benda pipih (CPU, SSD) tetap terlihat.
+     - datar : kartu di atas meja dan HP melihat dari atas; model diputar 90° pada sumbu X
+               sehingga berdiri tegak lurus dari permukaan kartu. */
+  var ORIENT = {
+    tegak: { rotation: "35 0 0", position: "0 " + (-CARD_RATIO * 0.2) + " 0.15" },
+    datar: { rotation: "90 0 0", position: "0 0 0" },
+    dunia: { rotation: "0 0 0", position: "0 0 0" } // pratinjau tanpa kamera
+  };
   state.upright = !(window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
+  function orientFor(preview) {
+    return ORIENT[preview ? "dunia" : state.upright ? "tegak" : "datar"];
+  }
 
-  function modelHTML(m, flat) {
+  function modelHTML(m, preview) {
     var s = m.skala || 1;
     var top = 0.95 * s;
+    var o = orientFor(preview);
     return (
-      '<a-entity class="orient" rotation="' + (!flat && state.upright ? UPRIGHT_ROT : "0 0 0") + '">' +
+      '<a-entity class="orient" rotation="' + o.rotation + '" position="' + o.position + '">' +
       '<a-entity class="model-root" data-id="' + esc(m.id) + '" data-scale="' + s + '" scale="' + s + " " + s + " " + s + '" rotation="0 ' + (m.rotasiY || 0) + ' 0">' +
       '<a-entity gltf-model="url(' + esc(m.model) + ')"></a-entity>' +
       "</a-entity>" +
       // label nama objek melayang di atas model
       '<a-entity class="ar-label" data-id="' + esc(m.id) + '" ar-billboard position="0 ' + (top + 0.22) + ' 0" ' +
-      'geometry="primitive: plane; width: 0.72; height: 0.19" material="shader: flat; transparent: true; alphaTest: 0.02; side: double" ' +
+      'geometry="primitive: plane; width: 0.54; height: 0.14" material="shader: flat; transparent: true; alphaTest: 0.02; side: double" ' +
       'animation__float="property: position; dir: alternate; loop: true; dur: 1800; easing: easeInOutSine; ' +
       "to: 0 " + (top + 0.28) + ' 0"></a-entity>' +
       "</a-entity>"
@@ -101,13 +113,15 @@
   }
 
   function applyOrient() {
-    stage.querySelectorAll("a-marker .orient").forEach(function (o) {
-      o.setAttribute("rotation", state.upright ? UPRIGHT_ROT : "0 0 0");
+    var o = orientFor(false);
+    stage.querySelectorAll("[mindar-image-target] .orient").forEach(function (el) {
+      el.setAttribute("rotation", o.rotation);
+      el.setAttribute("position", o.position);
     });
     var b = $("tool-orient");
     b.setAttribute("aria-pressed", String(state.upright));
     b.title = state.upright
-      ? "Tampilan tegak (marker dihadapkan ke kamera). Klik untuk tampilan datar."
+      ? "Tampilan tegak (kartu dihadapkan ke kamera). Klik untuk tampilan datar."
       : "Tampilan datar (kartu di atas meja). Klik untuk tampilan tegak.";
   }
   $("tool-orient").addEventListener("click", function () {
@@ -128,13 +142,23 @@
   function fitModel(root, gltf, m) {
     var mesh = gltf.getObject3D("mesh");
     if (!mesh || !m.ukuran) return;
-    gltf.object3D.updateWorldMatrix(true, true);
-    var inv = new THREE.Matrix4().copy(gltf.object3D.matrixWorld).invert();
+    // Kotak batas dihitung dalam ruang lokal model, bukan ruang dunia: saat model selesai
+    // dimuat, matriks kartu MindAR bisa masih kosong (kartu belum terlihat) sehingga
+    // matriks dunia tidak dapat dibalik.
+    function localMatrix(o) {
+      var m = new THREE.Matrix4();
+      while (o && o !== gltf.object3D) {
+        o.updateMatrix();
+        m.premultiply(o.matrix);
+        o = o.parent;
+      }
+      return m;
+    }
     var box = new THREE.Box3();
     mesh.traverse(function (o) {
       if (!o.isMesh || !o.geometry) return;
       if (!o.geometry.boundingBox) o.geometry.computeBoundingBox();
-      box.union(o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld).applyMatrix4(inv));
+      box.union(o.geometry.boundingBox.clone().applyMatrix4(localMatrix(o)));
     });
     if (box.isEmpty()) return;
     var size = box.getSize(new THREE.Vector3());
@@ -413,7 +437,7 @@
   function startAR() {
     showMsg("");
     if (!markers.length) {
-      showIntroError("Data marker belum termuat. Tekan Ctrl+F5 untuk memuat ulang halaman tanpa cache.");
+      showIntroError("Data kartu belum termuat. Tekan Ctrl+F5 untuk memuat ulang halaman tanpa cache.");
       return;
     }
     if (!window.isSecureContext || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
@@ -429,8 +453,10 @@
     setStatus("Meminta izin kamera…", "searching");
 
     // cek izin dulu agar pesan kesalahan jelas, pilih kamera yang tepat,
-    // lalu lepaskan kamera agar bisa dipakai AR.js
+    // lalu lepaskan kamera agar bisa dipakai MindAR
     var deviceId = "";
+    var lib = loadScript(AR_LIB);
+    lib.catch(function () {}); // ditangani di rantai di bawah
     navigator.mediaDevices.getUserMedia({ video: true, audio: false })
       .then(function (s) {
         s.getTracks().forEach(function (t) { t.stop(); });
@@ -441,9 +467,9 @@
         deviceId = ($("ar-camsel").hidden ? "" : camSelect.value) || pickCamera(cams);
         var cam = cams.filter(function (c) { return c.deviceId === deviceId; })[0];
         console.info("[AR] kamera dipakai:", cam ? cam.label : "(bawaan browser)");
-        loading(true, "Menyalakan kamera…");
+        loading(true, "Menyiapkan pemindai kartu…");
         setStatus("Menyiapkan AR…", "searching");
-        return loadScript(AR_LIB);
+        return lib;
       })
       .then(function () { buildARScene(deviceId); })
       .catch(function (err) {
@@ -454,60 +480,74 @@
       });
   }
 
+  /* MindAR selalu meminta kamera dengan facingMode "environment". Di laptop yang punya
+     kamera IR atau kamera virtual, kamera yang dipilih di atas dipaksa lewat deviceId. */
+  function forceCamera(deviceId) {
+    if (!deviceId || navigator.mediaDevices._museumPatched) return;
+    var orig = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
+    navigator.mediaDevices.getUserMedia = function (c) {
+      if (c && c.video) {
+        c = { audio: false, video: { deviceId: { exact: deviceId }, width: { ideal: 1280 }, height: { ideal: 720 } } };
+      }
+      return orig(c);
+    };
+    navigator.mediaDevices._museumPatched = true;
+  }
+
   function buildARScene(deviceId) {
-    var touch = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
-    var markerHTML = markers.map(function (m) {
-      return '<a-marker type="pattern" url="' + esc(m.pola) + '" data-id="' + esc(m.id) + '" emitevents="true" ' +
-        // nama atribut AR.js memakai tanda hubung (smooth-count, dst.)
-        'min-confidence="0.5" smooth="true" smooth-count="4" smooth-tolerance="0.01" smooth-threshold="2">' +
-        modelHTML(m) + "</a-marker>";
+    forceCamera(deviceId);
+    var targetHTML = markers.map(function (m) {
+      return '<a-entity mindar-image-target="targetIndex: ' + m.targetIndex + '" data-id="' + esc(m.id) + '">' +
+        modelHTML(m) + "</a-entity>";
     }).join("");
 
     stage.innerHTML =
       '<a-scene embedded vr-mode-ui="enabled: false" xr-mode-ui="enabled: false" loading-screen="enabled: false" ' +
-      'device-orientation-permission-ui="enabled: false" ' + GLTF_SYS +
-      'renderer="logarithmicDepthBuffer: true; antialias: true; alpha: true; colorManagement: true" ' +
-      'arjs="sourceType: webcam; debugUIEnabled: false; detectionMode: mono; patternRatio: 0.5; ' +
-      "cameraParametersUrl: " + CAMERA_PARAMS + "; " +
-      (deviceId ? "deviceId: " + deviceId + "; " : "") +
-      // 640x480 (4:3) sama dengan kanvas analisis ARToolKit, sehingga marker tidak terdistorsi
-      "sourceWidth: 640; sourceHeight: 480; canvasWidth: 640; canvasHeight: 480; maxDetectionRate: 60" + '">' +
-      lightsHTML() + markerHTML +
-      '<a-entity camera></a-entity></a-scene>';
+      'device-orientation-permission-ui="enabled: false" ' + GLTF_SYS + 'color-space="sRGB" ' +
+      'renderer="antialias: true; alpha: true; colorManagement: true" ' +
+      'mindar-image="imageTargetSrc: ' + TARGETS + '; maxTrack: 1; uiLoading: no; uiScanning: no; uiError: no; ' +
+      // filter: nilai kecil = model lebih stabil (tidak bergetar) tetapi sedikit lebih lambat mengikuti kartu
+      'filterMinCF: 0.0001; filterBeta: 0.001; warmupTolerance: 3; missTolerance: 8">' +
+      lightsHTML() + targetHTML +
+      '<a-camera position="0 0 0" look-controls="enabled: false" wasd-controls="enabled: false"></a-camera></a-scene>';
 
     bindModels();
     applyLabels();
     applyOrient();
 
     var visible = {};
-    stage.querySelectorAll("a-marker").forEach(function (el) {
-      var m = markers.filter(function (x) { return x.id === el.getAttribute("data-id"); })[0];
-      el.addEventListener("markerFound", function () {
+    stage.querySelectorAll("[mindar-image-target]").forEach(function (el) {
+      var m = markerById(el.getAttribute("data-id"));
+      el.addEventListener("targetFound", function () {
         visible[m.id] = true;
         state.current = m;
         $("ar-aim").classList.add("is-found");
+        $("ar-tip").hidden = true;
         setStatus("Terdeteksi: " + info(m).nama, "found");
         showCard(m, false);
       });
-      el.addEventListener("markerLost", function () {
+      el.addEventListener("targetLost", function () {
         delete visible[m.id];
         if (Object.keys(visible).length) return;
         $("ar-aim").classList.remove("is-found");
-        setStatus("Mencari marker…", "searching");
+        setStatus("Mencari kartu…", "searching");
         $("ar-card").classList.add("is-dim");
       });
     });
 
+    var scene = stage.querySelector("a-scene");
     var ready = false;
-    window.addEventListener("arjs-video-loaded", function () {
-      if (ready) return;
+    scene.addEventListener("arReady", function () {
       ready = true;
       loading(false);
       $("ar-aim").hidden = false;
-      setStatus("Mencari marker…", "searching");
-      startThresholdTuning(visible);
+      setStatus("Mencari kartu…", "searching");
+      // tampilkan tips bila belum ada kartu terdeteksi setelah beberapa detik
+      setTimeout(function () {
+        if (!state.current) $("ar-tip").hidden = false;
+      }, 8000);
     });
-    window.addEventListener("camera-error", function () {
+    scene.addEventListener("arError", function () {
       loading(false);
       $("ar-aim").hidden = true;
       $("ar-intro").hidden = false;
@@ -517,70 +557,19 @@
       showMsg("Kamera tidak dapat digunakan oleh pemindai AR. Muat ulang halaman, pastikan kamera tidak dipakai aplikasi lain, lalu coba lagi.");
       setStatus("Kamera bermasalah", "error");
     });
-    // AR.js tidak selalu memicu event bila kamera lambat: beri batas waktu
+    // memuat data kartu dan model pertama kali bisa memakan waktu beberapa detik
     setTimeout(function () {
-      if (!ready) loading(true, "Kamera belum merespons. Pastikan izin kamera diberikan…");
+      if (!ready) loading(true, "Memuat data kartu… pastikan izin kamera diberikan");
     }, 8000);
-  }
-
-  /* ---------------- ambang otomatis & tips ----------------
-     ARToolKit mengubah gambar kamera menjadi hitam-putih memakai ambang (threshold).
-     Ambang manual bawaan sering gagal pada layar HP yang terang atau ruangan redup,
-     jadi mode ambang otomatis dicoba bergantian sampai marker terdeteksi. */
-  var THRESH_MODES = [
-    { mode: 2, nama: "otomatis (Otsu)" },
-    { mode: 3, nama: "adaptif" },
-    { mode: 1, nama: "median" },
-    { mode: 0, nama: "manual", nilai: 100 }
-  ];
-  function arController() {
-    var sys = stage.querySelector("a-scene") && stage.querySelector("a-scene").systems.arjs;
-    var ctx = sys && sys._arSession && sys._arSession.arContext;
-    return ctx && ctx.arController;
-  }
-  function startThresholdTuning(visible) {
-    var idx = 0, lastSwitch = 0, everFound = false, tipShown = false;
-    var tip = $("ar-tip");
-    function apply(i) {
-      var c = arController();
-      if (!c) return false;
-      var t = THRESH_MODES[i];
-      try {
-        c.setThresholdMode(t.mode);
-        if (t.nilai != null) c.setThreshold(t.nilai);
-        console.info("[AR] mode ambang:", t.nama);
-      } catch (e) { console.warn("[AR] gagal mengatur ambang", e); }
-      lastSwitch = Date.now();
-      return true;
-    }
-    var waitCtl = setInterval(function () {
-      if (!apply(idx)) return;
-      clearInterval(waitCtl);
-      setInterval(function () {
-        var seen = Object.keys(visible).length > 0;
-        if (seen) {
-          everFound = true;
-          tip.hidden = true;
-          lastSwitch = Date.now();
-          return;
-        }
-        // belum terlihat: ganti mode ambang tiap 3 detik
-        if (Date.now() - lastSwitch > 3000) {
-          idx = (idx + 1) % THRESH_MODES.length;
-          apply(idx);
-          if (!everFound && !tipShown) { tip.hidden = false; tipShown = true; }
-        }
-      }, 500);
-    }, 300);
   }
 
   /* ---------------- MODE PRATINJAU (tanpa kamera) ---------------- */
   function startPreview() {
     document.body.classList.add("is-preview");
     $("ar-intro").hidden = true;
-    // ?pratinjau=1&marker=kanji memilih marker tertentu; bawaan marker pertama
+    // ?pratinjau=1&marker=alan-turing memilih kartu tertentu; bawaan kartu pertama
     var m = markerById(new URLSearchParams(location.search).get("marker")) || markers[0];
-    if (!m) { setStatus("Belum ada marker aktif", "error"); return; }
+    if (!m) { setStatus("Belum ada kartu aktif", "error"); return; }
     state.current = m;
     setStatus("Pratinjau tanpa kamera · seret untuk memutar", "found");
 
@@ -589,10 +578,10 @@
       'device-orientation-permission-ui="enabled: false" ' + GLTF_SYS + 'renderer="antialias: true; alpha: true; colorManagement: true">' +
       lightsHTML() +
       '<a-entity id="preview-root" position="0 0 0">' +
-      '<a-plane rotation="-90 0 0" width="1.25" height="1.25" material="src: url(' + esc(m.gambar) + '); shader: flat"></a-plane>' +
+      '<a-plane rotation="-90 0 0" width="1" height="' + CARD_RATIO + '" material="src: url(' + esc(m.gambar) + '); shader: flat"></a-plane>' +
       modelHTML(m, true) +
       "</a-entity>" +
-      '<a-entity camera look-controls="enabled: false" wasd-controls="enabled: false" position="0 1.25 3.1" rotation="-22 0 0"></a-entity>' +
+      '<a-entity camera look-controls="enabled: false" wasd-controls="enabled: false" position="0 1.05 2.1" rotation="-26 0 0"></a-entity>' +
       "</a-scene>";
     bindModels();
     applyLabels();
@@ -622,7 +611,7 @@
 
   /* ---------------- mulai ---------------- */
   $("btn-camera").addEventListener("click", function () {
-    // setelah AR.js aktif, kamera hanya bisa dipulihkan dengan memuat ulang halaman
+    // setelah MindAR aktif, kamera hanya bisa dipulihkan dengan memuat ulang halaman
     if (this.getAttribute("data-reload")) location.reload();
     else startAR();
   });

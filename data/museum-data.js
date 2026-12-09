@@ -3176,19 +3176,21 @@ window.MUSEUM_DATA = {
      MARKER / KARTU EDUKASI (AR Mode & Daftar Barcode)
      - gambar     : gambar pratinjau kartu.
      - fileUnduh  : file siap cetak (PNG/PDF). null = tombol Unduh nonaktif.
-     - aktif      : true bila marker sudah benar-benar dapat dipindai AR
-                    (wajib disertai pola & model).
+     - aktif      : true bila kartu sudah dapat dipindai AR
+                    (wajib disertai targetIndex & model).
      ------------------------------------------------------------------ */
   markers: [
-    /* Marker DEMO yang benar-benar dapat dipindai (marker Hiro standar AR.js).
-       - pola   : file pola .patt untuk AR.js (buat pola sendiri di
-                  https://ar-js-org.github.io/AR.js/three.js/examples/marker-training/examples/generator.html)
-       - model  : file .glb yang ditampilkan di atas marker
-       - skala  : 1 = selebar marker
-       - nama, kategori, periode, deskripsi, bagian: penjelasan yang tampil saat marker terdeteksi */
+    /* Kartu edukasi AR (MindAR image tracking). Seluruh gambar kartu dikenali kamera.
+       - gambar      : gambar kartu (juga dipakai di Daftar Barcode dan tombol Unduh)
+       - targetIndex : urutan kartu di public/assets/mindar/targets.mind. Setelah menambah,
+                       mengganti, atau mengubah urutan kartu, jalankan:
+                       python tools/compile_mindar.py
+       - model  : file .glb yang ditampilkan di atas kartu
+       - skala  : 1 = selebar kartu
+       - nama, kategori, periode, deskripsi, bagian: penjelasan yang tampil saat kartu terdeteksi */
     {
-      id: "hiro",
-      kode: "HIRO",
+      id: "laptop",
+      kode: "PC-00",
       nama: "Laptop",
       kategori: "Perangkat Komputasi",
       periode: "Contoh periode: 1980-an hingga sekarang",
@@ -3203,22 +3205,22 @@ window.MUSEUM_DATA = {
         { nama: "Touchpad", teks: "Pengganti mouse untuk menggerakkan kursor." },
         { nama: "Engsel", teks: "Menghubungkan layar dan badan sehingga laptop dapat dilipat." }
       ],
-      gambar: "public/assets/markers/hiro.png",
-      fileUnduh: "public/assets/markers/hiro.png",
-      pola: "public/assets/ar/patt.hiro",
+      gambar: "public/assets/kartu/laptop.png",
+      fileUnduh: "public/assets/kartu/laptop.png",
+      targetIndex: 0,
       model: "public/assets/models/laptop.glb",
-      skala: 0.9,
+      skala: 0.55,
       rotasiY: 0,
       contoh: true,
       aktif: true
     },
-    /* Marker Kanji (pola standar AR.js) -> model Alan Turing.
+    /* Kartu Alan Turing.
        - ukuran : model otomatis diskalakan agar dimensi terbesarnya = nilai ini
-                  (1 = selebar marker) dan diletakkan tepat di atas marker.
+                  (1 = selebar kartu) dan diletakkan tepat di atas kartu.
        - kredit : wajib untuk model berlisensi CC BY. */
     {
-      id: "kanji",
-      kode: "KANJI",
+      id: "alan-turing",
+      kode: "TK-01",
       nama: "Alan Turing",
       kategori: "Tokoh Ilmu Komputer",
       periode: "Lahir 1912, wafat 1954",
@@ -3235,11 +3237,11 @@ window.MUSEUM_DATA = {
         { nama: "Rancangan ACE (1945)", teks: "Rancangan rinci komputer elektronik dengan program tersimpan." },
         { nama: "Uji Turing (1950)", teks: "Gagasan awal untuk menguji kecerdasan mesin." }
       ],
-      gambar: "public/assets/markers/kanji.png",
-      fileUnduh: "public/assets/markers/kanji.png",
-      pola: "public/assets/ar/patt.kanji",
+      gambar: "public/assets/kartu/alan-turing.png",
+      fileUnduh: "public/assets/kartu/alan-turing.png",
+      targetIndex: 1,
       model: "public/assets/models/alan-turing.glb",
-      ukuran: 1.3,
+      ukuran: 0.81,
       rotasiY: 0,
       kredit: "Model 3D \"Alan Turing Bust\" oleh stephenprestonengineer (Sketchfab), lisensi CC BY 4.0.",
       kreditUrl: "https://sketchfab.com/3d-models/alan-turing-bust-8f96712c8299416eb9f5cebe331830a6",
@@ -3248,8 +3250,6 @@ window.MUSEUM_DATA = {
     },
 
     /* ---------- Komponen komputer (model dari proyek pc-anatomy, sumber Sketchfab) ----------
-       Marker pola kotak-kotak sementara, dibuat dengan tools/generate_grid_markers.py.
-       Bila kartu desain sendiri sudah siap, cukup ganti `pola`, `gambar`, dan `fileUnduh`.
        Model CC BY dikompres (tekstur maks. 1024 px, meshopt) dan kreditnya wajib tetap ada.
        ram.glb berlisensi CC BY-NC-ND: dipakai apa adanya, TIDAK boleh diubah atau dikompres. */
     {
@@ -3268,11 +3268,11 @@ window.MUSEUM_DATA = {
         { nama: "Cache", teks: "Memori sangat cepat di dalam prosesor untuk menyimpan data yang sering dipakai." },
         { nama: "Pin atau kontak", teks: "Menghubungkan prosesor dengan soket di motherboard." }
       ],
-      gambar: "public/assets/markers/cpu.png",
-      fileUnduh: "public/assets/markers/cpu.png",
-      pola: "public/assets/ar/patt.cpu",
+      gambar: "public/assets/kartu/cpu.png",
+      fileUnduh: "public/assets/kartu/cpu.png",
+      targetIndex: 2,
       model: "public/assets/models/cpu.glb",
-      ukuran: 1.0,
+      ukuran: 0.62,
       rotasiY: 0,
       kredit: "Model 3D \"CPU Ryzen 5 3600\" oleh Fochdog (Sketchfab), lisensi CC BY 4.0. Dikompres untuk web.",
       kreditUrl: "https://skfb.ly/on9Ao",
@@ -3296,11 +3296,11 @@ window.MUSEUM_DATA = {
         { nama: "Konektor penyimpanan", teks: "Port SATA dan slot M.2 untuk HDD dan SSD." },
         { nama: "Port belakang", teks: "Port USB, video, audio, dan jaringan yang terlihat di belakang casing." }
       ],
-      gambar: "public/assets/markers/motherboard.png",
-      fileUnduh: "public/assets/markers/motherboard.png",
-      pola: "public/assets/ar/patt.motherboard",
+      gambar: "public/assets/kartu/motherboard.png",
+      fileUnduh: "public/assets/kartu/motherboard.png",
+      targetIndex: 3,
       model: "public/assets/models/motherboard.glb",
-      ukuran: 1.3,
+      ukuran: 0.81,
       rotasiY: 0,
       kredit: "Model 3D \"PC motherboard ASUS Prime H510M-K\" oleh zhigulinsky (Sketchfab), lisensi CC BY 4.0. Dikompres untuk web.",
       kreditUrl: "https://skfb.ly/oFrRt",
@@ -3323,11 +3323,11 @@ window.MUSEUM_DATA = {
         { nama: "Kontak emas", teks: "Deretan pin yang tertancap ke slot RAM di motherboard." },
         { nama: "Takik (notch)", teks: "Celah kecil yang mencegah modul terpasang terbalik atau di slot yang salah." }
       ],
-      gambar: "public/assets/markers/ram.png",
-      fileUnduh: "public/assets/markers/ram.png",
-      pola: "public/assets/ar/patt.ram",
+      gambar: "public/assets/kartu/ram.png",
+      fileUnduh: "public/assets/kartu/ram.png",
+      targetIndex: 4,
       model: "public/assets/models/ram.glb",
-      ukuran: 1.3,
+      ukuran: 0.81,
       rotasiY: 0,
       kredit: "Model 3D \"[RAM DDR4] G.Skill Trident Z NEO\" oleh Zon Digital (Sketchfab), lisensi CC BY-NC-ND 4.0. Dipakai tanpa diubah untuk keperluan pendidikan non-komersial.",
       kreditUrl: "https://skfb.ly/6WOrn",
@@ -3350,11 +3350,11 @@ window.MUSEUM_DATA = {
         { nama: "Motor spindel", teks: "Memutar piringan dengan kecepatan tetap." },
         { nama: "Konektor SATA", teks: "Menghubungkan HDD ke motherboard dan catu daya." }
       ],
-      gambar: "public/assets/markers/hdd.png",
-      fileUnduh: "public/assets/markers/hdd.png",
-      pola: "public/assets/ar/patt.hdd",
+      gambar: "public/assets/kartu/hdd.png",
+      fileUnduh: "public/assets/kartu/hdd.png",
+      targetIndex: 5,
       model: "public/assets/models/hdd.glb",
-      ukuran: 1.1,
+      ukuran: 0.68,
       rotasiY: 0,
       kredit: "Model 3D \"WD Green 1TB Hard Disk HDD\" oleh MajdyModels (Sketchfab), lisensi CC BY 4.0. Dikompres untuk web.",
       kreditUrl: "https://skfb.ly/oESOn",
@@ -3376,11 +3376,11 @@ window.MUSEUM_DATA = {
         { nama: "Controller", teks: "Mengatur penulisan, pembacaan, dan pemerataan pemakaian sel memori." },
         { nama: "Konektor SATA", teks: "Menghubungkan SSD ke motherboard dan catu daya." }
       ],
-      gambar: "public/assets/markers/ssd.png",
-      fileUnduh: "public/assets/markers/ssd.png",
-      pola: "public/assets/ar/patt.ssd",
+      gambar: "public/assets/kartu/ssd.png",
+      fileUnduh: "public/assets/kartu/ssd.png",
+      targetIndex: 6,
       model: "public/assets/models/ssd.glb",
-      ukuran: 1.0,
+      ukuran: 0.62,
       rotasiY: 0,
       kredit: "Model 3D \"(SSD) Solid State Drive\" oleh MarkCP (Sketchfab), lisensi CC BY 4.0. Dikompres untuk web.",
       kreditUrl: "https://skfb.ly/otSKU",
@@ -3402,11 +3402,11 @@ window.MUSEUM_DATA = {
         { nama: "Tombol pengubah", teks: "Shift, Ctrl, dan Alt yang dipakai bersama tombol lain untuk pintasan." },
         { nama: "Numpad", teks: "Kelompok tombol angka di sisi kanan untuk memasukkan angka dengan cepat." }
       ],
-      gambar: "public/assets/markers/keyboard.png",
-      fileUnduh: "public/assets/markers/keyboard.png",
-      pola: "public/assets/ar/patt.keyboard",
+      gambar: "public/assets/kartu/keyboard.png",
+      fileUnduh: "public/assets/kartu/keyboard.png",
+      targetIndex: 7,
       model: "public/assets/models/keyboard.glb",
-      ukuran: 1.6,
+      ukuran: 0.99,
       rotasiY: 0,
       kredit: "Model 3D \"keyboard\" oleh 45P3R4 (Sketchfab), lisensi CC BY 4.0. Dikompres untuk web.",
       kreditUrl: "https://skfb.ly/6UFI8",
@@ -3427,11 +3427,11 @@ window.MUSEUM_DATA = {
         { nama: "Roda gulir", teks: "Untuk menggulir halaman ke atas dan ke bawah." },
         { nama: "Sensor optik", teks: "Membaca gerakan mouse di permukaan meja." }
       ],
-      gambar: "public/assets/markers/mouse.png",
-      fileUnduh: "public/assets/markers/mouse.png",
-      pola: "public/assets/ar/patt.mouse",
+      gambar: "public/assets/kartu/mouse.png",
+      fileUnduh: "public/assets/kartu/mouse.png",
+      targetIndex: 8,
       model: "public/assets/models/mouse.glb",
-      ukuran: 0.9,
+      ukuran: 0.56,
       rotasiY: 0,
       kredit: "Model 3D \"Low poly - Computer Mouse\" oleh IQINISO (Sketchfab), lisensi CC BY 4.0. Dikompres untuk web.",
       kreditUrl: "https://skfb.ly/pM8xn",
@@ -3453,11 +3453,11 @@ window.MUSEUM_DATA = {
         { nama: "Dudukan", teks: "Menopang layar dan mengatur sudut pandang." },
         { nama: "Port video", teks: "Konektor seperti HDMI, DisplayPort, atau VGA untuk menerima gambar dari komputer." }
       ],
-      gambar: "public/assets/markers/monitor.png",
-      fileUnduh: "public/assets/markers/monitor.png",
-      pola: "public/assets/ar/patt.monitor",
+      gambar: "public/assets/kartu/monitor.png",
+      fileUnduh: "public/assets/kartu/monitor.png",
+      targetIndex: 9,
       model: "public/assets/models/monitor.glb",
-      ukuran: 1.4,
+      ukuran: 0.87,
       rotasiY: 0,
       kredit: "Model 3D \"Acer monitor\" oleh Turtle_Flipper (Sketchfab), lisensi CC BY 4.0. Dikompres untuk web.",
       kreditUrl: "https://skfb.ly/o8vT7",
