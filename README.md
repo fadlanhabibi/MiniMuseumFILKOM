@@ -347,6 +347,10 @@ dan 8 komponen komputer (CPU, motherboard, RAM, HDD, SSD, keyboard, mouse, monit
   3. Jalankan `python tools/bump_version.py`.
   Kartu yang mudah dikenali: banyak detail dan sudut, kontras tinggi, tidak didominasi warna polos.
   Cetak tanpa memotong bagian kartu dan gunakan kertas yang tidak mengilap.
+- **Audio narasi:** pemutarnya sama dengan VR Tour (Putar, Jeda, Berhenti; tidak diputar otomatis).
+  Simpan rekaman di `public/assets/audio/` dengan nama `ar-<nama>.mp3`: `ar-laptop`, `ar-alan-turing`,
+  `ar-cpu`, `ar-motherboard`, `ar-ram`, `ar-hdd`, `ar-ssd`, `ar-keyboard`, `ar-mouse`, `ar-monitor`.
+  Tidak perlu mengubah kode.
 - **Model 3D:** format `.glb`, ukuran disarankan < 5 MB. 1 unit = lebar kartu. `ukuran` membuat
   model dari sumber luar diskalakan dan diletakkan di atas kartu secara otomatis.
 - **Model komponen** diambil dari proyek `pc-anatomy` (aslinya dari Sketchfab). Kredit dan lisensi

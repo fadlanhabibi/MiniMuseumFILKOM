@@ -3186,6 +3186,8 @@ window.MUSEUM_DATA = {
                        mengganti, atau mengubah urutan kartu, jalankan:
                        python tools/compile_mindar.py
        - model  : file .glb yang ditampilkan di atas kartu
+       - audio  : narasi .mp3 untuk kartu ini. Cukup simpan file dengan nama yang tertulis;
+                  selama file belum ada, kartu menampilkan keterangan belum tersedia.
        - skala  : 1 = selebar kartu
        - nama, kategori, periode, deskripsi, bagian: penjelasan yang tampil saat kartu terdeteksi */
     {
@@ -3209,6 +3211,7 @@ window.MUSEUM_DATA = {
       fileUnduh: "public/assets/kartu/laptop.png",
       targetIndex: 0,
       model: "public/assets/models/laptop.glb",
+      audio: "public/assets/audio/ar-laptop.mp3",
       skala: 0.55,
       rotasiY: 0,
       contoh: true,
@@ -3241,6 +3244,7 @@ window.MUSEUM_DATA = {
       fileUnduh: "public/assets/kartu/alan-turing.png",
       targetIndex: 1,
       model: "public/assets/models/alan-turing.glb",
+      audio: "public/assets/audio/ar-alan-turing.mp3",
       ukuran: 0.81,
       rotasiY: 0,
       kredit: "Model 3D \"Alan Turing Bust\" oleh stephenprestonengineer (Sketchfab), lisensi CC BY 4.0.",
@@ -3272,6 +3276,7 @@ window.MUSEUM_DATA = {
       fileUnduh: "public/assets/kartu/cpu.png",
       targetIndex: 2,
       model: "public/assets/models/cpu.glb",
+      audio: "public/assets/audio/ar-cpu.mp3",
       ukuran: 0.62,
       rotasiY: 0,
       kredit: "Model 3D \"CPU Ryzen 5 3600\" oleh Fochdog (Sketchfab), lisensi CC BY 4.0. Dikompres untuk web.",
@@ -3300,6 +3305,7 @@ window.MUSEUM_DATA = {
       fileUnduh: "public/assets/kartu/motherboard.png",
       targetIndex: 3,
       model: "public/assets/models/motherboard.glb",
+      audio: "public/assets/audio/ar-motherboard.mp3",
       ukuran: 0.81,
       rotasiY: 0,
       kredit: "Model 3D \"PC motherboard ASUS Prime H510M-K\" oleh zhigulinsky (Sketchfab), lisensi CC BY 4.0. Dikompres untuk web.",
@@ -3327,6 +3333,7 @@ window.MUSEUM_DATA = {
       fileUnduh: "public/assets/kartu/ram.png",
       targetIndex: 4,
       model: "public/assets/models/ram.glb",
+      audio: "public/assets/audio/ar-ram.mp3",
       ukuran: 0.81,
       rotasiY: 0,
       kredit: "Model 3D \"[RAM DDR4] G.Skill Trident Z NEO\" oleh Zon Digital (Sketchfab), lisensi CC BY-NC-ND 4.0. Dipakai tanpa diubah untuk keperluan pendidikan non-komersial.",
@@ -3354,6 +3361,7 @@ window.MUSEUM_DATA = {
       fileUnduh: "public/assets/kartu/hdd.png",
       targetIndex: 5,
       model: "public/assets/models/hdd.glb",
+      audio: "public/assets/audio/ar-hdd.mp3",
       ukuran: 0.68,
       rotasiY: 0,
       kredit: "Model 3D \"WD Green 1TB Hard Disk HDD\" oleh MajdyModels (Sketchfab), lisensi CC BY 4.0. Dikompres untuk web.",
@@ -3380,6 +3388,7 @@ window.MUSEUM_DATA = {
       fileUnduh: "public/assets/kartu/ssd.png",
       targetIndex: 6,
       model: "public/assets/models/ssd.glb",
+      audio: "public/assets/audio/ar-ssd.mp3",
       ukuran: 0.62,
       rotasiY: 0,
       kredit: "Model 3D \"(SSD) Solid State Drive\" oleh MarkCP (Sketchfab), lisensi CC BY 4.0. Dikompres untuk web.",
@@ -3406,6 +3415,7 @@ window.MUSEUM_DATA = {
       fileUnduh: "public/assets/kartu/keyboard.png",
       targetIndex: 7,
       model: "public/assets/models/keyboard.glb",
+      audio: "public/assets/audio/ar-keyboard.mp3",
       ukuran: 0.99,
       rotasiY: 0,
       kredit: "Model 3D \"keyboard\" oleh 45P3R4 (Sketchfab), lisensi CC BY 4.0. Dikompres untuk web.",
@@ -3431,6 +3441,7 @@ window.MUSEUM_DATA = {
       fileUnduh: "public/assets/kartu/mouse.png",
       targetIndex: 8,
       model: "public/assets/models/mouse.glb",
+      audio: "public/assets/audio/ar-mouse.mp3",
       ukuran: 0.56,
       rotasiY: 0,
       kredit: "Model 3D \"Low poly - Computer Mouse\" oleh IQINISO (Sketchfab), lisensi CC BY 4.0. Dikompres untuk web.",
@@ -3457,6 +3468,7 @@ window.MUSEUM_DATA = {
       fileUnduh: "public/assets/kartu/monitor.png",
       targetIndex: 9,
       model: "public/assets/models/monitor.glb",
+      audio: "public/assets/audio/ar-monitor.mp3",
       ukuran: 0.87,
       rotasiY: 0,
       kredit: "Model 3D \"Acer monitor\" oleh Turtle_Flipper (Sketchfab), lisensi CC BY 4.0. Dikompres untuk web.",

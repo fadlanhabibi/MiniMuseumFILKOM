@@ -41,7 +41,9 @@
       periode: m.periode || k.periode || "",
       deskripsi: d.filter(Boolean),
       bagian: m.bagian || k.bagian || [],
-      judulBagian: m.judulBagian || k.judulBagian || "Bagian-bagian"
+      judulBagian: m.judulBagian || k.judulBagian || "Bagian-bagian",
+      audio: m.audio || k.audio || null,
+      catatanAudio: m.catatanAudio || k.catatanAudio || ""
     };
   }
   function markerById(id) {
@@ -222,11 +224,18 @@
   }
 
   var cardFor = null;
+  var player = null; // pemutar narasi kartu yang sedang tampil
   function showCard(m, dim) {
     var card = $("ar-card");
     if (cardFor !== m.id) {
       cardFor = m.id;
       var i = info(m);
+      // ganti kartu: hentikan narasi sebelumnya, pasang pemutar baru (tidak diputar otomatis)
+      if (player) player.destroy();
+      player = window.TourAudio.mount($("ar-audio"), {
+        src: i.audio, note: i.catatanAudio, label: "Audio narasi",
+        unavailableText: "Narasi audio untuk kartu ini belum tersedia."
+      });
       $("ar-card-code").textContent = (i.kategori || m.kode) + (m.contoh === false ? "" : " · model contoh");
       $("ar-card-title").textContent = i.nama;
       $("ar-card-meta").textContent = i.periode + (m._modelError ? " · model 3D belum tersedia" : "");

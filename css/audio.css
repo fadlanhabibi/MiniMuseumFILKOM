@@ -1,0 +1,21 @@
+/* Pemutar audio narasi, dipakai VR Tour dan AR (markup dari js/tour/audio.js) */
+.audio { margin-top: 14px; padding: 14px; border-radius: 12px; background: var(--bg); border: 1px solid var(--line); display: grid; gap: 10px; }
+.audio-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: .82rem; }
+.audio-head strong { font-weight: 600; }
+.audio-status { color: var(--muted); }
+.audio[data-state="playing"] .audio-status { color: var(--bronze); }
+.audio-ctrl { display: flex; align-items: center; gap: 8px; }
+.audio-ctrl button {
+  height: 38px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--beige-2); background: var(--surface);
+  display: inline-flex; align-items: center; gap: 6px; font-size: .85rem; font-weight: 600; cursor: pointer;
+}
+.audio-ctrl button svg { width: 14px; height: 14px; }
+.audio-ctrl button:hover:not(:disabled) { border-color: var(--ink); }
+.audio-ctrl button:disabled { opacity: .4; cursor: not-allowed; }
+.audio-ctrl button.is-primary { background: var(--ink); color: var(--on-dark); border-color: var(--ink); }
+.audio-track { display: flex; align-items: center; gap: 10px; font-size: .78rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.audio-bar { flex: 1; height: 4px; border-radius: 4px; background: var(--beige); overflow: hidden; }
+.audio-bar span { display: block; height: 100%; width: 0; background: var(--bronze); transition: width .2s linear; }
+.audio-off { display: flex; gap: 10px; align-items: center; color: var(--muted); font-size: .85rem; }
+.audio-off svg { width: 18px; height: 18px; flex: none; }
+.audio-note { font-size: .76rem; color: var(--muted); }
