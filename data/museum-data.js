@@ -3212,7 +3212,7 @@ window.MUSEUM_DATA = {
       targetIndex: 0,
       model: "public/assets/models/laptop.glb",
       audio: "public/assets/audio/ar-laptop.mp3",
-      skala: 0.55,
+      ukuran: 0.9,
       rotasiY: 0,
       contoh: true,
       aktif: true
